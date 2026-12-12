@@ -12,6 +12,15 @@ from .casting import STYLE_REF
 from .gemini import Ref
 
 MAX_REFS = 10  # Gemini's limit for images kept with high fidelity
+# Without this, scene models paste the characters in front of the background.
+PHYSICS = (
+    "Physically coherent staging: the characters and the setting share one eye level and perspective; "
+    "every character rests their weight on a surface of the setting, with a contact shadow; hands grip what "
+    "they hold and touch what they act on, and nothing floats or passes through anything else; characters "
+    "look at what they are doing or at each other, not at the viewer; keep real relative sizes, also in the "
+    "foreground (a cat is knee-high to a child). Redraw the setting as seen from this camera: its reference "
+    "gives the design, not the viewpoint. No frame, border or margin around the picture."
+)
 
 
 class CharacterCheck(BaseModel):
@@ -25,6 +34,8 @@ class Verdict(BaseModel):
     style_score: float  # 0-1
     scene_score: float  # 0-1: shows the moment of the text, contradicts nothing
     contradictions: str = ""
+    staging_score: float  # 0-1: characters really stand in the place and touch what they act on
+    staging_problems: str = ""
     setting_score: float  # 0-1: place and objects as on their references
     unwanted: bool = False  # extra character, duplicate, text or split panels
     fix: str = ""
@@ -34,7 +45,7 @@ class Verdict(BaseModel):
         than the text, makes the whole image wrong."""
         seen = {vb.key(c.name): c.score for c in self.characters}  # the judge may drop an accent
         score = min([seen.get(vb.key(name), 0.0) for name in expected]
-                    + [self.style_score, self.scene_score, self.setting_score])
+                    + [self.style_score, self.scene_score, self.staging_score, self.setting_score])
         return max(0.0, min(score, 0.5 if self.unwanted else 1.0))
 
 
@@ -69,12 +80,14 @@ def prompt_for(bible: vb.VisualBible, shot: vb.Shot, correction: str = "") -> st
         f"Universe: {bible.universe_block}.",
         f"Draw one new illustration. Scene: {shot.action}",
         f"Framing: {shot.framing}." if shot.framing else "",
+        f"Blocking, follow it precisely: {shot.staging}" if shot.staging else "",
         f"Exactly these characters, each once, and nobody else: {', '.join(shot.characters)}.",
         f"Clearly visible: {'; '.join(shot.must_show)}." if shot.must_show else "",
         f"Must not appear anywhere: {'; '.join(shot.must_not_show)}." if shot.must_not_show else "",
         "The reference sheets are models only: never reproduce their layout or their plain background.",
         "Paint one full scene: the characters stand inside the setting and do the action, the background "
         "reaches every edge, and each character appears once, seen from a single angle.",
+        PHYSICS,
         styles.AVOID,
         f"Fix from the previous attempt: {correction}" if correction else "",
     ]
@@ -86,6 +99,8 @@ def check(bible: vb.VisualBible, shot: vb.Shot, image: Path, client, costs: Cost
     """Vision comparison with the sheets and with the text. Never blocks a generation:
     returns None on failure."""
     wanted = f"The picture must show: {shot.action} "
+    if shot.staging:
+        wanted += f"Intended blocking: {shot.staging} "
     if shot.must_show:
         wanted += f"Visible: {'; '.join(shot.must_show)}. "
     if shot.must_not_show:
@@ -103,7 +118,11 @@ def check(bible: vb.VisualBible, shot: vb.Shot, image: Path, client, costs: Cost
             "`name` exactly as written and `score` 0-1 (1 = same face, hair, outfit, colours and signature "
             "detail; 0 = absent) with `problems`. `style_score` 0-1 against this style: "
             f"{bible.style_block}. {wanted}`scene_score` 0-1: 1 = shows that moment, with the required things "
-            "and nothing that contradicts it; list what is wrong in `contradictions`. `setting_score` 0-1: the "
+            "and nothing that contradicts it; list what is wrong in `contradictions`. `staging_score` 0-1, judged "
+            "severely: 1 = placement and interactions make physical sense, with feet and paws on a surface, "
+            "hands really holding or touching what the action uses, eyes on the right thing, consistent sizes and "
+            "perspective, nothing floating, pasted on or passing through; list every fault in "
+            "`staging_problems`. `setting_score` 0-1: the "
             "place and objects keep the architecture, materials, shapes and colours of their references; another "
             "viewpoint or a partial view is fine; 1 if no such reference is given. `unwanted` = true for an "
             "extra or duplicated character, any written text, split panels, a reference-sheet layout (several "
@@ -137,5 +156,5 @@ def draw_shot(bible: vb.VisualBible, shot: vb.Shot, out: Path, client, costs: Co
         if score >= config.CONSISTENCY_THRESHOLD:
             break
         problems = "; ".join(f"{c.name}: {c.problems}" for c in verdict.characters if c.problems)
-        hint = " ".join(filter(None, [correction, verdict.fix, problems, verdict.contradictions]))
+        hint = " ".join(filter(None, [correction, verdict.fix, problems, verdict.staging_problems, verdict.contradictions]))
     return best

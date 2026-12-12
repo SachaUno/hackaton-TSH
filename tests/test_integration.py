@@ -104,7 +104,7 @@ class Studio:
         expected = prompt.split("Expected characters: ")[1].split(". For each")[0].split(", ")
         score = self.scene_score(image.stem, prompt)
         return Verdict(characters=[CharacterCheck(name=n, score=0.95) for n in expected], style_score=0.95,
-                       scene_score=score, setting_score=0.95, contradictions="" if score > 0.8 else "the cushion is missing")
+                       scene_score=score, staging_score=0.95, setting_score=0.95, contradictions="" if score > 0.8 else "the cushion is missing")
 
     def drawn(self):
         return [i for i in self.images if i.scene]
@@ -338,7 +338,7 @@ def test_the_judge_compares_places_and_objects_too(world):
     check = world.studio.checks[0]
     assert "setting_score" in check.prompt
     verdict = Verdict(characters=[CharacterCheck(name="Léo", score=1)], style_score=1, scene_score=1,
-                      setting_score=0.4)
+                      staging_score=1, setting_score=0.4)
     assert verdict.overall(["Léo"]) == 0.4
 
 

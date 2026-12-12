@@ -15,7 +15,7 @@ from storyletter.visual import bible as vb
 from storyletter.visual import fal
 from storyletter.visual.casting import BestCandidate, EntityList
 from storyletter.visual.gemini import light
-from storyletter.visual.scene import CharacterCheck, Verdict
+from storyletter.visual.scene import CharacterCheck, Verdict, prompt_for
 from storyletter.visual.shots import ShotPlan
 
 PNG = b"\x89PNG fake"
@@ -57,7 +57,7 @@ class Fake:
         score = self.scores.get(name, 0.95)
         expected = prompt.split("Expected characters: ")[1].split(". For each")[0].split(", ")
         return Verdict(characters=[CharacterCheck(name=n, score=score) for n in expected],
-                       style_score=0.95, scene_score=0.95, setting_score=0.95, fix="wrong glasses")
+                       style_score=0.95, scene_score=0.95, staging_score=0.95, setting_score=0.95, fix="wrong glasses")
 
 
 @pytest.fixture
@@ -179,5 +179,18 @@ def test_heavy_references_are_lightened_for_the_judge_only(tmp_path):
 
 def test_judge_names_match_without_accents():
     verdict = Verdict(characters=[CharacterCheck(name="leo", score=0.9)], style_score=1, scene_score=1,
-                      setting_score=1)
+                      staging_score=1, setting_score=1)
     assert verdict.overall(["Léo"]) == 0.9
+
+
+def test_bad_staging_fails_an_image_with_perfect_faces():
+    verdict = Verdict(characters=[CharacterCheck(name="Léo", score=1)], style_score=1, scene_score=1,
+                      staging_score=0.3, setting_score=1)
+    assert verdict.overall(["Léo"]) == 0.3
+
+
+def test_scene_prompt_carries_the_blocking():
+    shot = vb.Shot(action="Leo ties the rope", staging="Leo kneels on the floor, left", characters=["Léo"])
+    bible = vb.VisualBible(style_block="s", universe_block="u", style_plate="p.png")
+    prompt = prompt_for(bible, shot)
+    assert "Leo kneels on the floor, left" in prompt and "contact shadow" in prompt

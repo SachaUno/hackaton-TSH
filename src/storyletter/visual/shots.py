@@ -15,6 +15,10 @@ from ..models import ChapterPlan, Story
 from . import bible as vb
 
 
+# Part of the cache key: change it when the question below changes what a shot must say.
+PLANNER_VERSION = "staging-1"
+
+
 class Scene(BaseModel):
     """One illustration as the writer asked for it."""
 
@@ -31,7 +35,7 @@ class ShotPlan(BaseModel):
 
 def plan_shots(story: Story, plan: ChapterPlan, scenes: list[Scene], chapter_text: str,
                bible: vb.VisualBible, client, costs: CostTracker) -> list[vb.Shot]:
-    cache = json.dumps([plan.beats, chapter_text, [[s.scene, s.characters, s.passage] for s in scenes]],
+    cache = json.dumps([PLANNER_VERSION, plan.beats, chapter_text, [[s.scene, s.characters, s.passage] for s in scenes]],
                        ensure_ascii=False)
     key = hashlib.sha1(cache.encode()).hexdigest()[:12]
     if key in bible.shots:
@@ -59,8 +63,14 @@ def plan_shots(story: Story, plan: ChapterPlan, scenes: list[Scene], chapter_tex
         + f"\nReturn exactly {len(scenes)} shots, one per image, same order. `action`: what we see at that "
         "point of the text, in English, under 50 words, with who holds what and how they feel, without "
         "re-describing anyone's appearance. Never show something that happens later in the text. `framing`: "
-        "camera distance and angle, vary it between shots. `must_show`: up to 5 concrete visible things the "
-        "text requires. `must_not_show`: things the story says are absent, lost, hidden or not yet revealed "
+        "camera distance and angle, vary it between shots, and keep every point of contact visible. "
+        "`staging`: the blocking of the picture, under 80 words. For each character: where they are (left, "
+        "centre or right, foreground or middle ground), their posture and the surface of the place that "
+        "carries them, what each hand or paw holds or touches, and what they look at (the thing they act on "
+        "or each other, never the viewer). Give their sizes relative to each other (a cat is knee-high to a "
+        "child). Put whatever is acted on within reach of whoever acts on it, on the floor when the text says "
+        "floor. One simple action per character, only what a single still picture can show. "
+        "`must_show`: up to 5 concrete visible things the text requires. `must_not_show`: things the story says are absent, lost, hidden or not yet revealed "
         "(a stolen object, a character not met yet). `characters`, `place`, `objects`: names copied exactly "
         f"from the list; at most {config.MAX_CHARACTERS_PER_IMAGE} characters; the hero "
         f"{story.hero.first_name} appears in every shot. Plan all shots together: the same place keeps the "
