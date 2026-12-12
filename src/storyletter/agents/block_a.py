@@ -238,8 +238,10 @@ def fit_scenes(scenes: list[IllustrationScene], moments: list[str], segments: in
     return sorted([*scenes, *missing], key=lambda s: s.after_segment)
 
 
-def _readability(chapter: ls.Chapter) -> dict[str, float]:
-    m = chapter.metrics or measure(chapter)
+def measure_text(text: ChapterText) -> dict[str, float]:
+    """Block A's measures (letter/metrics.py) for a chapter in the loop's format."""
+    request = ls.ChapterRequest(story_id="-", chapter_number=1)
+    m = block_a_text.to_chapter(request, None, text_to_draft(text), []).metrics
     values = {"words": m.words, "sentences": m.sentences, "words_per_sentence": m.words_per_sentence,
               "syllables_per_word": m.syllables_per_word, "child_share": m.child_word_ratio,
               "child_words_per_line": m.child_words_per_line}
@@ -248,9 +250,8 @@ def _readability(chapter: ls.Chapter) -> dict[str, float]:
     return values
 
 
-def _with_readability(text: ChapterText, request: ls.ChapterRequest) -> ChapterText:
-    chapter = block_a_text.to_chapter(request, None, text_to_draft(text), [])
-    return text.model_copy(update={"readability": _readability(chapter)})
+def _with_readability(text: ChapterText) -> ChapterText:
+    return text.model_copy(update={"readability": measure_text(text)})
 
 
 # --- The three text steps --------------------------------------------------------
@@ -279,7 +280,7 @@ def write_chapter(story: Story, plan: ChapterPlan, costs: CostTracker,
     _track(costs, cost, config.WRITER_MODEL)
     text = draft_to_text(draft, plan.next_options)
     text.illustrations = fit_scenes(text.illustrations, plan.illustration_moments, len(text.segments))
-    return _with_readability(text, asked)
+    return _with_readability(text)
 
 
 def adapt_level(story: Story, text: ChapterText, child_share: float, costs: CostTracker,
@@ -296,7 +297,7 @@ def adapt_level(story: Story, text: ChapterText, child_share: float, costs: Cost
     if not new.segments:
         return text
     _keep_illustrations(new, text)
-    return _with_readability(new, asked)
+    return _with_readability(new)
 
 
 def _keep_illustrations(new: ChapterText, old: ChapterText) -> None:
