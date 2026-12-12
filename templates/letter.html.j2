@@ -14,7 +14,7 @@
   size: A4;
   margin: 16mm 18mm 20mm 18mm;
   @bottom-center {
-    content: "Illustré avec l'aide d'une IA  ·  page " counter(page) " / " counter(pages);
+    content: "page " counter(page) " / " counter(pages);
     font-family: "Andika", sans-serif; font-size: 10pt; color: #8a7f72;
   }
 }
@@ -78,7 +78,6 @@ section.next h2 { margin: 0 0 3mm; font-size: 20pt; color: var(--accent); }
 footer.sign { margin-top: 6mm; text-align: right; font-size: 15pt; }
 footer.sign .closing { display: block; }
 footer.sign .who { font-family: "Comic Neue", sans-serif; font-weight: 700; font-size: 17pt; color: var(--accent); }
-.ai { margin-top: 4mm; font-size: 14pt; color: #6d6358; text-align: center; }
 </style>
 </head>
 <body>
@@ -129,7 +128,6 @@ footer.sign .who { font-family: "Comic Neue", sans-serif; font-weight: 700; font
     {% if L.closing %}<span class="closing">{{ L.closing | fr }}</span>{% endif %}
     {% if L.signature %}<span class="who">{{ L.signature }}</span>{% endif %}
   </footer>
-  <p class="ai">Histoire écrite et illustrée avec l'aide d'une IA.</p>
 </main>
 </body>
 </html>
