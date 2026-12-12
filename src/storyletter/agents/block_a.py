@@ -238,10 +238,11 @@ def fit_scenes(scenes: list[IllustrationScene], moments: list[str], segments: in
     return sorted([*scenes, *missing], key=lambda s: s.after_segment)
 
 
-def measure_text(text: ChapterText) -> dict[str, float]:
-    """Block A's measures (letter/metrics.py) for a chapter in the loop's format."""
+def measure_text(text: ChapterText, grade: str = "CP") -> dict[str, float]:
+    """Block A's measures (letter/metrics.py) for a chapter in the loop's format.
+    grade picks the Manulex list for rare words (CP, CE1, CE2-CM2)."""
     request = ls.ChapterRequest(story_id="-", chapter_number=1)
-    m = block_a_text.to_chapter(request, None, text_to_draft(text), []).metrics
+    m = block_a_text.to_chapter(request, None, text_to_draft(text), [], grade=grade).metrics
     values = {"words": m.words, "sentences": m.sentences, "words_per_sentence": m.words_per_sentence,
               "syllables_per_word": m.syllables_per_word, "child_share": m.child_word_ratio,
               "child_words_per_line": m.child_words_per_line}
@@ -250,8 +251,8 @@ def measure_text(text: ChapterText) -> dict[str, float]:
     return values
 
 
-def _with_readability(text: ChapterText) -> ChapterText:
-    return text.model_copy(update={"readability": measure_text(text)})
+def _with_readability(text: ChapterText, grade: str = "CP") -> ChapterText:
+    return text.model_copy(update={"readability": measure_text(text, grade)})
 
 
 # --- The three text steps --------------------------------------------------------
@@ -280,7 +281,7 @@ def write_chapter(story: Story, plan: ChapterPlan, costs: CostTracker,
     _track(costs, cost, config.WRITER_MODEL)
     text = draft_to_text(draft, plan.next_options)
     text.illustrations = fit_scenes(text.illustrations, plan.illustration_moments, len(text.segments))
-    return _with_readability(text)
+    return _with_readability(text, story.hero.school_class)
 
 
 def adapt_level(story: Story, text: ChapterText, child_share: float, costs: CostTracker,
@@ -289,7 +290,7 @@ def adapt_level(story: Story, text: ChapterText, child_share: float, costs: Cost
     _require_claude()
     asked = to_request(story, request)
     draft = text_to_draft(text)
-    metrics = measure(block_a_text.to_chapter(asked, None, draft, []))
+    metrics = measure(block_a_text.to_chapter(asked, None, draft, []), story.hero.school_class)
     adapted, cost = agents.level_adapter(hero_sheet(story), asked, draft, metrics, _remarks(remarks),
                                          illustrations=len(text.illustrations), child_share=child_share)
     _track(costs, cost, config.LEVEL_ADAPTER_MODEL)
@@ -297,7 +298,7 @@ def adapt_level(story: Story, text: ChapterText, child_share: float, costs: Cost
     if not new.segments:
         return text
     _keep_illustrations(new, text)
-    return _with_readability(new)
+    return _with_readability(new, story.hero.school_class)
 
 
 def _keep_illustrations(new: ChapterText, old: ChapterText) -> None:

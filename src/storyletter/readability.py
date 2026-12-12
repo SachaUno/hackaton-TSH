@@ -12,4 +12,4 @@ def measure(text: ChapterText, school_class: str) -> dict[str, float]:
     plus words, sentences and child_words_per_line."""
     from .agents import block_a
 
-    return block_a.measure_text(text)
+    return block_a.measure_text(text, school_class)
