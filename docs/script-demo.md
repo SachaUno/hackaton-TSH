@@ -1,8 +1,7 @@
 # Script de la démo Historia (4 min, 10 slides)
 
-Slides : docs/slides/demo-slides.html (ouvrir dans Chrome)
 
-Slides : https://claude.ai/artifact/SnnaQ7sXvUimm1W4jPQNnZ — flèche droite pour avancer.
+Slides : docs/slides/demo-slides.html (ouvrir dans Chrome, flèche droite pour avancer, F pour plein écran)
 
 1. **Léo, 6 ans, est le héros** (0:00-0:25) — ANTOINE
 « Léo a 6 ans, il est en CP, et il n'aime pas lire. Chaque semaine, il reçoit une lettre dont il est le héros, et c'est lui qui décide de la suite. Vous l'avez entre les mains. »
