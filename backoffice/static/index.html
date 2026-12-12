@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Historia, back office</title>
+  <link rel="icon" href="/historia-symbole.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="evitement" href="#contenu" id="evitement">Aller au contenu</a>
+  <div class="app">
+    <aside class="nav" id="nav" aria-label="Navigation principale">
+      <a class="marque" href="#/">
+        <img class="marque-logo" src="/historia.svg" alt="Historia, accueil">
+        <img class="marque-sym" src="/historia-symbole.svg" alt="Historia, accueil">
+      </a>
+      <nav class="nav-liste" id="liens" aria-label="Rubriques"></nav>
+      <div class="profil">
+        <div class="profil-bloc">
+          <span class="initiales" aria-hidden="true">G2</span>
+          <span class="profil-txt"><span class="profil-nom">G2M Solutions</span><span class="profil-role">Gestionnaire</span></span>
+        </div>
+        <p class="demo-mention">Familles et historique fictifs</p>
+      </div>
+    </aside>
+    <div class="voile-nav" id="voile-nav" hidden></div>
+
+    <div class="feuille">
+      <header class="haut">
+        <button type="button" class="btn btn-s btn-menu" id="btn-menu" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"></button>
+        <h1 id="titre"></h1>
+        <span class="haut-sous" id="sous-titre"></span>
+        <span class="etat-calcul" id="etat"></span>
+      </header>
+      <main id="contenu" class="contenu" tabindex="-1"><p class="vide">Chargement des familles…</p></main>
+    </div>
+  </div>
+  <div class="avis" id="avis" role="status" aria-live="polite"></div>
+  <script src="/icons.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

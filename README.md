@@ -129,7 +129,7 @@ Le détail par appel (agent, modèle, jetons, durée, coût) est enregistré dan
 
 ## Ce qui reste à faire
 
-- Brancher le back office sur la génération réelle de bout en bout (il lit déjà les chapitres générés, mais part d'un jeu de données fictif).
+- Back office (`python backoffice/server.py`, voir [son mode d'emploi](backoffice/README.md)) : brancher « Renvoyer » sur les agents, remplacer le jeu fictif par une vraie base de familles.
 - Réduire la durée d'une génération (plus de 10 minutes), surtout côté illustrations, par exemple en lançant les images en parallèle.
 - Calibrer la grille du relecteur sur des chapitres notés par des adultes (enseignants, parents).
 - Garde-fous exigés par les fournisseurs pour un service destiné aux mineurs : filtrage du contenu, modération, signalement, conformité RGPD (voir [l'état de l'art](docs/etat-de-l-art.md#5-conditions-des-fournisseurs-et-mineurs)). Vérifier en particulier les conditions de l'API Gemini et de fal.ai, qui demandent des utilisateurs majeurs.
@@ -191,8 +191,10 @@ Référence Manulex : Lété, B., Sprenger-Charolles, L., & Colé, P. (2004). MA
 | --- | --- | --- |
 | [Andika](https://github.com/silnrsi/font-andika) (SIL), conçue pour les apprentis lecteurs | récit de la lettre | SIL Open Font License 1.1, fichiers et licence dans `assets/fonts/` |
 | [Comic Neue](https://comicneue.com/) | répliques lues par l'enfant | SIL Open Font License 1.1, fichiers et licence dans `assets/fonts/` |
+| [Hanken Grotesk](https://github.com/marcologous/hanken-grotesk) | interface du back office | SIL Open Font License 1.1, fichier et licence dans `assets/fonts/` |
+| [Phosphor Icons](https://phosphoricons.com/) | icônes du back office | MIT, texte dans `backoffice/static/icons.js` |
+| [Source Serif Pro](https://github.com/adobe-fonts/source-serif) (Adobe) | nom dans le logo, converti en tracés | SIL Open Font License 1.1 |
 | Illustrations et fiches visuelles des personnages | lettre | générées par IA (Nano Banana Pro, Seedream 4.5) ; la lettre porte la mention « Illustré avec l'aide d'une IA ». Les noms des fichiers envoyés à fal.ai sont convertis en ASCII (PR 17), car fal refuse les accents. |
-| Logo et icônes du back office | `backoffice/static/` | créés pour le projet |
 
 ## Licence du code
 
