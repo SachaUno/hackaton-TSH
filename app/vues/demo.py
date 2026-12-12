@@ -72,8 +72,9 @@ if not dispo:
 
 qp = st.query_params
 defaut = next(
-    (i for i, (s, c, _) in enumerate(dispo)
-     if s == (qp.get("story_id") or qp.get("story")) and str(c) == qp.get("chapter")),
+    (i for i, (s, c, o) in enumerate(dispo)
+     if s == (qp.get("story_id") or qp.get("story")) and str(c) == qp.get("chapter")
+     and qp.get("origine", o) == o),
     0,
 )
 with st.sidebar:
@@ -84,13 +85,13 @@ with st.sidebar:
         index=defaut,
         format_func=lambda x: f"{x[0].capitalize().replace('Leo', 'Léo')}, chapitre {x[1]} ({x[2]})",
     )
-    story_id, chapter, _ = choix
+    story_id, chapter, origine = choix
     mode = st.radio("Mode", ["Rejeu", "Direct"], horizontal=True, index=1 if choix[2] == "en cours" else 0,
                     help="Rejeu : rejoue une génération enregistrée (sécurité démo). "
                          "Direct : suit le fichier pendant que la boucle tourne.")
     vitesse = st.select_slider("Vitesse du rejeu", [1, 2, 4, 8, 16], value=4)
     c1, c2, c3 = st.columns(3)
-    cle = f"{story_id}-{chapter}"
+    cle = f"{story_id}-{chapter}-{origine}"
     if st.session_state.get("cle") != cle:
         st.session_state.update(cle=cle, t0=None, pause=0.0)
     if c1.button("▶", help="Rejouer depuis le début", use_container_width=True):
@@ -99,7 +100,7 @@ with st.sidebar:
         st.session_state.update(pause=(time.time() - st.session_state.t0) * st.session_state.vitesse, t0=None)
     if c3.button("⏭", help="Aller à la fin", use_container_width=True):
         st.session_state.update(t0=None, pause=1e9)
-    st.caption("Raccourci : /demo?story_id=leo&chapter=4")
+    st.caption("Raccourci : /demo?story_id=leo&chapter=4 (ajoutez &origine=exemple pour le rejeu de secours)")
     st.caption("Le mode Direct suit une génération lancée depuis le formulaire.")
 
 
@@ -209,7 +210,7 @@ def journal(etat: dict) -> str:
 
 @st.fragment(run_every=0.5)
 def ecran() -> None:
-    gen = charger(story_id, chapter)
+    gen = charger(story_id, chapter, origine)
     if gen is None:
         st.warning("Fichier en cours d'écriture, nouvelle lecture…")
         return
