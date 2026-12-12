@@ -140,6 +140,20 @@ def _interleave(segments: list[Block], images: list[Block]) -> list[Block]:
     return out
 
 
+def _place(segments: list[Block], images: list[Block], positions: list[int | None]) -> list[Block]:
+    """Put each image where the writer placed it, right after the text it shows.
+    Without positions (older results), spread them evenly."""
+    if not images or any(p is None for p in positions):
+        return _interleave(segments, images)
+    for i, img in enumerate(images):
+        img.css = "left" if i % 2 else ""
+    out: list[Block] = []
+    for number, segment in enumerate(segments, start=1):
+        out.append(segment)
+        out += [img for img, p in zip(images, positions) if max(1, min(p, len(segments))) == number]
+    return out
+
+
 def build_view(story: Story, result: GenerationResult, result_path: Path | None = None) -> LetterView:
     it = next(i for i in result.iterations if i.number == result.best_iteration)
     text = it.text
@@ -150,15 +164,15 @@ def build_view(story: Story, result: GenerationResult, result_path: Path | None 
         for s in text.segments
     ]
     search = [ROOT, storage.story_dir(story.id)] + ([result_path.parent] if result_path else [])
-    images = [Block(kind="image", src=src, alt=ill.moment)
-              for ill in it.illustrations if (src := _image_src(ill.path, search))]
+    found = [(Block(kind="image", src=src, alt=ill.moment), ill.after_segment)
+             for ill in it.illustrations if (src := _image_src(ill.path, search))]
     return LetterView(
         hero_name=hero,
         chapter=result.request.chapter_number,
         title=text.title,
         hook=text.hook or it.plan.hook,
         previously=_previously(story, result.request.chapter_number),
-        blocks=_interleave(segments, images),
+        blocks=_place(segments, [image for image, _ in found], [position for _, position in found]),
         choices=[Choice(i, o) for i, o in enumerate(text.next_options or it.plan.next_options, start=1)],
     )
 

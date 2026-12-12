@@ -43,7 +43,7 @@ def plan_chapter(story: Story, request: ChapterRequest, illustration_count: int,
 
 
 def write_chapter(story: Story, plan: ChapterPlan, costs: CostTracker,
-                  remarks: list[CriterionScore] | None = None) -> ChapterText:
+                  remarks: list[CriterionScore] | None = None, **_) -> ChapterText:
     hero = story.hero.first_name
     return ChapterText(
         title="L'escalier sous la tour",
@@ -58,13 +58,13 @@ def write_chapter(story: Story, plan: ChapterPlan, costs: CostTracker,
 
 
 def adapt_level(story: Story, text: ChapterText, child_share: float, costs: CostTracker,
-                remarks: list[CriterionScore] | None = None) -> ChapterText:
+                remarks: list[CriterionScore] | None = None, **_) -> ChapterText:
     return text.model_copy(update={"readability": {"child_share": child_share}})
 
 
 def illustrate(story: Story, plan: ChapterPlan, out_dir: Path, costs: CostTracker,
                previous: list[Illustration] | None = None,
-               remarks: list[CriterionScore] | None = None) -> list[Illustration]:
+               remarks: list[CriterionScore] | None = None, **_) -> list[Illustration]:
     return [Illustration(path=str(out_dir / f"{i + 1}.png"), moment=m, prompt="(stub)")
             for i, m in enumerate(plan.illustration_moments)]
 

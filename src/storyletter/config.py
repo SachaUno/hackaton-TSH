@@ -25,15 +25,36 @@ SCENARIST_MODEL = "claude-sonnet-5-5"
 WRITER_MODEL = "claude-sonnet-5-5"
 LEVEL_ADAPTER_MODEL = "claude-haiku-5-5"
 REVIEWER_MODEL = os.getenv("REVIEWER_MODEL", "gpt-5.5")
-IMAGE_MODEL = "gemini-3-pro-image-preview"  # TODO block B: confirm the Nano Banana model id
+IMAGE_MODEL = "gemini-3-pro-image"  # Nano Banana Pro; "gemini-nano-banana-3" is ~4x cheaper
+VISION_MODEL = "gemini-3.8-flash"  # describes the cast, plans shots, checks resemblance
+# Used instead when FAL_KEY is set:
+FAL_IMAGE_MODEL = "fal-ai/nano-banana-pro"  # reference sheets: drawn once, they drive every later image
+FAL_SCENE_MODEL = "fal-ai/bytedance/seedream/v4.5/edit"  # chapter illustrations, ~4x cheaper
+FAL_SCENE_SIZES = {"4:3": {"width": 2304, "height": 1728}}  # Seedream needs 3.7 MP or more
+FAL_VISION_MODEL = "google/gemini-3.8-flash"
+
+# --- Visual consistency (block B) ---
+IMAGE_SIZE = "2K"  # same price as 1K on the Pro model, sharper in print
+CONSISTENCY_THRESHOLD = 0.82  # below this an image is redrawn
+MAX_IMAGE_ATTEMPTS = 3
+CASTING_CANDIDATES = 2  # hero portraits to choose from
+MAX_CHARACTERS_PER_IMAGE = 4
+IMAGE_CONCURRENCY = 3
 
 # --- Prices in USD. TO VERIFY on the providers' pricing pages before the demo. ---
 PRICES_PER_MTOK = {  # (input, output) per million tokens
     "claude-sonnet-5-5": (2.0, 10.0),
     "claude-haiku-5-5": (0.10, 0.50),
+    "gemini-3.8-flash": (0.75, 3.75),  # until 2026-12-31
+    "google/gemini-3.8-flash": (0.75, 3.75),  # fallback, fal reports the real cost
     "gpt-5.5": (5.0, 30.0),  # third-party trackers, Dec 2026
 }
-PRICE_PER_IMAGE = {"gemini-3-pro-image-preview": 0.134}
+PRICE_PER_IMAGE = {
+    "gemini-3-pro-image": 0.134,
+    "gemini-nano-banana-3": 0.0504,
+    "fal-ai/nano-banana-pro": 0.15,
+    "fal-ai/bytedance/seedream/v4.5/edit": 0.04,
+}
 USD_TO_EUR = 0.92  # TO VERIFY
 
 # --- Reading affinity (decision Q21) ---
