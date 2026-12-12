@@ -7,6 +7,8 @@ replayed by a fake Claude. The image model, the judge and the reviewer are fakes
 import json
 import re
 import shutil
+import subprocess
+import sys
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -278,6 +280,9 @@ def test_a_chapter_file_of_block_a_gets_its_images(world):
     assert chapter.costs[-1].agent == "illustrator" and chapter.costs[-1].cost_eur > 0
     hero = ls.HeroSheet.model_validate_json((world.path / "hero.json").read_text(encoding="utf-8"))
     assert hero.reference_images == [vb.load("leo").find("Léo").sheet]
+    # And the letter to print shows each image after the passage it illustrates.
+    printed = (world.path / "letters" / "4.html").read_text(encoding="utf-8")
+    assert printed.count("data:image/png;base64") == 3
 
 
 def test_without_keys_the_loop_uses_stand_ins_and_says_so(world, monkeypatch):
@@ -362,3 +367,10 @@ def test_without_an_openai_key_the_reviewer_is_unavailable(monkeypatch):
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     with pytest.raises(AgentUnavailable):
         reviewer.review(None, None, None, [], CostTracker())
+
+
+def test_the_printed_letter_is_not_hidden_by_block_a():
+    """Both are called `letter`: in a fresh interpreter, the package must give ours."""
+    code = "from storyletter import letter; print(letter.view_of.__module__)"
+    done = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True)
+    assert done.stdout.strip() == "storyletter.letter"
