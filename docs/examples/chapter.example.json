@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "story_id": "leo",
+  "chapter_number": 4,
+  "iteration": 1,
+  "request": {"story_id": "leo", "chapter_number": 4, "choice_id": 1, "choice_text": "Descendre par la trappe", "free_idea": null, "feedback": "trop_dur"},
+  "plan": {
+    "summary": "Léo, Tom et Moustache descendent sous la tour et trouvent des traces de pas brillantes.",
+    "beats": ["La trappe grince", "Le noir, la torche", "Des traces qui brillent", "Une porte ronde"],
+    "hook_idea": "La trappe s'ouvre toute seule",
+    "cliffhanger_idea": "Derrière la porte, quelqu'un chante",
+    "next_choices": ["Frapper à la porte", "Regarder par le trou de la serrure"],
+    "illustration_ideas": ["Léo et Tom penchés sur la trappe, Moustache devant", "La porte ronde au bout du tunnel"]
+  },
+  "title": "Sous la tour",
+  "hook": "La trappe s'ouvre toute seule. Crac !",
+  "blocks": [
+    {"type": "narration", "text": "Léo prend la torche. Tom tient la corde. Moustache passe devant."},
+    {"type": "dialogue", "speaker": "Léo", "is_hero": true, "text": "Il fait noir !"},
+    {"type": "illustration", "id": "ill_1", "scene": "Léo et Tom penchés sur une trappe ouverte, Moustache qui descend l'escalier", "characters": ["Léo", "Tom", "Moustache"], "image_path": null},
+    {"type": "dialogue", "speaker": "Tom", "is_hero": false, "text": "Regarde, des traces qui brillent !"},
+    {"type": "narration", "text": "Au bout du tunnel, il y a une petite porte ronde."}
+  ],
+  "cliffhanger": "Derrière la porte, quelqu'un chante… avec la voix de la Reine !",
+  "next_choices": [{"id": 1, "text": "Frapper à la porte"}, {"id": 2, "text": "Regarder par le trou de la serrure"}],
+  "metrics": null,
+  "review": null,
+  "costs": []
+}
