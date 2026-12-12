@@ -1,6 +1,6 @@
 """Écran de démo : suivi d'une génération de chapitre, lisible sur projecteur.
 
-Lancer : streamlit run app/demo.py
+Ouvert par app/streamlit_app.py, adresse <base>/demo?story_id=leo&chapter=4.
 """
 
 from __future__ import annotations
@@ -10,7 +10,7 @@ import time
 
 import streamlit as st
 
-from adapter import AGENTS, CRITERES, Generation, charger, etat_a, lister
+from adapter import AGENTS, CRITERES, POIDS, Generation, charger, etat_a, lister
 
 st.set_page_config(page_title="Lettre-feuilleton : coulisses", page_icon="📬", layout="wide")
 
@@ -58,8 +58,6 @@ tr.moy td { border-top: 3px solid #333; font-weight: 800; }
 st.markdown(CSS, unsafe_allow_html=True)
 
 NOMS = {k: (nom, ico) for k, nom, ico in AGENTS}
-LIB = {k: lib for k, lib, _ in CRITERES}
-POIDS = {k: w for k, _, w in CRITERES}
 
 
 def fr(x: float, d: int = 1) -> str:
@@ -74,7 +72,8 @@ if not dispo:
 
 qp = st.query_params
 defaut = next(
-    (i for i, (s, c, _) in enumerate(dispo) if s == qp.get("story_id") and str(c) == qp.get("chapter")),
+    (i for i, (s, c, _) in enumerate(dispo)
+     if s == (qp.get("story_id") or qp.get("story")) and str(c) == qp.get("chapter")),
     0,
 )
 with st.sidebar:
@@ -86,7 +85,7 @@ with st.sidebar:
         format_func=lambda x: f"{x[0].capitalize().replace('Leo', 'Léo')}, chapitre {x[1]} ({x[2]})",
     )
     story_id, chapter, _ = choix
-    mode = st.radio("Mode", ["Rejeu", "Direct"], horizontal=True,
+    mode = st.radio("Mode", ["Rejeu", "Direct"], horizontal=True, index=1 if choix[2] == "en cours" else 0,
                     help="Rejeu : rejoue une génération enregistrée (sécurité démo). "
                          "Direct : suit le fichier pendant que la boucle tourne.")
     vitesse = st.select_slider("Vitesse du rejeu", [1, 2, 4, 8, 16], value=4)
@@ -100,7 +99,8 @@ with st.sidebar:
         st.session_state.update(pause=(time.time() - st.session_state.t0) * st.session_state.vitesse, t0=None)
     if c3.button("⏭", help="Aller à la fin", use_container_width=True):
         st.session_state.update(t0=None, pause=1e9)
-    st.caption("Raccourci : ajoutez ?story_id=leo&chapter=4 à l'adresse.")
+    st.caption("Raccourci : /demo?story_id=leo&chapter=4")
+    st.caption("Le mode Direct suit une génération lancée depuis le formulaire.")
 
 
 def instant(gen: Generation) -> float:
@@ -153,17 +153,18 @@ def table_scores(etat: dict, gen: Generation) -> str:
         return "<p style='font-size:1.3rem;color:#666'>En attente de la première note du relecteur…</p>"
     tete = "".join(f"<th>Itér. {it.n}</th>" for it in its)
     lignes = []
-    for k, lib, w in CRITERES:
+    for k, lib in CRITERES:
+        w = POIDS.get(k, 1)
         cells = ""
         for it in its:
             v = it.scores.get(k)
-            cells += f'<td class="c s{int(v)}">{int(v)}</td>' if v is not None else "<td class='c'>–</td>"
+            cells += f'<td class="c s{int(v)}">{int(v)}</td>' if v is not None else "<td class='c'>·</td>"
         poids = " <small>(×2)</small>" if w == 2 else ""
         lignes.append(f'<tr><td class="crit">{html.escape(lib)}{poids}</td>{cells}</tr>')
-    moy = "".join(f'<td class="c">{fr(it.moyenne())}</td>' for it in its)
+    moy = "".join(f'<td class="c">{fr(it.average)}</td>' for it in its)
     verd = "".join(
-        f'<td class="c {"verdict-ok" if it.valide(gen.thresholds) else "verdict-ko"}">'
-        f'{"✅ validé" if it.valide(gen.thresholds) else "↩ reprise"}</td>'
+        f'<td class="c {"verdict-ok" if it.passed else "verdict-ko"}">'
+        f'{"✅ validé" if it.passed else "↩ reprise"}</td>'
         for it in its
     )
     s = gen.thresholds
@@ -181,14 +182,19 @@ def remarques(etat: dict) -> str:
     if not its:
         return ""
     it = its[-1]
+    if not it.remarks:
+        return f"<h3>Itération {it.n}</h3><p style='font-size:1.2rem'>Remarques détaillées à la fin de la génération.</p>"
     ordre = sorted(CRITERES, key=lambda c: it.scores.get(c[0], 5))
+    noms = {k: nom for k, nom, _ in AGENTS}
     blocs = []
-    for k, lib, _ in ordre:
+    for k, lib in ordre:
         if k not in it.remarks:
             continue
         v = int(it.scores.get(k, 0))
         blocs.append(
-            f'<div class="remarque r{v}"><b>{html.escape(lib)} : {v}/5</b><br>{html.escape(it.remarks[k])}</div>'
+            f'<div class="remarque r{v}"><b>{html.escape(lib)} : {v}/5</b>'
+            + (f' <small>→ {noms.get(it.targets.get(k), "")}</small>' if it.targets.get(k) else "")
+            + f'<br>{html.escape(it.remarks[k])}</div>'
         )
     return f"<h3>Remarques du relecteur, itération {it.n}</h3>" + "".join(blocs)
 
@@ -209,13 +215,14 @@ def ecran() -> None:
         return
     t = instant(gen)
     etat = etat_a(gen, t)
-    prenom = gen.hero.get("name", story_id.capitalize())
+    prenom = gen.hero_name
     st.markdown(f"# 📬 {html.escape(prenom)}, chapitre {gen.chapter}")
-    st.markdown(
-        f'<div class="sous-titre">{html.escape(gen.title)} · choix de l\'enfant : '
-        f'<b>« {html.escape(gen.child_choice)} »</b></div>',
-        unsafe_allow_html=True,
-    )
+    morceaux = [html.escape(gen.title)] if gen.title else []
+    if gen.child_choice:
+        morceaux.append(f"choix de l'enfant : <b>« {html.escape(gen.child_choice)} »</b>")
+    if gen.status == "running":
+        morceaux.append("<b style='color:#1f4fd1'>génération en cours…</b>")
+    st.markdown(f'<div class="sous-titre">{" · ".join(morceaux)}</div>', unsafe_allow_html=True)
     st.markdown(bandeau_agents(etat, gen), unsafe_allow_html=True)
     if etat["actif"]:
         nom, ico = NOMS.get(etat["actif"].agent, (etat["actif"].agent, "•"))

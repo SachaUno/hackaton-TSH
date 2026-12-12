@@ -1,0 +1,633 @@
+{
+  "request": {
+    "story_id": "leo",
+    "chapter_number": 4,
+    "choice": {
+      "option_index": 1,
+      "free_idea": null
+    },
+    "feedback": null
+  },
+  "status": "lettre_a_relire",
+  "best_iteration": 3,
+  "iterations": [
+    {
+      "number": 1,
+      "plan": {
+        "hook": "Sous la trappe, il y a un tunnel… et au bout du tunnel, quelqu'un ronfle très, très fort !",
+        "beats": [
+          "Descente par la trappe",
+          "Paillettes d'or",
+          "Petite porte et ronflement"
+        ],
+        "cliffhanger": "Quelqu'un ronfle derrière la porte.",
+        "next_options": [
+          "Léo frappe à la petite porte ronde.",
+          "Léo suit les paillettes d'or plus loin dans le tunnel."
+        ],
+        "illustration_moments": [
+          "Léo, Tom et Moustache devant la trappe ouverte",
+          "Le tunnel, les paillettes d'or et la petite porte ronde"
+        ]
+      },
+      "text": {
+        "title": "Le tunnel aux paillettes d'or",
+        "hook": "Sous la trappe, il y a un tunnel… et au bout du tunnel, quelqu'un ronfle très, très fort !",
+        "segments": [
+          {
+            "reader": "parent",
+            "speaker": null,
+            "text": "La trappe grince. Un vieil escalier de pierre descend dans le noir. Ça sent la terre mouillée et les vieux champignons."
+          },
+          {
+            "reader": "parent",
+            "speaker": null,
+            "text": "Moustache passe le premier. Sa queue se dresse comme un point d'interrogation."
+          },
+          {
+            "reader": "child",
+            "speaker": "Léo",
+            "text": "On y va ? On y va !"
+          },
+          {
+            "reader": "parent",
+            "speaker": "Tom",
+            "text": "Et si on prévenait la Reine d'abord ?"
+          },
+          {
+            "reader": "parent",
+            "speaker": null,
+            "text": "Léo réfléchit. Il pose toujours mille questions. Mais cette fois, Moustache est déjà en bas, et il miaule très fort."
+          },
+          {
+            "reader": "child",
+            "speaker": "Léo",
+            "text": "Moustache a trouvé quelque chose !"
+          },
+          {
+            "reader": "parent",
+            "speaker": null,
+            "text": "Léo prend une torche. Les deux amis descendent une marche, puis deux, puis dix. En bas, un long tunnel tourne à gauche."
+          },
+          {
+            "reader": "parent",
+            "speaker": null,
+            "text": "Par terre, quelque chose brille à la lumière de la torche. Ce sont des paillettes d'or ! Elles forment un petit chemin, comme des miettes de pain."
+          },
+          {
+            "reader": "child",
+            "speaker": "Léo",
+            "text": "De l'or ! Comme sur la couronne !"
+          },
+          {
+            "reader": "parent",
+            "speaker": null,
+            "text": "Les paillettes mènent à une petite porte ronde. Sur la porte, il y a une serrure en forme de couronne. Et derrière la porte, on entend un bruit énorme…"
+          },
+          {
+            "reader": "parent",
+            "speaker": null,
+            "text": "RRRON… PSHHH… RRRON… PSHHH…"
+          },
+          {
+            "reader": "parent",
+            "speaker": "Tom",
+            "text": "Quelqu'un ronfle ! Ou quelque chose…"
+          },
+          {
+            "reader": "parent",
+            "speaker": null,
+            "text": "Moustache gratte la porte avec sa patte. Puis il regarde Léo avec ses grands yeux verts, comme pour dire : à toi de décider, chevalier."
+          },
+          {
+            "reader": "child",
+            "speaker": "Léo",
+            "text": "Je suis un chevalier. Je n'ai pas peur."
+          },
+          {
+            "reader": "parent",
+            "speaker": null,
+            "text": "Léo remonte ses lunettes rouges sur son nez. Son cœur fait boum, boum, boum."
+          }
+        ],
+        "next_options": [
+          "Léo frappe à la petite porte ronde.",
+          "Léo suit les paillettes d'or plus loin dans le tunnel."
+        ],
+        "readability": {
+          "words_per_sentence": 8.1,
+          "child_share": 0.2
+        }
+      },
+      "illustrations": [
+        {
+          "path": "examples/leo_chapter_4/illustrations/1-trappe.svg",
+          "moment": "Léo, Tom et Moustache devant la trappe ouverte",
+          "prompt": "(exemple dessiné à la main)",
+          "resemblance_score": null
+        },
+        {
+          "path": "examples/leo_chapter_4/illustrations/2-tunnel.svg",
+          "moment": "Le tunnel, les paillettes d'or et la petite porte ronde",
+          "prompt": "(exemple dessiné à la main)",
+          "resemblance_score": null
+        }
+      ],
+      "review": {
+        "scores": [
+          {
+            "criterion": "envie_de_lire",
+            "score": 3,
+            "remark": "La fin manque de suspense : rien n'appelle la suite.",
+            "target_agent": "scenarist"
+          },
+          {
+            "criterion": "respect_du_choix",
+            "score": 4,
+            "remark": "Léo descend bien par la trappe, comme choisi.",
+            "target_agent": "writer"
+          },
+          {
+            "criterion": "coherence",
+            "score": 2,
+            "remark": "Le chat Moustache disparaît sans explication alors qu'il menait les héros.",
+            "target_agent": "writer"
+          },
+          {
+            "criterion": "niveau_de_lecture",
+            "score": 4,
+            "remark": "Phrases courtes, lisible pour un CP avec l'aide du parent.",
+            "target_agent": null
+          },
+          {
+            "criterion": "adapte_a_l_age",
+            "score": 5,
+            "remark": "Rien d'effrayant : le tunnel reste rassurant.",
+            "target_agent": null
+          },
+          {
+            "criterion": "visuel",
+            "score": 4,
+            "remark": "Léo est reconnaissable, mais ses lunettes rouges manquent sur l'image 2.",
+            "target_agent": "illustrator"
+          }
+        ],
+        "weighted_average": 3.38,
+        "passed": false,
+        "summary": "Cohérence insuffisante : Moustache a disparu. Retour au scénariste et au rédacteur."
+      },
+      "costs": [
+        {
+          "agent": "scenarist",
+          "model": "claude-sonnet-5-5",
+          "input_tokens": 2100,
+          "output_tokens": 650,
+          "images": 0,
+          "cost_usd": 0.0107,
+          "duration_s": 6.0
+        },
+        {
+          "agent": "writer",
+          "model": "claude-sonnet-5-5",
+          "input_tokens": 3400,
+          "output_tokens": 1500,
+          "images": 0,
+          "cost_usd": 0.0218,
+          "duration_s": 9.0
+        },
+        {
+          "agent": "level_adapter",
+          "model": "claude-haiku-5-5",
+          "input_tokens": 2600,
+          "output_tokens": 1300,
+          "images": 0,
+          "cost_usd": 0.00091,
+          "duration_s": 5.0
+        },
+        {
+          "agent": "illustrator",
+          "model": "gemini-3-pro-image-preview",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "images": 2,
+          "cost_usd": 0.268,
+          "duration_s": 12.0
+        },
+        {
+          "agent": "reviewer",
+          "model": "gpt-5",
+          "input_tokens": 4200,
+          "output_tokens": 520,
+          "images": 0,
+          "cost_usd": 0.01045,
+          "duration_s": 6.0
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "plan": {
+        "hook": "Sous la trappe, il y a un tunnel… et au bout du tunnel, quelqu'un ronfle très, très fort !",
+        "beats": [
+          "Descente par la trappe",
+          "Paillettes d'or",
+          "Petite porte et ronflement"
+        ],
+        "cliffhanger": "Quelqu'un ronfle derrière la porte.",
+        "next_options": [
+          "Léo frappe à la petite porte ronde.",
+          "Léo suit les paillettes d'or plus loin dans le tunnel."
+        ],
+        "illustration_moments": [
+          "Léo, Tom et Moustache devant la trappe ouverte",
+          "Le tunnel, les paillettes d'or et la petite porte ronde"
+        ]
+      },
+      "text": {
+        "title": "Le tunnel aux paillettes d'or",
+        "hook": "Sous la trappe, il y a un tunnel… et au bout du tunnel, quelqu'un ronfle très, très fort !",
+        "segments": [
+          {
+            "reader": "parent",
+            "speaker": null,
+            "text": "La trappe grince. Un vieil escalier de pierre descend dans le noir. Ça sent la terre mouillée et les vieux champignons."
+          },
+          {
+            "reader": "parent",
+            "speaker": null,
+            "text": "Moustache passe le premier. Sa queue se dresse comme un point d'interrogation."
+          },
+          {
+            "reader": "child",
+            "speaker": "Léo",
+            "text": "On y va ? On y va !"
+          },
+          {
+            "reader": "parent",
+            "speaker": "Tom",
+            "text": "Et si on prévenait la Reine d'abord ?"
+          },
+          {
+            "reader": "parent",
+            "speaker": null,
+            "text": "Léo réfléchit. Il pose toujours mille questions. Mais cette fois, Moustache est déjà en bas, et il miaule très fort."
+          },
+          {
+            "reader": "child",
+            "speaker": "Léo",
+            "text": "Moustache a trouvé quelque chose !"
+          },
+          {
+            "reader": "parent",
+            "speaker": null,
+            "text": "Léo prend une torche. Les deux amis descendent une marche, puis deux, puis dix. En bas, un long tunnel tourne à gauche."
+          },
+          {
+            "reader": "parent",
+            "speaker": null,
+            "text": "Par terre, quelque chose brille à la lumière de la torche. Ce sont des paillettes d'or ! Elles forment un petit chemin, comme des miettes de pain."
+          },
+          {
+            "reader": "child",
+            "speaker": "Léo",
+            "text": "De l'or ! Comme sur la couronne !"
+          },
+          {
+            "reader": "parent",
+            "speaker": null,
+            "text": "Les paillettes mènent à une petite porte ronde. Sur la porte, il y a une serrure en forme de couronne. Et derrière la porte, on entend un bruit énorme…"
+          },
+          {
+            "reader": "parent",
+            "speaker": null,
+            "text": "RRRON… PSHHH… RRRON… PSHHH…"
+          },
+          {
+            "reader": "parent",
+            "speaker": "Tom",
+            "text": "Quelqu'un ronfle ! Ou quelque chose…"
+          },
+          {
+            "reader": "parent",
+            "speaker": null,
+            "text": "Moustache gratte la porte avec sa patte. Puis il regarde Léo avec ses grands yeux verts, comme pour dire : à toi de décider, chevalier."
+          },
+          {
+            "reader": "child",
+            "speaker": "Léo",
+            "text": "Je suis un chevalier. Je n'ai pas peur."
+          },
+          {
+            "reader": "parent",
+            "speaker": null,
+            "text": "Léo remonte ses lunettes rouges sur son nez. Son cœur fait boum, boum, boum."
+          }
+        ],
+        "next_options": [
+          "Léo frappe à la petite porte ronde.",
+          "Léo suit les paillettes d'or plus loin dans le tunnel."
+        ],
+        "readability": {
+          "words_per_sentence": 8.1,
+          "child_share": 0.2
+        }
+      },
+      "illustrations": [
+        {
+          "path": "examples/leo_chapter_4/illustrations/1-trappe.svg",
+          "moment": "Léo, Tom et Moustache devant la trappe ouverte",
+          "prompt": "(exemple dessiné à la main)",
+          "resemblance_score": null
+        },
+        {
+          "path": "examples/leo_chapter_4/illustrations/2-tunnel.svg",
+          "moment": "Le tunnel, les paillettes d'or et la petite porte ronde",
+          "prompt": "(exemple dessiné à la main)",
+          "resemblance_score": null
+        }
+      ],
+      "review": {
+        "scores": [
+          {
+            "criterion": "envie_de_lire",
+            "score": 4,
+            "remark": "La petite porte ronde donne envie de lire la suite.",
+            "target_agent": null
+          },
+          {
+            "criterion": "respect_du_choix",
+            "score": 5,
+            "remark": "Choix respecté et mis en valeur.",
+            "target_agent": null
+          },
+          {
+            "criterion": "coherence",
+            "score": 4,
+            "remark": "Moustache revient et guide Léo dans le tunnel.",
+            "target_agent": null
+          },
+          {
+            "criterion": "niveau_de_lecture",
+            "score": 2,
+            "remark": "Les répliques de Léo sont trop longues pour un enfant qui déchiffre.",
+            "target_agent": "level_adapter"
+          },
+          {
+            "criterion": "adapte_a_l_age",
+            "score": 5,
+            "remark": "Contenu adapté.",
+            "target_agent": null
+          },
+          {
+            "criterion": "visuel",
+            "score": 4,
+            "remark": "Les lunettes rouges manquent toujours sur l'image 2.",
+            "target_agent": "illustrator"
+          }
+        ],
+        "weighted_average": 4.0,
+        "passed": false,
+        "summary": "Moyenne atteinte mais niveau de lecture à 2 : retour à l'adaptateur."
+      },
+      "costs": [
+        {
+          "agent": "scenarist",
+          "model": "claude-sonnet-5-5",
+          "input_tokens": 2300,
+          "output_tokens": 700,
+          "images": 0,
+          "cost_usd": 0.0116,
+          "duration_s": 6.0
+        },
+        {
+          "agent": "writer",
+          "model": "claude-sonnet-5-5",
+          "input_tokens": 3900,
+          "output_tokens": 1450,
+          "images": 0,
+          "cost_usd": 0.0223,
+          "duration_s": 8.0
+        },
+        {
+          "agent": "level_adapter",
+          "model": "claude-haiku-5-5",
+          "input_tokens": 2500,
+          "output_tokens": 1250,
+          "images": 0,
+          "cost_usd": 0.000875,
+          "duration_s": 5.0
+        },
+        {
+          "agent": "reviewer",
+          "model": "gpt-5",
+          "input_tokens": 4300,
+          "output_tokens": 500,
+          "images": 0,
+          "cost_usd": 0.010374999999999999,
+          "duration_s": 6.0
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "plan": {
+        "hook": "Sous la trappe, il y a un tunnel… et au bout du tunnel, quelqu'un ronfle très, très fort !",
+        "beats": [
+          "Descente par la trappe",
+          "Paillettes d'or",
+          "Petite porte et ronflement"
+        ],
+        "cliffhanger": "Quelqu'un ronfle derrière la porte.",
+        "next_options": [
+          "Léo frappe à la petite porte ronde.",
+          "Léo suit les paillettes d'or plus loin dans le tunnel."
+        ],
+        "illustration_moments": [
+          "Léo, Tom et Moustache devant la trappe ouverte",
+          "Le tunnel, les paillettes d'or et la petite porte ronde"
+        ]
+      },
+      "text": {
+        "title": "Le tunnel aux paillettes d'or",
+        "hook": "Sous la trappe, il y a un tunnel… et au bout du tunnel, quelqu'un ronfle très, très fort !",
+        "segments": [
+          {
+            "reader": "parent",
+            "speaker": null,
+            "text": "La trappe grince. Un vieil escalier de pierre descend dans le noir. Ça sent la terre mouillée et les vieux champignons."
+          },
+          {
+            "reader": "parent",
+            "speaker": null,
+            "text": "Moustache passe le premier. Sa queue se dresse comme un point d'interrogation."
+          },
+          {
+            "reader": "child",
+            "speaker": "Léo",
+            "text": "On y va ? On y va !"
+          },
+          {
+            "reader": "parent",
+            "speaker": "Tom",
+            "text": "Et si on prévenait la Reine d'abord ?"
+          },
+          {
+            "reader": "parent",
+            "speaker": null,
+            "text": "Léo réfléchit. Il pose toujours mille questions. Mais cette fois, Moustache est déjà en bas, et il miaule très fort."
+          },
+          {
+            "reader": "child",
+            "speaker": "Léo",
+            "text": "Moustache a trouvé quelque chose !"
+          },
+          {
+            "reader": "parent",
+            "speaker": null,
+            "text": "Léo prend une torche. Les deux amis descendent une marche, puis deux, puis dix. En bas, un long tunnel tourne à gauche."
+          },
+          {
+            "reader": "parent",
+            "speaker": null,
+            "text": "Par terre, quelque chose brille à la lumière de la torche. Ce sont des paillettes d'or ! Elles forment un petit chemin, comme des miettes de pain."
+          },
+          {
+            "reader": "child",
+            "speaker": "Léo",
+            "text": "De l'or ! Comme sur la couronne !"
+          },
+          {
+            "reader": "parent",
+            "speaker": null,
+            "text": "Les paillettes mènent à une petite porte ronde. Sur la porte, il y a une serrure en forme de couronne. Et derrière la porte, on entend un bruit énorme…"
+          },
+          {
+            "reader": "parent",
+            "speaker": null,
+            "text": "RRRON… PSHHH… RRRON… PSHHH…"
+          },
+          {
+            "reader": "parent",
+            "speaker": "Tom",
+            "text": "Quelqu'un ronfle ! Ou quelque chose…"
+          },
+          {
+            "reader": "parent",
+            "speaker": null,
+            "text": "Moustache gratte la porte avec sa patte. Puis il regarde Léo avec ses grands yeux verts, comme pour dire : à toi de décider, chevalier."
+          },
+          {
+            "reader": "child",
+            "speaker": "Léo",
+            "text": "Je suis un chevalier. Je n'ai pas peur."
+          },
+          {
+            "reader": "parent",
+            "speaker": null,
+            "text": "Léo remonte ses lunettes rouges sur son nez. Son cœur fait boum, boum, boum."
+          }
+        ],
+        "next_options": [
+          "Léo frappe à la petite porte ronde.",
+          "Léo suit les paillettes d'or plus loin dans le tunnel."
+        ],
+        "readability": {
+          "words_per_sentence": 8.1,
+          "child_share": 0.2
+        }
+      },
+      "illustrations": [
+        {
+          "path": "examples/leo_chapter_4/illustrations/1-trappe.svg",
+          "moment": "Léo, Tom et Moustache devant la trappe ouverte",
+          "prompt": "(exemple dessiné à la main)",
+          "resemblance_score": null
+        },
+        {
+          "path": "examples/leo_chapter_4/illustrations/2-tunnel.svg",
+          "moment": "Le tunnel, les paillettes d'or et la petite porte ronde",
+          "prompt": "(exemple dessiné à la main)",
+          "resemblance_score": null
+        }
+      ],
+      "review": {
+        "scores": [
+          {
+            "criterion": "envie_de_lire",
+            "score": 5,
+            "remark": "Très bonne fin à suspense.",
+            "target_agent": null
+          },
+          {
+            "criterion": "respect_du_choix",
+            "score": 5,
+            "remark": "Choix respecté.",
+            "target_agent": null
+          },
+          {
+            "criterion": "coherence",
+            "score": 4,
+            "remark": "Cohérent avec les chapitres 1 à 3.",
+            "target_agent": null
+          },
+          {
+            "criterion": "niveau_de_lecture",
+            "score": 4,
+            "remark": "Répliques de Léo de 3 à 6 mots, syllabes simples.",
+            "target_agent": null
+          },
+          {
+            "criterion": "adapte_a_l_age",
+            "score": 5,
+            "remark": "Contenu adapté.",
+            "target_agent": null
+          },
+          {
+            "criterion": "visuel",
+            "score": 5,
+            "remark": "Léo et ses lunettes rouges sur les deux images.",
+            "target_agent": null
+          }
+        ],
+        "weighted_average": 4.62,
+        "passed": true,
+        "summary": "Chapitre validé."
+      },
+      "costs": [
+        {
+          "agent": "level_adapter",
+          "model": "claude-haiku-5-5",
+          "input_tokens": 2400,
+          "output_tokens": 1200,
+          "images": 0,
+          "cost_usd": 0.0008399999999999999,
+          "duration_s": 5.0
+        },
+        {
+          "agent": "illustrator",
+          "model": "gemini-3-pro-image-preview",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "images": 1,
+          "cost_usd": 0.134,
+          "duration_s": 7.0
+        },
+        {
+          "agent": "reviewer",
+          "model": "gpt-5",
+          "input_tokens": 4400,
+          "output_tokens": 480,
+          "images": 0,
+          "cost_usd": 0.0103,
+          "duration_s": 5.0
+        }
+      ]
+    }
+  ],
+  "total_cost_usd": 0.50215,
+  "total_cost_eur": 0.461978,
+  "total_duration_s": 80.0,
+  "ai_calls": 12,
+  "started_at": "2026-12-12T10:30:00",
+  "finished_at": "2026-12-12T10:31:41"
+}

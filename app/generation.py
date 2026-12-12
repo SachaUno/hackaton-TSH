@@ -1,100 +1,121 @@
 """Point d'appel unique vers la génération du chapitre suivant (bloc C).
 
-Deux modes, choisis par la variable d'environnement GENERATION_MODE :
-- "factice" (par défaut) : rejoue l'exemple de Léo en accéléré et écrit le
-  chapitre suivant dans `app/.factice/`, pour la démo sans API ;
-- "reel" : lance la commande du bloc C donnée par GENERATION_CMD, par exemple
-  GENERATION_CMD="python -m pipeline.run --story {story_id} --chapter {chapter} --retour {retour}"
-  ({retour} est le chemin du fichier JSON du retour de l'enfant).
+`lancer_generation()` ne bloque pas : la génération tourne dans un fil d'exécution
+et écrit sa progression dans `app/.runs/<id>-<n>.json`, que l'écran de démo lit
+en mode Direct. Deux modes, choisis par GENERATION_MODE :
+- "factice" (défaut) : rejoue l'exemple Léo ch. 4 en accéléré et écrit le
+  résultat dans `app/.factice/stories/<id>/chapters/<n>.json`. Aucun appel d'API.
+- "reel" : appelle `storyletter.pipeline.generate()` (bloc C), qui enregistre
+  le résultat dans `data/stories/<id>/chapters/<n>.json`.
 """
 
 from __future__ import annotations
 
 import json
 import os
-import shlex
-import subprocess
 import threading
 import time
-from datetime import datetime
+import traceback
 from pathlib import Path
 
-from adapter import APP_DIR, DATA_DIR, FACTICE_DIR, FIXTURES_DIR, REPO_DIR
+from adapter import FACTICE_DIR, FIXTURES_DIR, RUNS_DIR
 
-RETOURS_DIR = APP_DIR / ".retours"
+_verrou = threading.Lock()
+_en_cours: set[tuple[str, int]] = set()
 
 
 def mode() -> str:
     return os.environ.get("GENERATION_MODE", "factice").strip().lower()
 
 
-def enregistrer_retour(story_id: str, chapter: int, retour: dict) -> Path:
-    RETOURS_DIR.mkdir(parents=True, exist_ok=True)
-    horodatage = datetime.now().strftime("%Y%m%d-%H%M%S")
-    p = RETOURS_DIR / f"{story_id}-ch{chapter:02d}-{horodatage}.json"
-    contenu = {"story_id": story_id, "chapter": chapter, "recu_le": horodatage} | retour
-    p.write_text(json.dumps(contenu, ensure_ascii=False, indent=2), encoding="utf-8")
-    return p
+def lancer_generation(story_id: str, chapter: int, option_index: int | None,
+                      free_idea: str | None, feedback: str | None) -> dict:
+    """Lance la génération du chapitre `chapter` (celui qui suit la lettre lue).
 
-
-def lancer_generation(story_id: str, chapter: int, retour: dict) -> dict:
-    """Lance la génération du chapitre `chapter + 1` à partir du retour de l'enfant.
-
-    Ne bloque pas : renvoie tout de suite {"mode", "chapitre", "retour", ...}.
+    feedback : "trop_facile" | "parfait" | "trop_dur" (models.Feedback).
     """
-    chemin = enregistrer_retour(story_id, chapter, retour)
-    suivant = chapter + 1
-    if mode() == "reel":
-        modele = os.environ.get("GENERATION_CMD", "")
-        if not modele:
-            raise RuntimeError("GENERATION_MODE=reel mais GENERATION_CMD est vide.")
-        cmd = modele.format(story_id=story_id, chapter=suivant, retour=chemin)
-        log = open(RETOURS_DIR / f"{chemin.stem}.log", "w")
-        proc = subprocess.Popen(shlex.split(cmd), cwd=REPO_DIR, stdout=log, stderr=subprocess.STDOUT)
-        return {"mode": "reel", "chapitre": suivant, "retour": str(chemin), "pid": proc.pid, "cmd": cmd}
-    threading.Thread(
-        target=_generation_factice, args=(story_id, suivant, retour), daemon=True
-    ).start()
-    return {"mode": "factice", "chapitre": suivant, "retour": str(chemin)}
+    cle = (story_id, chapter)
+    with _verrou:
+        if cle in _en_cours:
+            return {"mode": mode(), "chapitre": chapter, "deja_en_cours": True}
+        _en_cours.add(cle)
+    choice = {"option_index": option_index, "free_idea": free_idea or None}
+    prog = _Progression(story_id, chapter, choice, feedback)
+    cible = _reel if mode() == "reel" else _factice
+    threading.Thread(target=_executer, args=(cible, prog, cle), daemon=True).start()
+    return {"mode": mode(), "chapitre": chapter, "progression": str(prog.path)}
 
 
-def _modele_factice(story_id: str) -> dict:
-    for base in (DATA_DIR, FIXTURES_DIR):
-        fichiers = sorted((base / story_id).glob("chapitre-*.json")) if (base / story_id).exists() else []
-        if fichiers:
-            return json.loads(fichiers[-1].read_text(encoding="utf-8"))
-    return json.loads((FIXTURES_DIR / "leo" / "chapitre-04.json").read_text(encoding="utf-8"))
+class _Progression:
+    """Fichier de progression lu par l'écran de démo (adapter.depuis_progression)."""
+
+    def __init__(self, story_id: str, chapter: int, choice: dict, feedback: str | None):
+        RUNS_DIR.mkdir(parents=True, exist_ok=True)
+        self.path = RUNS_DIR / f"{story_id}-{chapter}.json"
+        self.t0 = time.monotonic()
+        self.doc = {"story_id": story_id, "chapter": chapter, "choice": choice,
+                    "feedback": feedback, "status": "running", "events": []}
+        self._ecrire()
+
+    def on_event(self, step: str, data: dict) -> None:
+        data = {k: (v.model_dump(mode="json") if hasattr(v, "model_dump") else
+                    v.value if hasattr(v, "value") else v) for k, v in (data or {}).items()}
+        self.doc["events"].append({"t": round(time.monotonic() - self.t0, 1), "step": step, "data": data})
+        self._ecrire()
+
+    def fin(self, status: str) -> None:
+        self.doc["status"] = status
+        self._ecrire()
+
+    def _ecrire(self) -> None:
+        tmp = self.path.with_suffix(".tmp")
+        tmp.write_text(json.dumps(self.doc, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
+        tmp.replace(self.path)
 
 
-def _generation_factice(story_id: str, chapter: int, retour: dict, vitesse: float = 4.0) -> None:
-    """Écrit le fichier au fil de l'eau, comme le ferait la vraie boucle."""
-    modele = _modele_factice(story_id)
-    choix = retour.get("idee") or retour.get("choix_label") or modele.get("child_choice", "")
-    dest = FACTICE_DIR / story_id / f"chapitre-{chapter:02d}.json"
+def _executer(cible, prog: _Progression, cle) -> None:
+    try:
+        cible(prog)
+        prog.fin("done")
+    except Exception as exc:  # la démo ne doit pas planter : l'erreur s'affiche à l'écran
+        traceback.print_exc()
+        prog.on_event("error", {"message": f"{type(exc).__name__}: {exc}"})
+        prog.fin("error")
+    finally:
+        with _verrou:
+            _en_cours.discard(cle)
+
+
+def _reel(prog: _Progression) -> None:
+    from storyletter.models import ChapterRequest, ChildChoice, Feedback
+    from storyletter.pipeline import generate
+
+    d = prog.doc
+    c = d["choice"]
+    choice = ChildChoice(**c) if (c.get("option_index") or c.get("free_idea")) else None
+    request = ChapterRequest(story_id=d["story_id"], chapter_number=d["chapter"], choice=choice,
+                             feedback=Feedback(d["feedback"]) if d["feedback"] else None)
+    generate(request, on_event=prog.on_event)
+
+
+def _factice(prog: _Progression, vitesse: float = 4.0) -> None:
+    """Rejoue l'exemple au rythme des durées enregistrées, divisées par `vitesse`."""
+    modele = json.loads((FIXTURES_DIR / "leo" / "chapters" / "4.json").read_text(encoding="utf-8"))
+    pas = {"scenarist", "writer", "level_adapter", "illustrator", "reviewer"}
+    for it in modele["iterations"]:
+        n = it["number"]
+        for c in it["costs"]:
+            if c["agent"] in pas:
+                prog.on_event(c["agent"], {"iteration": n})
+            time.sleep(c["duration_s"] / vitesse)
+        cout = sum(c["cost_usd"] for c in it["costs"])
+        prog.on_event("iteration_done", {"iteration": n, "score": it["review"]["weighted_average"],
+                                         "passed": it["review"]["passed"], "cost_usd": cout,
+                                         "review": it["review"]})
+    d = prog.doc
+    resultat = modele | {"request": {"story_id": d["story_id"], "chapter_number": d["chapter"],
+                                     "choice": d["choice"], "feedback": d["feedback"]}}
+    dest: Path = FACTICE_DIR / d["story_id"] / "chapters" / f"{d['chapter']}.json"
     dest.parent.mkdir(parents=True, exist_ok=True)
-    doc = modele | {
-        "story_id": story_id,
-        "chapter": chapter,
-        "child_choice": choix,
-        "status": "running",
-        "events": [],
-        "iterations": [],
-    }
-    debut = time.monotonic()
-    for ev in modele.get("events", []):
-        attente = ev["t"] / vitesse - (time.monotonic() - debut)
-        if attente > 0:
-            time.sleep(attente)
-        doc["events"].append(ev | {"t": round(time.monotonic() - debut, 1)})
-        if ev["agent"] == "relecteur":
-            n = ev["iteration"]
-            doc["iterations"] += [it for it in modele.get("iterations", []) if it.get("n") == n]
-        _ecrire(dest, doc)
-    doc["status"] = "done"
-    _ecrire(dest, doc)
-
-
-def _ecrire(dest: Path, doc: dict) -> None:
-    tmp = dest.with_suffix(".tmp")
-    tmp.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
-    tmp.replace(dest)
+    dest.write_text(json.dumps(resultat, ensure_ascii=False, indent=2), encoding="utf-8")
+    prog.on_event("done", {"status": modele["status"]})

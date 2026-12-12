@@ -1,14 +1,23 @@
-"""Demo screen and family feedback form (block D, Antoine).
+"""Écran de démo et formulaire de retour des familles (bloc D, Antoine).
 
-Run: uv run streamlit run app/streamlit_app.py
-Pages planned:
-- Generation: pick a story, choice and feedback, run storyletter.pipeline.generate(on_event=...),
-  show active agent, iteration, score per iteration, reviewer remarks, cumulative cost.
-- Feedback form (opened by the QR code): ?story=<id>&chapter=<n> -> options, free idea, feedback.
+Lancer : uv run streamlit run app/streamlit_app.py
+- Formulaire du QR code (page d'accueil) : <base>?story_id=<id>&chapter=<n>
+  (même adresse que storyletter.letter.feedback_url, base = FEEDBACK_BASE_URL).
+- Écran de démo pour le projecteur : <base>/demo?story_id=<id>&chapter=<n>
 """
+
+import sys
+from pathlib import Path
 
 import streamlit as st
 
-st.set_page_config(page_title="Lettre-feuilleton", layout="wide")
-st.title("Lettre-feuilleton : génération du chapitre suivant")
-st.info("À construire (bloc D).")
+APP = Path(__file__).resolve().parent
+for chemin in (APP, APP.parent / "src"):  # marche aussi sans `uv sync`
+    if str(chemin) not in sys.path:
+        sys.path.insert(0, str(chemin))
+
+pages = [
+    st.Page("vues/retour.py", title="Et ensuite ?", icon="✉️", default=True),
+    st.Page("vues/demo.py", title="Coulisses (démo)", icon="🔍", url_path="demo"),
+]
+st.navigation(pages, position="sidebar").run()
