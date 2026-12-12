@@ -1,5 +1,7 @@
 # Script de la démo Historia (4 min, 10 slides)
 
+Slides : docs/slides/demo-slides.html (ouvrir dans Chrome)
+
 Slides : https://claude.ai/artifact/SnnaQ7sXvUimm1W4jPQNnZ — flèche droite pour avancer.
 
 1. **Léo, 6 ans, est le héros** (0:00-0:25) — ANTOINE
