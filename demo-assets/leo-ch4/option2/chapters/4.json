@@ -1,0 +1,596 @@
+{
+  "request": {
+    "story_id": "leo",
+    "chapter_number": 4,
+    "choice": {
+      "option_index": 2,
+      "free_idea": null
+    },
+    "feedback": "trop_dur"
+  },
+  "status": "lettre_a_relire",
+  "best_iteration": 1,
+  "iterations": [
+    {
+      "number": 1,
+      "plan": {
+        "hook": "Léo a trouvé une trappe secrète. Mais la Reine ne la connaît pas !",
+        "beats": [
+          "Léo dit à Tom : on doit d'abord prévenir la Reine. Tom veut foncer, mais Léo reste ferme. Ils courent à la salle du trône avec Moustache.",
+          "Léo montre la trappe sur un dessin ou la décrit à la Reine. Il lui demande : sais-tu où elle mène ? La Reine est surprise : elle connaît tout le château, mais elle ne connaît pas cette trappe.",
+          "La Reine prend une lanterne et vient avec eux. Tom tire sur l'anneau en fer avec sa corde. La trappe s'ouvre en grinçant.",
+          "Moustache se penche, ses poils se dressent. Léo éclaire avec la lanterne. En bas, des marches et, tout au fond, une petite lueur bleue qui brille."
+        ],
+        "cliffhanger": "Au fond de l'escalier sombre, une petite lueur bleue brille... comme la pierre de la couronne.",
+        "next_options": [
+          "Descendre l'escalier avec la Reine",
+          "Envoyer Moustache voir d'abord",
+          "Attacher la corde et descendre doucement"
+        ],
+        "illustration_moments": [
+          "Léo, lunettes rouges, court dans le couloir du château avec Tom et Moustache, vers la salle du trône.",
+          "Léo parle à la Reine Dupuis devant le coussin rouge vide. Il lève la main pour poser sa question, la Reine a l'air surprise.",
+          "Léo, la Reine et Tom ouvrent la trappe : Tom tire l'anneau en fer avec la corde, Léo tient la lanterne.",
+          "Léo se penche au-dessus de la trappe ouverte avec Moustache. En bas, dans le noir, une petite lueur bleue brille."
+        ],
+        "summary": "Léo, prudent, choisit de prévenir la Reine avant d'ouvrir la trappe. Il court avec Tom et Moustache à la salle du trône. Léo pose les bonnes questions à la Reine, qui connaît chaque recoin du château. Elle leur dit qu'elle ne savait pas que la trappe existait. Elle vient avec eux, et ils ouvrent la trappe ensemble. En bas, il y a un noir profond et une petite lueur bleue qui brille. Le mystère de la trappe avance, celui de la couronne aussi, sans rien résoudre."
+      },
+      "text": {
+        "title": "La Reine ne sait pas",
+        "hook": "Léo a trouvé une trappe secrète. Mais la Reine ne la connaît pas !",
+        "segments": [
+          {
+            "reader": "parent",
+            "speaker": null,
+            "text": "Léo regarde la trappe. Tom veut l'ouvrir tout de suite. Mais Léo réfléchit."
+          },
+          {
+            "reader": "child",
+            "speaker": "Léo",
+            "text": "Non, Tom. Attends !"
+          },
+          {
+            "reader": "parent",
+            "speaker": "Tom",
+            "text": "Pourquoi ? On est des chevaliers !"
+          },
+          {
+            "reader": "child",
+            "speaker": "Léo",
+            "text": "Allons voir la Reine."
+          },
+          {
+            "reader": "parent",
+            "speaker": null,
+            "text": "Ils courent dans le couloir du château. Moustache court devant eux. Ils arrivent à la salle du trône."
+          },
+          {
+            "reader": "parent",
+            "speaker": null,
+            "text": "La Reine Dupuis est assise près du coussin rouge vide. Léo lève la main. Il a une question."
+          },
+          {
+            "reader": "child",
+            "speaker": "Léo",
+            "text": "Reine, une trappe !"
+          },
+          {
+            "reader": "child",
+            "speaker": "Léo",
+            "text": "Ça mène où ?"
+          },
+          {
+            "reader": "parent",
+            "speaker": "La Reine Dupuis",
+            "text": "Une trappe ? Je connais tout le château. Mais celle-là, je ne la connais pas !"
+          },
+          {
+            "reader": "parent",
+            "speaker": null,
+            "text": "La Reine prend une lanterne. Elle vient avec eux jusqu'à la tour."
+          },
+          {
+            "reader": "child",
+            "speaker": "Léo",
+            "text": "Merci, Reine !"
+          },
+          {
+            "reader": "parent",
+            "speaker": null,
+            "text": "Tom attache sa corde à l'anneau en fer. Il tire fort."
+          },
+          {
+            "reader": "child",
+            "speaker": "Léo",
+            "text": "Tire, Tom ! Vas-y !"
+          },
+          {
+            "reader": "parent",
+            "speaker": null,
+            "text": "La trappe s'ouvre en grinçant. Léo tient la lanterne."
+          },
+          {
+            "reader": "child",
+            "speaker": "Léo",
+            "text": "Un escalier !"
+          },
+          {
+            "reader": "parent",
+            "speaker": null,
+            "text": "Moustache se penche sur le trou. Ses poils se dressent. Léo éclaire les marches. Tout au fond, quelque chose brille."
+          },
+          {
+            "reader": "child",
+            "speaker": "Léo",
+            "text": "Oh ! Une lueur bleue !"
+          },
+          {
+            "reader": "parent",
+            "speaker": null,
+            "text": "Au fond de l'escalier sombre, une petite lueur bleue brille... comme la pierre de la couronne."
+          }
+        ],
+        "next_options": [
+          "Descendre l'escalier avec la Reine",
+          "Envoyer Moustache voir d'abord",
+          "Attacher la corde et descendre doucement"
+        ],
+        "cliffhanger": "Au fond de l'escalier sombre, une petite lueur bleue brille... comme la pierre de la couronne.",
+        "illustrations": [
+          {
+            "scene": "Léo, lunettes rouges, court dans le couloir du château avec Tom et Moustache, vers la salle du trône. Ils sont pressés.",
+            "characters": [
+              "Léo",
+              "Tom",
+              "Moustache"
+            ],
+            "after_segment": 5
+          },
+          {
+            "scene": "Léo parle à la Reine Dupuis devant le coussin rouge vide. Il lève la main, la Reine a l'air surprise.",
+            "characters": [
+              "Léo",
+              "La Reine Dupuis"
+            ],
+            "after_segment": 9
+          },
+          {
+            "scene": "Léo, la Reine et Tom ouvrent la trappe au pied de la tour. Tom tire l'anneau en fer avec la corde, Léo tient la lanterne.",
+            "characters": [
+              "Léo",
+              "La Reine Dupuis",
+              "Tom"
+            ],
+            "after_segment": 15
+          },
+          {
+            "scene": "Léo se penche au-dessus de la trappe ouverte avec Moustache. En bas, dans le noir, une petite lueur bleue brille. Léo est étonné.",
+            "characters": [
+              "Léo",
+              "Moustache"
+            ],
+            "after_segment": 17
+          }
+        ],
+        "readability": {
+          "words": 173.0,
+          "sentences": 39.0,
+          "words_per_sentence": 4.44,
+          "syllables_per_word": 1.26,
+          "child_share": 0.139,
+          "child_words_per_line": 3.0,
+          "rare_word_pct": 10.7
+        }
+      },
+      "illustrations": [
+        {
+          "path": "data/stories/leo/illustrations/ch4/it1/image1_try2.jpg",
+          "moment": "Léo, lunettes rouges, court dans le couloir du château avec Tom et Moustache, vers la salle du trône. Ils sont pressés.",
+          "prompt": "Art style for the whole image: Franco-Belgian children's comic (ligne claire): clean even black outlines, flat bright colours, very light cel shading, rounded friendly shapes, readable backgrounds. Universe: storybook Middle Ages: warm grey stone castle, wooden doors, torches, banners, tunics and capes, no modern objects. Draw one new illustration. Scene: Léo and Tom run energetically down the stone castle corridor, while Moustache races just ahead of them with his tail held straight up in the air. Framing: Medium-wide shot, tracking side angle. Exactly these characters, each once, and nobody else: Léo, Tom, Moustache. Clearly visible: Léo running; Tom running; Moustache leading the way; stone corridor walls. Must not appear anywhere: La couronne de la Reine; La trappe. The reference sheets are models only: never reproduce their layout or their plain background. Paint one full scene: the characters stand inside the setting and do the action, the background reaches every edge, and each character appears once, seen from a single angle. No text, letters, captions, speech bubbles or watermark. One single scene: no panels, no collage, no character sheet layout. Not photorealistic. Gentle content suitable for children aged 6 to 12. Fix from the previous attempt: Make the castle corridor fully indoors with stone ceilings.",
+          "resemblance_score": 0.72,
+          "characters": [
+            "Léo",
+            "Tom",
+            "Moustache"
+          ],
+          "passage": "Léo regarde la trappe. Tom veut l'ouvrir tout de suite. Mais Léo réfléchit. Léo : « Non, Tom. Attends ! » Tom : « Pourquoi ? On est des chevaliers ! » Léo : « Allons voir la Reine. » Ils courent dans le couloir du château. Moustache court devant eux. Ils arrivent à la salle du trône.",
+          "after_segment": 5
+        },
+        {
+          "path": "data/stories/leo/illustrations/ch4/it1/image2_try3.jpg",
+          "moment": "Léo parle à la Reine Dupuis devant le coussin rouge vide. Il lève la main, la Reine a l'air surprise.",
+          "prompt": "Art style for the whole image: Franco-Belgian children's comic (ligne claire): clean even black outlines, flat bright colours, very light cel shading, rounded friendly shapes, readable backgrounds. Universe: storybook Middle Ages: warm grey stone castle, wooden doors, torches, banners, tunics and capes, no modern objects. Draw one new illustration. Scene: Léo stands before the throne and raises one hand to ask a question, while Queen Dupuis sits beside the empty velvet cushion, looking puzzled and surprised. Framing: Medium shot, eye-level facing the throne dais. Exactly these characters, each once, and nobody else: Léo, La Reine Dupuis. Clearly visible: Léo raising his hand; Queen Dupuis looking surprised; empty velvet cushion on the throne. Must not appear anywhere: La couronne de la Reine. The reference sheets are models only: never reproduce their layout or their plain background. Paint one full scene: the characters stand inside the setting and do the action, the background reaches every edge, and each character appears once, seen from a single angle. No text, letters, captions, speech bubbles or watermark. One single scene: no panels, no collage, no character sheet layout. Not photorealistic. Gentle content suitable for children aged 6 to 12. Fix from the previous attempt: Seat Queen Dupuis next to the throne so the red velvet cushion remains empty. La Reine Dupuis: Sitting on the throne cushion instead of beside it. The Queen is sitting directly on the throne rather than beside an empty velvet cushion.",
+          "resemblance_score": 0.75,
+          "characters": [
+            "Léo",
+            "La Reine Dupuis"
+          ],
+          "passage": "La Reine Dupuis est assise près du coussin rouge vide. Léo lève la main. Il a une question. Léo : « Reine, une trappe ! » Léo : « Ça mène où ? » La Reine Dupuis : « Une trappe ? Je connais tout le château. Mais celle-là, je ne la connais pas ! »",
+          "after_segment": 9
+        },
+        {
+          "path": "data/stories/leo/illustrations/ch4/it1/image3_try1.jpg",
+          "moment": "Léo, la Reine et Tom ouvrent la trappe au pied de la tour. Tom tire l'anneau en fer avec la corde, Léo tient la lanterne.",
+          "prompt": "Art style for the whole image: Franco-Belgian children's comic (ligne claire): clean even black outlines, flat bright colours, very light cel shading, rounded friendly shapes, readable backgrounds. Universe: storybook Middle Ages: warm grey stone castle, wooden doors, torches, banners, tunics and capes, no modern objects. Draw one new illustration. Scene: Tom leans back and strains on the rope secured to the iron ring, pulling the wooden hatch open with a creak, as Léo holds up the glowing lantern to reveal the stairs below. Framing: Wide shot, slightly elevated angle. Exactly these characters, each once, and nobody else: Léo, La Reine Dupuis, Tom. Clearly visible: wooden hatch pulling open; rope tied to the iron ring; stone stairs underneath; Léo holding the lantern. Must not appear anywhere: La couronne de la Reine. The reference sheets are models only: never reproduce their layout or their plain background. Paint one full scene: the characters stand inside the setting and do the action, the background reaches every edge, and each character appears once, seen from a single angle. No text, letters, captions, speech bubbles or watermark. One single scene: no panels, no collage, no character sheet layout. Not photorealistic. Gentle content suitable for children aged 6 to 12.",
+          "resemblance_score": 0.45,
+          "characters": [
+            "Léo",
+            "La Reine Dupuis",
+            "Tom"
+          ],
+          "passage": "La Reine prend une lanterne. Elle vient avec eux jusqu'à la tour. Léo : « Merci, Reine ! » Tom attache sa corde à l'anneau en fer. Il tire fort. Léo : « Tire, Tom ! Vas-y ! » La trappe s'ouvre en grinçant. Léo tient la lanterne. Léo : « Un escalier ! »",
+          "after_segment": 15
+        },
+        {
+          "path": "data/stories/leo/illustrations/ch4/it1/image4_try3.jpg",
+          "moment": "Léo se penche au-dessus de la trappe ouverte avec Moustache. En bas, dans le noir, une petite lueur bleue brille. Léo est étonné.",
+          "prompt": "Art style for the whole image: Franco-Belgian children's comic (ligne claire): clean even black outlines, flat bright colours, very light cel shading, rounded friendly shapes, readable backgrounds. Universe: storybook Middle Ages: warm grey stone castle, wooden doors, torches, banners, tunics and capes, no modern objects. Draw one new illustration. Scene: Léo crouches at the edge of the open hatch and lowers the lantern to illuminate the dark stone stairway, beside Moustache whose fur bristles as both stare at a tiny blue glow shining far down below. Framing: High-angle close shot looking past Léo into the opening. Exactly these characters, each once, and nobody else: Léo, Moustache. Clearly visible: open hatch opening; Moustache with bristling fur; lantern light on dark stone steps; faint blue glow in the darkness below. Must not appear anywhere: La couronne de la Reine. The reference sheets are models only: never reproduce their layout or their plain background. Paint one full scene: the characters stand inside the setting and do the action, the background reaches every edge, and each character appears once, seen from a single angle. No text, letters, captions, speech bubbles or watermark. One single scene: no panels, no collage, no character sheet layout. Not photorealistic. Gentle content suitable for children aged 6 to 12. Fix from the previous attempt: Draw Moustache's fur visibly puffed and bristling as he peers into the hatch. Moustache: Fur is smooth rather than bristling Moustache's fur does not bristle with alarm as described.",
+          "resemblance_score": 0.7,
+          "characters": [
+            "Léo",
+            "Moustache"
+          ],
+          "passage": "Moustache se penche sur le trou. Ses poils se dressent. Léo éclaire les marches. Tout au fond, quelque chose brille. Léo : « Oh ! Une lueur bleue ! »",
+          "after_segment": 17
+        }
+      ],
+      "review": {
+        "scores": [
+          {
+            "criterion": "envie_de_lire",
+            "score": 5,
+            "remark": "Bonne accroche, progression claire, et fin efficace avec la lueur bleue qui rappelle la couronne.",
+            "target_agent": null
+          },
+          {
+            "criterion": "respect_du_choix",
+            "score": 5,
+            "remark": "Le choix est suivi tout de suite : Léo refuse d’ouvrir et va vraiment prévenir la Reine.",
+            "target_agent": null
+          },
+          {
+            "criterion": "coherence",
+            "score": 5,
+            "remark": "Le chapitre respecte les lieux, objets et rôles : trappe, corde de Tom, Reine Dupuis, Moustache et mystère de la couronne restent cohérents.",
+            "target_agent": null
+          },
+          {
+            "criterion": "niveau_de_lecture",
+            "score": 4,
+            "remark": "Les répliques enfant sont courtes, mais quelques mots restent difficiles pour un CP signalé “trop dur” : “trappe”, “escalier”, “lueur”. Les remplacer ou les accompagner par des mots plus simples.",
+            "target_agent": "level_adapter"
+          },
+          {
+            "criterion": "adapte_a_l_age",
+            "score": 5,
+            "remark": "Le ton reste doux et aventureux, sans peur excessive ni violence. Le parent peut lire facilement le texte à voix haute.",
+            "target_agent": null
+          },
+          {
+            "criterion": "visuel",
+            "score": 4,
+            "remark": "Les images sont globalement claires et dans le style demandé. Image 2 : le coussin rouge vide n’est pas vraiment visible, alors qu’il est important pour rappeler la couronne disparue.",
+            "target_agent": "illustrator"
+          }
+        ],
+        "weighted_average": 4.75,
+        "passed": true,
+        "summary": "Chapitre solide, fidèle au choix de l’enfant, avec un bon suspense final. La principale correction concerne le niveau CP après un retour “trop dur” : alléger quelques mots lus par l’enfant. Côté illustration, ajouter clairement le coussin rouge vide en image 2."
+      },
+      "costs": [
+        {
+          "agent": "scenarist",
+          "model": "claude-sonnet-5-5",
+          "input_tokens": 3238,
+          "output_tokens": 837,
+          "images": 0,
+          "cost_usd": 0.014845999999999998,
+          "duration_s": 7.21
+        },
+        {
+          "agent": "writer",
+          "model": "claude-sonnet-5-5",
+          "input_tokens": 4833,
+          "output_tokens": 1442,
+          "images": 0,
+          "cost_usd": 0.024085999999999996,
+          "duration_s": 8.34
+        },
+        {
+          "agent": "level_adapter",
+          "model": "claude-haiku-5-5",
+          "input_tokens": 3906,
+          "output_tokens": 5348,
+          "images": 0,
+          "cost_usd": 0.0030646000000000002,
+          "duration_s": 20.64
+        },
+        {
+          "agent": "illustrator",
+          "model": "google/gemini-3.8-flash",
+          "input_tokens": 3078,
+          "output_tokens": 2302,
+          "images": 0,
+          "cost_usd": 0.021882,
+          "duration_s": 20.235859000007622
+        },
+        {
+          "agent": "illustrator",
+          "model": "fal-ai/nano-banana-pro",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "images": 1,
+          "cost_usd": 0.15,
+          "duration_s": 26.865633375011384
+        },
+        {
+          "agent": "illustrator",
+          "model": "fal-ai/nano-banana-pro",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "images": 1,
+          "cost_usd": 0.15,
+          "duration_s": 28.765162499970756
+        },
+        {
+          "agent": "illustrator",
+          "model": "fal-ai/nano-banana-pro",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "images": 1,
+          "cost_usd": 0.15,
+          "duration_s": 29.969909084029496
+        },
+        {
+          "agent": "illustrator",
+          "model": "fal-ai/nano-banana-pro",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "images": 1,
+          "cost_usd": 0.15,
+          "duration_s": 30.37937208393123
+        },
+        {
+          "agent": "illustrator",
+          "model": "fal-ai/nano-banana-pro",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "images": 1,
+          "cost_usd": 0.15,
+          "duration_s": 36.50179179094266
+        },
+        {
+          "agent": "illustrator",
+          "model": "fal-ai/bytedance/seedream/v4.5/edit",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "images": 1,
+          "cost_usd": 0.04,
+          "duration_s": 61.35112429095898
+        },
+        {
+          "agent": "illustrator",
+          "model": "fal-ai/bytedance/seedream/v4.5/edit",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "images": 1,
+          "cost_usd": 0.04,
+          "duration_s": 69.35406645794865
+        },
+        {
+          "agent": "illustrator",
+          "model": "fal-ai/bytedance/seedream/v4.5/edit",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "images": 1,
+          "cost_usd": 0.04,
+          "duration_s": 71.94899308308959
+        },
+        {
+          "agent": "illustrator",
+          "model": "google/gemini-3.8-flash",
+          "input_tokens": 7175,
+          "output_tokens": 620,
+          "images": 0,
+          "cost_usd": 0.0154125,
+          "duration_s": 15.84026258403901
+        },
+        {
+          "agent": "illustrator",
+          "model": "google/gemini-3.8-flash",
+          "input_tokens": 9351,
+          "output_tokens": 926,
+          "images": 0,
+          "cost_usd": 0.0209715,
+          "duration_s": 15.851162208011374
+        },
+        {
+          "agent": "illustrator",
+          "model": "google/gemini-3.8-flash",
+          "input_tokens": 9343,
+          "output_tokens": 488,
+          "images": 0,
+          "cost_usd": 0.0176745,
+          "duration_s": 18.133420958998613
+        },
+        {
+          "agent": "illustrator",
+          "model": "fal-ai/bytedance/seedream/v4.5/edit",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "images": 1,
+          "cost_usd": 0.04,
+          "duration_s": 56.681214292068034
+        },
+        {
+          "agent": "illustrator",
+          "model": "google/gemini-3.8-flash",
+          "input_tokens": 7175,
+          "output_tokens": 694,
+          "images": 0,
+          "cost_usd": 0.0159675,
+          "duration_s": 18.035630582948215
+        },
+        {
+          "agent": "illustrator",
+          "model": "fal-ai/bytedance/seedream/v4.5/edit",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "images": 1,
+          "cost_usd": 0.04,
+          "duration_s": 67.91513733298052
+        },
+        {
+          "agent": "illustrator",
+          "model": "fal-ai/bytedance/seedream/v4.5/edit",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "images": 1,
+          "cost_usd": 0.04,
+          "duration_s": 79.45537033409346
+        },
+        {
+          "agent": "illustrator",
+          "model": "google/gemini-3.8-flash",
+          "input_tokens": 9351,
+          "output_tokens": 957,
+          "images": 0,
+          "cost_usd": 0.021204,
+          "duration_s": 18.806223166990094
+        },
+        {
+          "agent": "illustrator",
+          "model": "google/gemini-3.8-flash",
+          "input_tokens": 9343,
+          "output_tokens": 580,
+          "images": 0,
+          "cost_usd": 0.0183645,
+          "duration_s": 17.0059241669951
+        },
+        {
+          "agent": "illustrator",
+          "model": "fal-ai/bytedance/seedream/v4.5/edit",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "images": 1,
+          "cost_usd": 0.04,
+          "duration_s": 53.63838400004897
+        },
+        {
+          "agent": "illustrator",
+          "model": "google/gemini-3.8-flash",
+          "input_tokens": 7175,
+          "output_tokens": 684,
+          "images": 0,
+          "cost_usd": 0.0158925,
+          "duration_s": 17.48594183300156
+        },
+        {
+          "agent": "illustrator",
+          "model": "fal-ai/bytedance/seedream/v4.5/edit",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "images": 1,
+          "cost_usd": 0.04,
+          "duration_s": 58.51717637502588
+        },
+        {
+          "agent": "illustrator",
+          "model": "fal-ai/bytedance/seedream/v4.5/edit",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "images": 1,
+          "cost_usd": 0.04,
+          "duration_s": 77.64473812491633
+        },
+        {
+          "agent": "illustrator",
+          "model": "google/gemini-3.8-flash",
+          "input_tokens": 9343,
+          "output_tokens": 403,
+          "images": 0,
+          "cost_usd": 0.017037,
+          "duration_s": 14.716454459005035
+        },
+        {
+          "agent": "illustrator",
+          "model": "google/gemini-3.8-flash",
+          "input_tokens": 9351,
+          "output_tokens": 872,
+          "images": 0,
+          "cost_usd": 0.0205665,
+          "duration_s": 17.657818333012983
+        },
+        {
+          "agent": "illustrator",
+          "model": "fal-ai/bytedance/seedream/v4.5/edit",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "images": 1,
+          "cost_usd": 0.04,
+          "duration_s": 66.44568729202729
+        },
+        {
+          "agent": "illustrator",
+          "model": "google/gemini-3.8-flash",
+          "input_tokens": 7146,
+          "output_tokens": 474,
+          "images": 0,
+          "cost_usd": 0.014274,
+          "duration_s": 15.63262195896823
+        },
+        {
+          "agent": "illustrator",
+          "model": "fal-ai/bytedance/seedream/v4.5/edit",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "images": 1,
+          "cost_usd": 0.04,
+          "duration_s": 60.785861084004864
+        },
+        {
+          "agent": "illustrator",
+          "model": "google/gemini-3.8-flash",
+          "input_tokens": 7146,
+          "output_tokens": 514,
+          "images": 0,
+          "cost_usd": 0.014574,
+          "duration_s": 13.651249708957039
+        },
+        {
+          "agent": "illustrator",
+          "model": "fal-ai/bytedance/seedream/v4.5/edit",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "images": 1,
+          "cost_usd": 0.04,
+          "duration_s": 68.64473375002854
+        },
+        {
+          "agent": "illustrator",
+          "model": "google/gemini-3.8-flash",
+          "input_tokens": 7146,
+          "output_tokens": 551,
+          "images": 0,
+          "cost_usd": 0.0148515,
+          "duration_s": 18.581812833086587
+        },
+        {
+          "agent": "reviewer",
+          "model": "gpt-5.5",
+          "input_tokens": 3268,
+          "output_tokens": 898,
+          "images": 0,
+          "cost_usd": 0.04328,
+          "duration_s": 15.329259167076088
+        }
+      ]
+    }
+  ],
+  "total_cost_usd": 1.5439486,
+  "total_cost_eur": 1.420432712,
+  "total_duration_s": 642.0524770410266,
+  "ai_calls": 34,
+  "started_at": "2026-12-12T14:14:41.910562",
+  "finished_at": "2026-12-12T14:25:23.965934"
+}
