@@ -125,7 +125,7 @@ def test_next_chapter_reuses_the_place_and_its_last_view(story, tmp_path):
     assert fake.images[0][3][-1].parent.name == "ch4"
 
 
-def test_fal_draws_sheets_with_pro_and_scenes_with_seedream(tmp_path, monkeypatch):
+def test_fal_draws_sheets_with_nano_banana_and_scenes_with_seedream(tmp_path, monkeypatch):
     calls = []
 
     class Sdk:
@@ -144,11 +144,12 @@ def test_fal_draws_sheets_with_pro_and_scenes_with_seedream(tmp_path, monkeypatc
     client.image("p", tmp_path / "sheet", costs, [("Leo", sheet)], "16:9")
     client.image("p", tmp_path / "image1", costs, [("Leo", sheet)], scene=True)
 
-    (pro, pro_args), (seedream, seedream_args) = calls
-    assert pro == "fal-ai/nano-banana-pro/edit" and pro_args["prompt"].startswith("Image 1: Leo")
+    (banana, banana_args), (seedream, seedream_args) = calls
+    assert banana == "fal-ai/nano-banana/edit" and banana_args["prompt"].startswith("Image 1: Leo")
+    assert "resolution" not in banana_args  # the standard model has a single size
     assert seedream == "fal-ai/bytedance/seedream/v4.5/edit" and seedream_args["prompt"].startswith("Figure 1: Leo")
     assert seedream_args["image_size"]["width"] * seedream_args["image_size"]["height"] >= 2560 * 1440
-    assert round(costs.total_usd, 2) == 0.19
+    assert round(costs.total_usd, 2) == 0.08
 
 
 def test_heavy_references_are_lightened_for_the_judge_only(tmp_path):

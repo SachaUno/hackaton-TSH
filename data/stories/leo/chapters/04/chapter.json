@@ -1,0 +1,224 @@
+{
+  "schema_version": "1.0",
+  "story_id": "leo",
+  "chapter_number": 4,
+  "iteration": 1,
+  "request": {
+    "story_id": "leo",
+    "chapter_number": 4,
+    "choice_id": 1,
+    "choice_text": "Descendre par la trappe",
+    "free_idea": null,
+    "feedback": "trop_dur"
+  },
+  "plan": {
+    "summary": "Léo, prudent, pose ses questions puis descend par la trappe avec Tom et Moustache. En bas, un petit couloir sombre. Léo trouve une lueur bleue au bout. C'est une petite salle secrète avec des traces de pas minuscules et un coussin rouge, comme celui du trône, mais vide. La couronne n'y est pas. On entend un bruit de pas qui s'éloigne.",
+    "beats": [
+      "Léo regarde la trappe et pose ses questions : « Et si c'est profond ? » Tom propose la corde. Léo l'attache à l'anneau en fer.",
+      "Ils descendent un par un. Moustache saute en premier et miaule doucement pour dire : par ici.",
+      "Dans le couloir noir, Léo lève son épée en bois pour toucher les murs. Il voit une lueur bleue au bout.",
+      "Ils arrivent dans une petite salle secrète. Il y a un coussin rouge vide et de petites traces de pas dans la poussière.",
+      "Léo remarque que les traces sont toutes petites, plus petites que les pieds de Tom. Un bruit de pas s'éloigne dans le noir."
+    ],
+    "hook_idea": "Léo descend dans le noir… et au fond, une lumière bleue brille !",
+    "cliffhanger_idea": "Léo entend des petits pas qui courent dans le noir. Sur le coussin, il trouve une petite plume bleue. Qui était là juste avant eux ?",
+    "next_choices": [
+      "Suivre les petits pas",
+      "Regarder la lumière bleue de près",
+      "Remonter dire tout à la Reine"
+    ],
+    "illustration_ideas": [
+      "Léo, avec ses lunettes rouges, attache la corde à l'anneau en fer de la trappe. Tom tient le bouclier et Moustache regarde dans le trou noir.",
+      "Léo descend le couloir sombre, son épée en bois devant lui. Moustache marche devant, et une lueur bleue brille au bout.",
+      "Dans la petite salle secrète, Léo se penche sur de petites traces de pas près d'un coussin rouge vide. Tom et Moustache sont derrière lui, les yeux grands ouverts."
+    ]
+  },
+  "title": "Le noir sous la tour",
+  "hook": "Léo descend dans le noir… et une lumière bleue brille !",
+  "blocks": [
+    {
+      "type": "narration",
+      "text": "Léo regarde la trappe en bois. Le trou est tout noir. Léo se gratte la tête. Il a mille questions dans la tête."
+    },
+    {
+      "type": "dialogue",
+      "speaker": "Léo",
+      "is_hero": true,
+      "text": "C'est profond ?"
+    },
+    {
+      "type": "dialogue",
+      "speaker": "Tom",
+      "is_hero": false,
+      "text": "On a la corde ! Allez, on descend !"
+    },
+    {
+      "type": "dialogue",
+      "speaker": "Léo",
+      "is_hero": true,
+      "text": "Il y a quelqu'un ?"
+    },
+    {
+      "type": "narration",
+      "text": "Tom tend la corde à Léo. Léo l'attache à l'anneau en fer. Il fait un gros nœud bien serré."
+    },
+    {
+      "type": "illustration",
+      "id": "ill_1",
+      "scene": "Léo, avec ses lunettes rouges, attache la corde à l'anneau en fer de la trappe. Tom tient le bouclier et Moustache regarde dans le trou noir.",
+      "characters": [
+        "Léo",
+        "Tom",
+        "Moustache"
+      ],
+      "image_path": "data/stories/leo/illustrations/ch4/text/image1_try2.jpg"
+    },
+    {
+      "type": "narration",
+      "text": "Moustache saute en premier. Il miaule tout doux. C'est sa façon de dire : par ici. Léo et Tom descendent un par un, avec la corde."
+    },
+    {
+      "type": "dialogue",
+      "speaker": "Léo",
+      "is_hero": true,
+      "text": "Il fait noir !"
+    },
+    {
+      "type": "narration",
+      "text": "Un petit couloir s'ouvre devant eux. Léo lève son épée en bois. Il touche les murs froids et lisses. Moustache marche devant, la queue en l'air."
+    },
+    {
+      "type": "dialogue",
+      "speaker": "Léo",
+      "is_hero": true,
+      "text": "Regarde, une lumière !"
+    },
+    {
+      "type": "illustration",
+      "id": "ill_2",
+      "scene": "Léo avance dans le couloir sombre, son épée en bois devant lui. Moustache marche devant, et une lueur bleue brille au bout.",
+      "characters": [
+        "Léo",
+        "Moustache",
+        "Tom"
+      ],
+      "image_path": "data/stories/leo/illustrations/ch4/text/image2_try1.jpg"
+    },
+    {
+      "type": "narration",
+      "text": "Au bout du couloir, une petite salle secrète. Un coussin rouge est posé là. Il est vide. Par terre, la poussière a gardé des traces de pas."
+    },
+    {
+      "type": "dialogue",
+      "speaker": "Léo",
+      "is_hero": true,
+      "text": "Pas de couronne !"
+    },
+    {
+      "type": "dialogue",
+      "speaker": "Léo",
+      "is_hero": true,
+      "text": "Ces pas sont petits."
+    },
+    {
+      "type": "dialogue",
+      "speaker": "Tom",
+      "is_hero": false,
+      "text": "Plus petits que mes pieds !"
+    },
+    {
+      "type": "dialogue",
+      "speaker": "Léo",
+      "is_hero": true,
+      "text": "Oh là là !"
+    },
+    {
+      "type": "illustration",
+      "id": "ill_3",
+      "scene": "Dans la petite salle secrète, Léo se penche sur de petites traces de pas près d'un coussin rouge vide. Tom et Moustache sont derrière lui, les yeux grands ouverts.",
+      "characters": [
+        "Léo",
+        "Tom",
+        "Moustache"
+      ],
+      "image_path": "data/stories/leo/illustrations/ch4/text/image3_try2.jpg"
+    },
+    {
+      "type": "narration",
+      "text": "Soudain, un bruit vient du noir. Ce sont des petits pas. Ils courent et s'éloignent. Sur le coussin, Léo trouve une plume bleue, toute douce."
+    },
+    {
+      "type": "dialogue",
+      "speaker": "Léo",
+      "is_hero": true,
+      "text": "Qui était là ?"
+    }
+  ],
+  "cliffhanger": "Des petits pas courent dans le noir. Qui était là juste avant eux ?",
+  "next_choices": [
+    {
+      "id": 1,
+      "text": "Suivre les petits pas"
+    },
+    {
+      "id": 2,
+      "text": "Voir la lumière bleue de près"
+    },
+    {
+      "id": 3,
+      "text": "Remonter voir la Reine"
+    }
+  ],
+  "metrics": {
+    "words": 205,
+    "sentences": 38,
+    "words_per_sentence": 5.39,
+    "syllables_per_word": 1.21,
+    "rare_word_ratio": null,
+    "child_word_ratio": 0.122,
+    "child_words_per_line": 3.12
+  },
+  "review": null,
+  "costs": [
+    {
+      "agent": "scenarist",
+      "model": "claude-sonnet-5-5",
+      "calls": 1,
+      "input_tokens": 3244,
+      "output_tokens": 730,
+      "images": 0,
+      "duration_s": 7.13,
+      "cost_eur": 0.011858
+    },
+    {
+      "agent": "writer",
+      "model": "claude-sonnet-5-5",
+      "calls": 1,
+      "input_tokens": 4610,
+      "output_tokens": 1393,
+      "images": 0,
+      "duration_s": 8.45,
+      "cost_eur": 0.019909
+    },
+    {
+      "agent": "level_adapter",
+      "model": "claude-haiku-5-5",
+      "calls": 1,
+      "input_tokens": 3774,
+      "output_tokens": 6328,
+      "images": 0,
+      "duration_s": 24.64,
+      "cost_eur": 0.003046
+    },
+    {
+      "agent": "illustrator",
+      "model": "fal-ai/bytedance/seedream/v4.5/edit",
+      "calls": 30,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "images": 18,
+      "duration_s": 1029.29,
+      "cost_eur": 0.8727
+    }
+  ]
+}

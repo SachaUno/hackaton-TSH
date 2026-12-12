@@ -1,9 +1,9 @@
 # Cohérence des héros et de l'univers (bloc B)
 
-Images seulement. Avec fal.ai : Nano Banana Pro dessine les feuilles de référence, Seedream 4.5 les scènes
-(avec une clé Gemini seule, Nano Banana Pro fait les deux). La méthode reprend celle de TrueMotion (ancre par personnage, feuille de
+Images seulement. Avec fal.ai : Nano Banana (standard) dessine les feuilles de référence, Seedream 4.5 les scènes
+(avec une clé Gemini seule, Nano Banana fait les deux). La méthode reprend celle de TrueMotion (ancre par personnage, feuille de
 référence, liaison « image N = tel personnage », chaînage, réancrage) avec les modèles Gemini.
-Avec fal : 0,15 $ par feuille, 0,04 $ par scène.
+Avec fal : 0,04 $ par feuille ou par scène, à chaque essai.
 
 ## Du texte à l'image
 
@@ -69,8 +69,8 @@ que toute l'équipe dessine avec les mêmes références.
 `CASTING_CANDIDATES`, `IMAGE_SIZE`, `IMAGE_CONCURRENCY`. Le nombre d'images et la part lue par
 l'enfant viennent d'`AFFINITY_TABLE`, et remplacent la règle par défaut du bloc A.
 
-Coût des images avec fal, estimé et non mesuré : environ 6 $ par saison de 12 chapitres, retouches
-comprises.
+Coût des images avec fal, mesuré sur le chapitre 4 de Léo : 0,95 $, fiches comprises et trois essais
+par scène. Une saison de 12 chapitres coûte donc au plus environ 11 $. Lancer `chapter` sans `cast` ne dessine que les fiches dont le chapitre se sert.
 
 ## Pour les autres blocs
 
