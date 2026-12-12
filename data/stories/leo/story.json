@@ -1,0 +1,45 @@
+{
+  "id": "leo",
+  "hero": {
+    "first_name": "Léo",
+    "age": 6,
+    "school_class": "CP",
+    "reading_level": "Déchiffre des mots simples, syllabe par syllabe",
+    "appearance": "Cheveux bruns bouclés, lunettes rondes rouges, une dent en moins",
+    "personality": "Prudent, curieux, pose mille questions",
+    "relatives": [
+      {"name": "Mme Dupuis", "role": "sa maîtresse", "description": "Devient la Reine Dupuis dans l'histoire."},
+      {"name": "Tom", "role": "son copain", "description": "Devient son écuyer."},
+      {"name": "Moustache", "role": "son chat", "description": "Chat qui guide les héros."}
+    ],
+    "universe": "médiéval",
+    "art_style": "BD européenne",
+    "reference_image": null
+  },
+  "bible": {
+    "characters": {
+      "Léo": "Chevalier. Prudent, curieux, pose mille questions. Lunettes rondes rouges, une dent en moins.",
+      "Tom": "Écuyer de Léo, son copain.",
+      "Reine Dupuis": "Reine du château. Sa couronne a disparu.",
+      "Moustache": "Le chat de Léo. Il a mené les héros jusqu'à une trappe."
+    },
+    "places": {
+      "Le château": "Château de la Reine Dupuis.",
+      "La trappe": "Sous la tour du château. Personne ne sait où elle mène."
+    },
+    "objects": {
+      "La couronne": "Couronne de la Reine Dupuis, disparue."
+    },
+    "open_threads": [
+      "Qui a pris la couronne de la Reine Dupuis ?",
+      "Où mène la trappe sous la tour ?"
+    ],
+    "chapter_summaries": [
+      "Chapitres 1 à 3 : le chevalier Léo et son écuyer Tom ont découvert que la couronne de la Reine Dupuis a disparu. Le chat Moustache les a menés jusqu'à une trappe sous la tour du château."
+    ]
+  },
+  "current_chapter": 3,
+  "season_length": 12,
+  "reading_affinity": 2,
+  "last_options": ["Descendre par la trappe.", "Prévenir la Reine d'abord."]
+}

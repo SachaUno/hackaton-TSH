@@ -18,7 +18,7 @@ Note courte rédigée pendant le hackathon (12 décembre 2026). Elle situe le pr
 
 **Manulex.** [Manulex](http://www.manulex.org/fr/download.html) donne la fréquence de près de 48 900 formes de mots dans 54 manuels de lecture du CP au CM2, avec une fréquence par niveau (CP, CE1, CE2-CM2). C'est la référence pour savoir si un mot est familier à un enfant d'un âge donné. [Manulex-Infra](https://inframorph.github.io/infra/index.html) ajoute les correspondances graphèmes-phonèmes, utiles pour juger si un mot est déchiffrable par un lecteur de CP. Les deux sont sous licence Creative Commons **non commerciale** (BY-NC-SA) : un usage commercial par G2M demanderait l'accord des auteurs.
 
-**Ce que nous en retenons.** Le niveau de lecture est réglé par l'adaptateur (Claude Haiku), puis noté par le relecteur. Une mesure simple et explicable pourrait compléter cette note : longueur moyenne des phrases, et part des mots absents de Manulex au niveau de l'enfant. L'avis de l'enfant (« trop facile », « parfait », « trop dur ») sert de vérité terrain d'une semaine à l'autre.
+**Ce que nous en retenons.** Le niveau est mesuré par du code, pas seulement par un LLM (`src/storyletter/readability.py`) : mots par phrase, syllabes par mot (pyphen), part des mots rares dans Manulex pour la classe de l'enfant. L'adaptateur (Claude Haiku) ajuste le texte, et le relecteur note le niveau en s'appuyant sur ces mesures. L'avis de l'enfant (« trop facile », « parfait », « trop dur ») sert de vérité terrain d'une semaine à l'autre et fait évoluer la part du texte qu'il lit lui-même.
 
 ## 3. Boucles avec un LLM juge
 
@@ -29,6 +29,7 @@ Note courte rédigée pendant le hackathon (12 décembre 2026). Elle situe le pr
 **Nos choix.**
 - Le relecteur vient d'une autre famille (OpenAI) que l'écrivain (Claude), pour limiter l'auto-préférence.
 - Grille de six critères notés de 1 à 5, sortie JSON, avec un seuil (moyenne 4) et un plancher (aucun critère sous 3) pour qu'un bon score global ne cache pas un défaut grave.
+- Chaque remarque vise un agent précis (scénariste, rédacteur, adaptateur, dessinateur) : seuls les agents visés refont leur travail, ce qui réduit le coût d'une itération.
 - Trois itérations au plus, pour borner le coût et le temps. Chaque itération est conservée avec son score et son coût, ce qui permet de vérifier que la boucle améliore vraiment le texte.
 - Limite assumée : la grille n'est pas encore calibrée sur des notes humaines.
 

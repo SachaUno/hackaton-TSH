@@ -1,0 +1,778 @@
+{
+  "Story": {
+    "$defs": {
+      "Hero": {
+        "description": "Hero sheet. Fictional children only.",
+        "properties": {
+          "first_name": {
+            "title": "First Name",
+            "type": "string"
+          },
+          "age": {
+            "title": "Age",
+            "type": "integer"
+          },
+          "school_class": {
+            "enum": [
+              "CP",
+              "CE1",
+              "CE2",
+              "CM1",
+              "CM2"
+            ],
+            "title": "School Class",
+            "type": "string"
+          },
+          "reading_level": {
+            "description": "Free text from the brief.",
+            "title": "Reading Level",
+            "type": "string"
+          },
+          "appearance": {
+            "title": "Appearance",
+            "type": "string"
+          },
+          "personality": {
+            "title": "Personality",
+            "type": "string"
+          },
+          "relatives": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/Relative"
+            },
+            "title": "Relatives",
+            "type": "array"
+          },
+          "universe": {
+            "description": "médiéval, espace, ninja, aventure…",
+            "title": "Universe",
+            "type": "string"
+          },
+          "art_style": {
+            "description": "BD européenne, comic US, manga…",
+            "title": "Art Style",
+            "type": "string"
+          },
+          "reference_image": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Path to the hero reference sheet (block B).",
+            "title": "Reference Image"
+          }
+        },
+        "required": [
+          "first_name",
+          "age",
+          "school_class",
+          "reading_level",
+          "appearance",
+          "personality",
+          "universe",
+          "art_style"
+        ],
+        "title": "Hero",
+        "type": "object"
+      },
+      "Relative": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "role": {
+            "description": "Ex. « sa maîtresse », « son chat ».",
+            "title": "Role",
+            "type": "string"
+          },
+          "description": {
+            "default": "",
+            "title": "Description",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "role"
+        ],
+        "title": "Relative",
+        "type": "object"
+      },
+      "StoryBible": {
+        "description": "Long-term memory of the story. Updated after each validated chapter (block A).",
+        "properties": {
+          "characters": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Name -> fixed traits and current state.",
+            "title": "Characters",
+            "type": "object"
+          },
+          "places": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Places",
+            "type": "object"
+          },
+          "objects": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Objects",
+            "type": "object"
+          },
+          "open_threads": {
+            "description": "Mysteries and promises not resolved yet.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Open Threads",
+            "type": "array"
+          },
+          "chapter_summaries": {
+            "description": "One summary per chapter, in order.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Chapter Summaries",
+            "type": "array"
+          }
+        },
+        "title": "StoryBible",
+        "type": "object"
+      }
+    },
+    "description": "Stored in data/stories/<id>/story.json.",
+    "properties": {
+      "id": {
+        "title": "Id",
+        "type": "string"
+      },
+      "hero": {
+        "$ref": "#/$defs/Hero"
+      },
+      "bible": {
+        "$ref": "#/$defs/StoryBible",
+        "default": {
+          "characters": {},
+          "places": {},
+          "objects": {},
+          "open_threads": [],
+          "chapter_summaries": []
+        }
+      },
+      "current_chapter": {
+        "description": "Number of the last chapter sent (0 if none).",
+        "title": "Current Chapter",
+        "type": "integer"
+      },
+      "season_length": {
+        "default": 12,
+        "title": "Season Length",
+        "type": "integer"
+      },
+      "reading_affinity": {
+        "default": 2,
+        "description": "Drives illustration count and child share (config.AFFINITY_TABLE).",
+        "maximum": 5,
+        "minimum": 1,
+        "title": "Reading Affinity",
+        "type": "integer"
+      },
+      "last_options": {
+        "description": "Options offered at the end of the last chapter.",
+        "items": {
+          "type": "string"
+        },
+        "title": "Last Options",
+        "type": "array"
+      }
+    },
+    "required": [
+      "id",
+      "hero",
+      "current_chapter"
+    ],
+    "title": "Story",
+    "type": "object"
+  },
+  "ChapterRequest": {
+    "$defs": {
+      "ChildChoice": {
+        "properties": {
+          "option_index": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "1-based index in the previous chapter's options.",
+            "title": "Option Index"
+          },
+          "free_idea": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Free Idea"
+          }
+        },
+        "title": "ChildChoice",
+        "type": "object"
+      },
+      "Feedback": {
+        "description": "Child's opinion on the previous letter.",
+        "enum": [
+          "trop_facile",
+          "parfait",
+          "trop_dur"
+        ],
+        "title": "Feedback",
+        "type": "string"
+      }
+    },
+    "description": "What starts one generation.",
+    "properties": {
+      "story_id": {
+        "title": "Story Id",
+        "type": "string"
+      },
+      "chapter_number": {
+        "title": "Chapter Number",
+        "type": "integer"
+      },
+      "choice": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ChildChoice"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "feedback": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Feedback"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      }
+    },
+    "required": [
+      "story_id",
+      "chapter_number"
+    ],
+    "title": "ChapterRequest",
+    "type": "object"
+  },
+  "GenerationResult": {
+    "$defs": {
+      "ChapterPlan": {
+        "description": "Scenarist output (block A).",
+        "properties": {
+          "hook": {
+            "description": "One big opening sentence, readable in 10 seconds.",
+            "title": "Hook",
+            "type": "string"
+          },
+          "beats": {
+            "description": "What happens, in order.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Beats",
+            "type": "array"
+          },
+          "cliffhanger": {
+            "title": "Cliffhanger",
+            "type": "string"
+          },
+          "next_options": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 3,
+            "minItems": 2,
+            "title": "Next Options",
+            "type": "array"
+          },
+          "illustration_moments": {
+            "description": "One short scene description per illustration to draw.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Illustration Moments",
+            "type": "array"
+          }
+        },
+        "required": [
+          "hook",
+          "beats",
+          "cliffhanger",
+          "next_options",
+          "illustration_moments"
+        ],
+        "title": "ChapterPlan",
+        "type": "object"
+      },
+      "ChapterRequest": {
+        "description": "What starts one generation.",
+        "properties": {
+          "story_id": {
+            "title": "Story Id",
+            "type": "string"
+          },
+          "chapter_number": {
+            "title": "Chapter Number",
+            "type": "integer"
+          },
+          "choice": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ChildChoice"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "feedback": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Feedback"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "story_id",
+          "chapter_number"
+        ],
+        "title": "ChapterRequest",
+        "type": "object"
+      },
+      "ChapterText": {
+        "description": "Writer output, then level adapter output (block A).",
+        "properties": {
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "hook": {
+            "title": "Hook",
+            "type": "string"
+          },
+          "segments": {
+            "items": {
+              "$ref": "#/$defs/Segment"
+            },
+            "title": "Segments",
+            "type": "array"
+          },
+          "next_options": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Next Options",
+            "type": "array"
+          },
+          "readability": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "description": "Code-computed metrics: words_per_sentence, syllables_per_word, rare_word_pct, child_share.",
+            "title": "Readability",
+            "type": "object"
+          }
+        },
+        "required": [
+          "title",
+          "hook",
+          "segments",
+          "next_options"
+        ],
+        "title": "ChapterText",
+        "type": "object"
+      },
+      "ChildChoice": {
+        "properties": {
+          "option_index": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "1-based index in the previous chapter's options.",
+            "title": "Option Index"
+          },
+          "free_idea": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Free Idea"
+          }
+        },
+        "title": "ChildChoice",
+        "type": "object"
+      },
+      "CostEntry": {
+        "properties": {
+          "agent": {
+            "title": "Agent",
+            "type": "string"
+          },
+          "model": {
+            "title": "Model",
+            "type": "string"
+          },
+          "input_tokens": {
+            "default": 0,
+            "title": "Input Tokens",
+            "type": "integer"
+          },
+          "output_tokens": {
+            "default": 0,
+            "title": "Output Tokens",
+            "type": "integer"
+          },
+          "images": {
+            "default": 0,
+            "title": "Images",
+            "type": "integer"
+          },
+          "cost_usd": {
+            "title": "Cost Usd",
+            "type": "number"
+          },
+          "duration_s": {
+            "title": "Duration S",
+            "type": "number"
+          }
+        },
+        "required": [
+          "agent",
+          "model",
+          "cost_usd",
+          "duration_s"
+        ],
+        "title": "CostEntry",
+        "type": "object"
+      },
+      "CriterionScore": {
+        "properties": {
+          "criterion": {
+            "enum": [
+              "envie_de_lire",
+              "respect_du_choix",
+              "coherence",
+              "niveau_de_lecture",
+              "adapte_a_l_age",
+              "visuel"
+            ],
+            "title": "Criterion",
+            "type": "string"
+          },
+          "score": {
+            "maximum": 5,
+            "minimum": 1,
+            "title": "Score",
+            "type": "integer"
+          },
+          "remark": {
+            "title": "Remark",
+            "type": "string"
+          },
+          "target_agent": {
+            "anyOf": [
+              {
+                "enum": [
+                  "scenarist",
+                  "writer",
+                  "level_adapter",
+                  "illustrator"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Who must fix it. None if nothing to fix.",
+            "title": "Target Agent"
+          }
+        },
+        "required": [
+          "criterion",
+          "score",
+          "remark"
+        ],
+        "title": "CriterionScore",
+        "type": "object"
+      },
+      "Feedback": {
+        "description": "Child's opinion on the previous letter.",
+        "enum": [
+          "trop_facile",
+          "parfait",
+          "trop_dur"
+        ],
+        "title": "Feedback",
+        "type": "string"
+      },
+      "GenerationStatus": {
+        "enum": [
+          "lettre_a_relire",
+          "passage_au_gestionnaire"
+        ],
+        "title": "GenerationStatus",
+        "type": "string"
+      },
+      "Illustration": {
+        "description": "Illustrator output (block B).",
+        "properties": {
+          "path": {
+            "title": "Path",
+            "type": "string"
+          },
+          "moment": {
+            "title": "Moment",
+            "type": "string"
+          },
+          "prompt": {
+            "title": "Prompt",
+            "type": "string"
+          },
+          "resemblance_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "0-1, hero vs reference sheet.",
+            "title": "Resemblance Score"
+          }
+        },
+        "required": [
+          "path",
+          "moment",
+          "prompt"
+        ],
+        "title": "Illustration",
+        "type": "object"
+      },
+      "Iteration": {
+        "properties": {
+          "number": {
+            "title": "Number",
+            "type": "integer"
+          },
+          "plan": {
+            "$ref": "#/$defs/ChapterPlan"
+          },
+          "text": {
+            "$ref": "#/$defs/ChapterText"
+          },
+          "illustrations": {
+            "items": {
+              "$ref": "#/$defs/Illustration"
+            },
+            "title": "Illustrations",
+            "type": "array"
+          },
+          "review": {
+            "$ref": "#/$defs/Review"
+          },
+          "costs": {
+            "items": {
+              "$ref": "#/$defs/CostEntry"
+            },
+            "title": "Costs",
+            "type": "array"
+          }
+        },
+        "required": [
+          "number",
+          "plan",
+          "text",
+          "illustrations",
+          "review",
+          "costs"
+        ],
+        "title": "Iteration",
+        "type": "object"
+      },
+      "Review": {
+        "description": "Reviewer output (block C).",
+        "properties": {
+          "scores": {
+            "items": {
+              "$ref": "#/$defs/CriterionScore"
+            },
+            "title": "Scores",
+            "type": "array"
+          },
+          "weighted_average": {
+            "title": "Weighted Average",
+            "type": "number"
+          },
+          "passed": {
+            "title": "Passed",
+            "type": "boolean"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "scores",
+          "weighted_average",
+          "passed",
+          "summary"
+        ],
+        "title": "Review",
+        "type": "object"
+      },
+      "Segment": {
+        "description": "One piece of the letter. `reader` decides the font in the printed letter.",
+        "properties": {
+          "reader": {
+            "enum": [
+              "parent",
+              "child"
+            ],
+            "title": "Reader",
+            "type": "string"
+          },
+          "speaker": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Character name for child lines.",
+            "title": "Speaker"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "reader",
+          "text"
+        ],
+        "title": "Segment",
+        "type": "object"
+      }
+    },
+    "description": "Stored in data/stories/<id>/chapters/<n>.json. Read by the letter and Streamlit (block D).",
+    "properties": {
+      "request": {
+        "$ref": "#/$defs/ChapterRequest"
+      },
+      "status": {
+        "$ref": "#/$defs/GenerationStatus"
+      },
+      "best_iteration": {
+        "title": "Best Iteration",
+        "type": "integer"
+      },
+      "iterations": {
+        "items": {
+          "$ref": "#/$defs/Iteration"
+        },
+        "title": "Iterations",
+        "type": "array"
+      },
+      "total_cost_usd": {
+        "title": "Total Cost Usd",
+        "type": "number"
+      },
+      "total_cost_eur": {
+        "title": "Total Cost Eur",
+        "type": "number"
+      },
+      "total_duration_s": {
+        "title": "Total Duration S",
+        "type": "number"
+      },
+      "ai_calls": {
+        "title": "Ai Calls",
+        "type": "integer"
+      },
+      "started_at": {
+        "format": "date-time",
+        "title": "Started At",
+        "type": "string"
+      },
+      "finished_at": {
+        "format": "date-time",
+        "title": "Finished At",
+        "type": "string"
+      }
+    },
+    "required": [
+      "request",
+      "status",
+      "best_iteration",
+      "iterations",
+      "total_cost_usd",
+      "total_cost_eur",
+      "total_duration_s",
+      "ai_calls",
+      "started_at",
+      "finished_at"
+    ],
+    "title": "GenerationResult",
+    "type": "object"
+  }
+}

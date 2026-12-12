@@ -1,0 +1,22 @@
+{
+  "id": "nina",
+  "hero": {
+    "first_name": "Nina",
+    "age": 9,
+    "school_class": "CM1",
+    "reading_level": "Lit seule des textes courts, bute sur les mots longs",
+    "appearance": "Cheveux roux mi-longs, bandana bleu, sac à dos trop grand",
+    "personality": "Téméraire, bavarde, collectionne les cailloux",
+    "relatives": [
+      {"name": "Malo", "role": "son petit frère", "description": ""},
+      {"name": "Rose", "role": "sa mamie", "description": ""}
+    ],
+    "universe": "aventure",
+    "art_style": "BD européenne",
+    "reference_image": null
+  },
+  "current_chapter": 0,
+  "season_length": 12,
+  "reading_affinity": 3,
+  "last_options": []
+}
