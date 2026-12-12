@@ -15,3 +15,7 @@ __pycache__/
 .venv/
 dist/
 build/
+
+# Downloaded lexicons (licences forbid redistribution or commercial use)
+data/lexicons/*
+!data/lexicons/.gitkeep

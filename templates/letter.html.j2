@@ -1,0 +1,19 @@
+{# Block D (Antoine): A4 letter, 2-3 pages. Sans-serif, 14pt+, line-height 1.5.
+   reader == "child" segments use a dedicated font. Footer: « Illustré avec l'aide d'une IA ». #}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>{{ text.title }}</title>
+  <style>
+    @page { size: A4; margin: 15mm; }
+    body { font-family: Arial, Verdana, sans-serif; font-size: 14pt; line-height: 1.5; }
+    .hook { font-size: 32pt; }
+    .child { font-family: "Comic Neue", "Comic Sans MS", sans-serif; color: #1a4fa0; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1 class="hook">{{ text.hook }}</h1>
+  {# TODO block D #}
+</body>
+</html>
