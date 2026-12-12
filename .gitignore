@@ -19,3 +19,6 @@ build/
 # Downloaded lexicons (licences forbid redistribution or commercial use)
 data/lexicons/*
 !data/lexicons/.gitkeep
+
+# Rendered letters
+data/stories/*/letters/

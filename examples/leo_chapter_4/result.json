@@ -1,0 +1,188 @@
+{
+  "request": {
+    "story_id": "leo",
+    "chapter_number": 4,
+    "choice": {
+      "option_index": 1,
+      "free_idea": null
+    },
+    "feedback": null
+  },
+  "status": "lettre_a_relire",
+  "best_iteration": 1,
+  "iterations": [
+    {
+      "number": 1,
+      "plan": {
+        "hook": "Sous la trappe, il y a un tunnel… et au bout du tunnel, quelqu'un ronfle très, très fort !",
+        "beats": [
+          "Descente par la trappe",
+          "Paillettes d'or",
+          "Petite porte et ronflement"
+        ],
+        "cliffhanger": "Quelqu'un ronfle derrière la porte.",
+        "next_options": [
+          "Léo frappe à la petite porte ronde.",
+          "Léo suit les paillettes d'or plus loin dans le tunnel."
+        ],
+        "illustration_moments": [
+          "Léo, Tom et Moustache devant la trappe ouverte",
+          "Le tunnel, les paillettes d'or et la petite porte ronde"
+        ]
+      },
+      "text": {
+        "title": "Le tunnel aux paillettes d'or",
+        "hook": "Sous la trappe, il y a un tunnel… et au bout du tunnel, quelqu'un ronfle très, très fort !",
+        "segments": [
+          {
+            "reader": "parent",
+            "speaker": null,
+            "text": "La trappe grince. Un vieil escalier de pierre descend dans le noir. Ça sent la terre mouillée et les vieux champignons."
+          },
+          {
+            "reader": "parent",
+            "speaker": null,
+            "text": "Moustache passe le premier. Sa queue se dresse comme un point d'interrogation."
+          },
+          {
+            "reader": "child",
+            "speaker": "Léo",
+            "text": "On y va ? On y va !"
+          },
+          {
+            "reader": "parent",
+            "speaker": "Tom",
+            "text": "Et si on prévenait la Reine d'abord ?"
+          },
+          {
+            "reader": "parent",
+            "speaker": null,
+            "text": "Léo réfléchit. Il pose toujours mille questions. Mais cette fois, Moustache est déjà en bas, et il miaule très fort."
+          },
+          {
+            "reader": "child",
+            "speaker": "Léo",
+            "text": "Moustache a trouvé quelque chose !"
+          },
+          {
+            "reader": "parent",
+            "speaker": null,
+            "text": "Léo prend une torche. Les deux amis descendent une marche, puis deux, puis dix. En bas, un long tunnel tourne à gauche."
+          },
+          {
+            "reader": "parent",
+            "speaker": null,
+            "text": "Par terre, quelque chose brille à la lumière de la torche. Ce sont des paillettes d'or ! Elles forment un petit chemin, comme des miettes de pain."
+          },
+          {
+            "reader": "child",
+            "speaker": "Léo",
+            "text": "De l'or ! Comme sur la couronne !"
+          },
+          {
+            "reader": "parent",
+            "speaker": null,
+            "text": "Les paillettes mènent à une petite porte ronde. Sur la porte, il y a une serrure en forme de couronne. Et derrière la porte, on entend un bruit énorme…"
+          },
+          {
+            "reader": "parent",
+            "speaker": null,
+            "text": "RRRON… PSHHH… RRRON… PSHHH…"
+          },
+          {
+            "reader": "parent",
+            "speaker": "Tom",
+            "text": "Quelqu'un ronfle ! Ou quelque chose…"
+          },
+          {
+            "reader": "parent",
+            "speaker": null,
+            "text": "Moustache gratte la porte avec sa patte. Puis il regarde Léo avec ses grands yeux verts, comme pour dire : à toi de décider, chevalier."
+          },
+          {
+            "reader": "child",
+            "speaker": "Léo",
+            "text": "Je suis un chevalier. Je n'ai pas peur."
+          },
+          {
+            "reader": "parent",
+            "speaker": null,
+            "text": "Léo remonte ses lunettes rouges sur son nez. Son cœur fait boum, boum, boum."
+          }
+        ],
+        "next_options": [
+          "Léo frappe à la petite porte ronde.",
+          "Léo suit les paillettes d'or plus loin dans le tunnel."
+        ],
+        "readability": {
+          "words_per_sentence": 8.1,
+          "child_share": 0.2
+        }
+      },
+      "illustrations": [
+        {
+          "path": "examples/leo_chapter_4/illustrations/1-trappe.svg",
+          "moment": "Léo, Tom et Moustache devant la trappe ouverte",
+          "prompt": "(exemple dessiné à la main)",
+          "resemblance_score": null
+        },
+        {
+          "path": "examples/leo_chapter_4/illustrations/2-tunnel.svg",
+          "moment": "Le tunnel, les paillettes d'or et la petite porte ronde",
+          "prompt": "(exemple dessiné à la main)",
+          "resemblance_score": null
+        }
+      ],
+      "review": {
+        "scores": [
+          {
+            "criterion": "envie_de_lire",
+            "score": 4,
+            "remark": "Exemple factice.",
+            "target_agent": null
+          },
+          {
+            "criterion": "respect_du_choix",
+            "score": 4,
+            "remark": "Exemple factice.",
+            "target_agent": null
+          },
+          {
+            "criterion": "coherence",
+            "score": 4,
+            "remark": "Exemple factice.",
+            "target_agent": null
+          },
+          {
+            "criterion": "niveau_de_lecture",
+            "score": 4,
+            "remark": "Exemple factice.",
+            "target_agent": null
+          },
+          {
+            "criterion": "adapte_a_l_age",
+            "score": 4,
+            "remark": "Exemple factice.",
+            "target_agent": null
+          },
+          {
+            "criterion": "visuel",
+            "score": 4,
+            "remark": "Exemple factice.",
+            "target_agent": null
+          }
+        ],
+        "weighted_average": 4.0,
+        "passed": true,
+        "summary": "Exemple factice pour tester la lettre."
+      },
+      "costs": []
+    }
+  ],
+  "total_cost_usd": 0.0,
+  "total_cost_eur": 0.0,
+  "total_duration_s": 0.0,
+  "ai_calls": 0,
+  "started_at": "2026-12-12T11:00:00",
+  "finished_at": "2026-12-12T11:00:00"
+}

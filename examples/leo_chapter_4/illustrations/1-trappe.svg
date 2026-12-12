@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <rect width="800" height="450" fill="#8d8273"/>
+  <g stroke="#6f6558" stroke-width="3" fill="none">
+    <path d="M0 80 H800 M0 160 H800 M0 240 H800"/><path d="M100 0 V80 M300 0 V80 M500 0 V80 M700 0 V80 M200 80 V160 M400 80 V160 M600 80 V160 M100 160 V240 M300 160 V240 M500 160 V240 M700 160 V240"/>
+  </g>
+  <rect y="240" width="800" height="210" fill="#a39684"/>
+  <polygon points="300,300 520,300 560,400 260,400" fill="#1b1410"/>
+  <g fill="#4a3a2c"><rect x="320" y="315" width="180" height="14"/><rect x="305" y="345" width="210" height="14"/><rect x="290" y="375" width="240" height="14"/></g>
+  <polygon points="520,300 600,200 640,215 560,310" fill="#7a5530" stroke="#3a2818" stroke-width="4"/>
+  <circle cx="600" cy="245" r="8" fill="#c9a24a"/>
+  <!-- Léo -->
+  <rect x="170" y="250" width="60" height="80" rx="10" fill="#b8c2cc"/><rect x="170" y="270" width="60" height="12" fill="#c0392b"/>
+  <circle cx="200" cy="225" r="30" fill="#f2c49b"/>
+  <path d="M170 220 Q175 185 200 188 Q228 185 232 220 Q222 200 200 204 Q180 200 170 220" fill="#5a3a22"/>
+  <circle cx="190" cy="226" r="9" fill="none" stroke="#d62828" stroke-width="3"/><circle cx="212" cy="226" r="9" fill="none" stroke="#d62828" stroke-width="3"/><line x1="199" y1="226" x2="203" y2="226" stroke="#d62828" stroke-width="3"/>
+  <circle cx="190" cy="226" r="2.5" fill="#222"/><circle cx="212" cy="226" r="2.5" fill="#222"/>
+  <path d="M192 242 Q201 249 210 242" stroke="#7a2e1f" stroke-width="3" fill="none"/><rect x="199" y="242" width="4" height="4" fill="#7a2e1f"/>
+  <rect x="235" y="210" width="8" height="70" fill="#6b4a2a"/><path d="M239 210 Q225 185 239 165 Q253 185 239 210" fill="#ffb22e"/><path d="M239 205 Q232 190 239 178 Q246 190 239 205" fill="#fff0a0"/>
+  <!-- Tom -->
+  <rect x="85" y="265" width="55" height="70" rx="10" fill="#4f7a3a"/>
+  <circle cx="112" cy="243" r="26" fill="#e8b48a"/><path d="M86 238 Q90 210 112 212 Q136 210 138 238 Q126 222 112 225 Q96 222 86 238" fill="#e0a040"/>
+  <circle cx="104" cy="244" r="2.5" fill="#222"/><circle cx="120" cy="244" r="2.5" fill="#222"/><path d="M104 255 Q112 260 120 255" stroke="#7a2e1f" stroke-width="3" fill="none"/>
+  <!-- Moustache le chat -->
+  <ellipse cx="420" cy="290" rx="38" ry="20" fill="#3d3d3d"/><circle cx="455" cy="270" r="18" fill="#3d3d3d"/>
+  <polygon points="443,256 448,240 455,254" fill="#3d3d3d"/><polygon points="458,254 466,240 469,258" fill="#3d3d3d"/>
+  <circle cx="450" cy="268" r="3" fill="#9be15d"/><circle cx="462" cy="268" r="3" fill="#9be15d"/>
+  <path d="M440 276 H425 M440 279 H426 M470 276 H485 M470 279 H484" stroke="#ddd" stroke-width="1.5"/>
+  <path d="M382 290 Q360 270 372 250" stroke="#3d3d3d" stroke-width="8" fill="none" stroke-linecap="round"/>
+</svg>
