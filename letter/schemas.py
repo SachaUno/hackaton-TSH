@@ -167,7 +167,9 @@ class ReadingMetrics(BaseModel):
     sentences: int
     words_per_sentence: float
     syllables_per_word: float
-    rare_word_ratio: float = Field(description="Part de mots absents ou rares dans Manulex")
+    rare_word_ratio: float | None = Field(
+        default=None, description="Part de mots absents ou rares dans Manulex, None sans lexique"
+    )
     child_word_ratio: float = Field(description="Part des mots lus par l'enfant")
     child_words_per_line: float = Field(description="Longueur moyenne d'une réplique du héros")
 

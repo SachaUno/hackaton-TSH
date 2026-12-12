@@ -1,0 +1,300 @@
+{
+  "schema_version": "1.0",
+  "story_id": "leo",
+  "chapter_number": 4,
+  "iteration": 1,
+  "request": {
+    "story_id": "leo",
+    "chapter_number": 4,
+    "choice_id": 1,
+    "choice_text": "Descendre par la trappe",
+    "free_idea": null,
+    "feedback": "trop_dur"
+  },
+  "plan": {
+    "summary": "Léo, prudent, pose ses questions puis descend par la trappe avec Tom et Moustache. Tom attache la corde à l'anneau pour que ce soit sûr. En bas, ils découvrent un petit tunnel sombre. Au bout, une porte avec une lueur bleue et un bruit mystérieux. Léo remarque une trace qui l'intrigue : la couronne est peut-être là. La suite reste ouverte.",
+    "beats": [
+      "Léo regarde la trappe et demande à Tom : « Et si c'est trop noir ? » Tom propose la corde. Léo trouve l'idée : on l'attache à l'anneau en fer.",
+      "Tom ouvre la trappe. Moustache saute le premier, sa queue en l'air. Léo et Tom descendent la corde en main, pas à pas.",
+      "En bas, un petit tunnel sombre. Léo trouve une torche éteinte sur le mur et l'allume avec l'aide de Tom. Sur le sol, il voit des petites traces de pattes et une plume bleue brillante.",
+      "Moustache s'arrête devant une vieille porte. Une lueur bleue passe sous la porte et on entend un petit bruit : tic, tic, tic.",
+      "Léo pose la main sur la porte. Il demande tout bas : « Qui est là ? » Le bruit s'arrête d'un coup."
+    ],
+    "hook_idea": "Léo descend dans le noir… et au fond, une lumière bleue l'attend !",
+    "cliffhanger_idea": "Léo demande « Qui est là ? ». Le bruit s'arrête. Puis une petite voix répond : « Entre… mais doucement. »",
+    "next_choices": [
+      "Ouvrir la porte",
+      "Répondre à la voix",
+      "Appeler la Reine"
+    ],
+    "illustration_ideas": [
+      "Léo, lunettes rouges, tient la corde attachée à l'anneau de la trappe. Tom l'aide. Moustache saute dans le trou noir.",
+      "Léo tient une torche dans le tunnel. Tom derrière lui avec le bouclier. Moustache devant. Léo montre une plume bleue brillante par terre.",
+      "Léo devant une vieille porte en bois. Une lumière bleue passe en dessous. Léo, l'oreille contre la porte, les yeux grands ouverts. Tom et Moustache à côté."
+    ]
+  },
+  "title": "Dans le noir",
+  "hook": "Léo descend dans le noir… et une lumière bleue l'attend !",
+  "blocks": [
+    {
+      "type": "narration",
+      "text": "Léo est devant la trappe."
+    },
+    {
+      "type": "narration",
+      "text": "Il a un peu peur."
+    },
+    {
+      "type": "narration",
+      "text": "Il regarde le trou noir."
+    },
+    {
+      "type": "dialogue",
+      "speaker": "Léo",
+      "is_hero": true,
+      "text": "Et si c'est noir ?"
+    },
+    {
+      "type": "dialogue",
+      "speaker": "Tom",
+      "is_hero": false,
+      "text": "J'ai la corde. On y va !"
+    },
+    {
+      "type": "narration",
+      "text": "Léo réfléchit un peu."
+    },
+    {
+      "type": "dialogue",
+      "speaker": "Léo",
+      "is_hero": true,
+      "text": "Attache la corde !"
+    },
+    {
+      "type": "narration",
+      "text": "Tom l'attache à l'anneau."
+    },
+    {
+      "type": "narration",
+      "text": "Le nœud tient bien."
+    },
+    {
+      "type": "narration",
+      "text": "Il tire fort."
+    },
+    {
+      "type": "narration",
+      "text": "C'est solide."
+    },
+    {
+      "type": "illustration",
+      "id": "ill_1",
+      "scene": "Léo, lunettes rouges, tient la corde attachée à l'anneau de la trappe. Tom l'aide. Moustache saute dans le trou noir. Léo est sérieux et un peu inquiet.",
+      "characters": [
+        "Léo",
+        "Tom",
+        "Moustache"
+      ],
+      "image_path": null
+    },
+    {
+      "type": "narration",
+      "text": "Moustache saute le premier."
+    },
+    {
+      "type": "narration",
+      "text": "Sa queue est en l'air."
+    },
+    {
+      "type": "narration",
+      "text": "Léo et Tom descendent."
+    },
+    {
+      "type": "narration",
+      "text": "Ils descendent pas à pas."
+    },
+    {
+      "type": "narration",
+      "text": "Léo a froid aux mains."
+    },
+    {
+      "type": "narration",
+      "text": "En bas, il y a un tunnel."
+    },
+    {
+      "type": "narration",
+      "text": "Il est petit et sombre."
+    },
+    {
+      "type": "narration",
+      "text": "Le tunnel est froid."
+    },
+    {
+      "type": "narration",
+      "text": "Léo voit une torche."
+    },
+    {
+      "type": "dialogue",
+      "speaker": "Léo",
+      "is_hero": true,
+      "text": "Tom, aide-moi !"
+    },
+    {
+      "type": "narration",
+      "text": "Tom allume la torche."
+    },
+    {
+      "type": "narration",
+      "text": "Une belle lueur jaune apparaît."
+    },
+    {
+      "type": "narration",
+      "text": "La pièce est claire."
+    },
+    {
+      "type": "narration",
+      "text": "Par terre, il y a des traces."
+    },
+    {
+      "type": "narration",
+      "text": "Il voit aussi une plume."
+    },
+    {
+      "type": "dialogue",
+      "speaker": "Léo",
+      "is_hero": true,
+      "text": "Une plume bleue !"
+    },
+    {
+      "type": "illustration",
+      "id": "ill_2",
+      "scene": "Dans le tunnel, Léo tient une torche et montre une plume bleue brillante par terre. Tom le suit avec son bouclier. Moustache marche devant. Léo est surpris et curieux.",
+      "characters": [
+        "Léo",
+        "Tom",
+        "Moustache"
+      ],
+      "image_path": null
+    },
+    {
+      "type": "narration",
+      "text": "Moustache s'arrête net."
+    },
+    {
+      "type": "narration",
+      "text": "Il renifle la porte."
+    },
+    {
+      "type": "narration",
+      "text": "Devant eux, une vieille porte."
+    },
+    {
+      "type": "narration",
+      "text": "Une lueur bleue passe dessous."
+    },
+    {
+      "type": "narration",
+      "text": "On entend : tic, tic, tic."
+    },
+    {
+      "type": "narration",
+      "text": "Ça vient de la porte."
+    },
+    {
+      "type": "dialogue",
+      "speaker": "Tom",
+      "is_hero": false,
+      "text": "Qu'est-ce que c'est ?"
+    },
+    {
+      "type": "narration",
+      "text": "Léo touche la porte."
+    },
+    {
+      "type": "narration",
+      "text": "Elle est froide."
+    },
+    {
+      "type": "dialogue",
+      "speaker": "Léo",
+      "is_hero": true,
+      "text": "Qui est là ?"
+    },
+    {
+      "type": "illustration",
+      "id": "ill_3",
+      "scene": "Léo est devant une vieille porte en bois, l'oreille contre elle, les yeux grands ouverts. Une lumière bleue passe dessous. Tom et Moustache sont à côté, très attentifs.",
+      "characters": [
+        "Léo",
+        "Tom",
+        "Moustache"
+      ],
+      "image_path": null
+    },
+    {
+      "type": "narration",
+      "text": "Le bruit s'arrête d'un coup."
+    },
+    {
+      "type": "narration",
+      "text": "Léo a le cœur qui bat."
+    }
+  ],
+  "cliffhanger": "Une petite voix répond : « Entre… mais doucement. »",
+  "next_choices": [
+    {
+      "id": 1,
+      "text": "Ouvrir la porte"
+    },
+    {
+      "id": 2,
+      "text": "Répondre à la voix"
+    },
+    {
+      "id": 3,
+      "text": "Appeler la Reine"
+    }
+  ],
+  "metrics": {
+    "words": 186,
+    "sentences": 44,
+    "words_per_sentence": 4.23,
+    "syllables_per_word": 1.19,
+    "rare_word_ratio": null,
+    "child_word_ratio": 0.081,
+    "child_words_per_line": 3.0
+  },
+  "review": null,
+  "costs": [
+    {
+      "agent": "scenarist",
+      "model": "claude-sonnet-5-5",
+      "calls": 1,
+      "input_tokens": 3244,
+      "output_tokens": 790,
+      "images": 0,
+      "duration_s": 8.55,
+      "cost_eur": 0.012374
+    },
+    {
+      "agent": "writer",
+      "model": "claude-sonnet-5-5",
+      "calls": 1,
+      "input_tokens": 4542,
+      "output_tokens": 1807,
+      "images": 0,
+      "duration_s": 10.92,
+      "cost_eur": 0.023352
+    },
+    {
+      "agent": "level_adapter",
+      "model": "claude-haiku-5-5",
+      "calls": 1,
+      "input_tokens": 4118,
+      "output_tokens": 4690,
+      "images": 0,
+      "duration_s": 18.14,
+      "cost_eur": 0.002371
+    }
+  ]
+}
