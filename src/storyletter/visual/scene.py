@@ -72,7 +72,9 @@ def prompt_for(bible: vb.VisualBible, shot: vb.Shot, correction: str = "") -> st
         f"Exactly these characters, each once, and nobody else: {', '.join(shot.characters)}.",
         f"Clearly visible: {'; '.join(shot.must_show)}." if shot.must_show else "",
         f"Must not appear anywhere: {'; '.join(shot.must_not_show)}." if shot.must_not_show else "",
-        "The sheets show several views of one character: draw that character once.",
+        "The reference sheets are models only: never reproduce their layout or their plain background.",
+        "Paint one full scene: the characters stand inside the setting and do the action, the background "
+        "reaches every edge, and each character appears once, seen from a single angle.",
         styles.AVOID,
         f"Fix from the previous attempt: {correction}" if correction else "",
     ]
@@ -104,7 +106,8 @@ def check(bible: vb.VisualBible, shot: vb.Shot, image: Path, client, costs: Cost
             "and nothing that contradicts it; list what is wrong in `contradictions`. `setting_score` 0-1: the "
             "place and objects keep the architecture, materials, shapes and colours of their references; another "
             "viewpoint or a partial view is fine; 1 if no such reference is given. `unwanted` = true for an "
-            "extra or duplicated character, any written text, or split panels. `fix`: one short English "
+            "extra or duplicated character, any written text, split panels, a reference-sheet layout (several "
+            "views or a line-up) or a plain empty background instead of a setting. `fix`: one short English "
             "instruction that would repair the image.",
             Verdict, costs, [*sheets, ("style reference.", vb.absolute(bible.style_plate)),
                              ("the new illustration to check.", image)],

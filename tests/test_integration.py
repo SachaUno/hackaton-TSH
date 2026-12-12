@@ -374,3 +374,10 @@ def test_the_printed_letter_is_not_hidden_by_block_a():
     code = "from storyletter import letter; print(letter.view_of.__module__)"
     done = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True)
     assert done.stdout.strip() == "storyletter.letter"
+
+
+def test_scenes_are_asked_and_judged_as_characters_inside_a_setting(world):
+    """A reference sheet is a model for the drawer, never what the child receives."""
+    pipeline.generate(request())
+    assert all("never reproduce their layout" in image.prompt for image in world.studio.drawn())
+    assert all("plain empty background" in check.prompt for check in world.studio.checks)
