@@ -1,13 +1,16 @@
 """All tunable settings in one place."""
 
+import os
+
 from dotenv import load_dotenv
 
 load_dotenv()
 
 # --- Review loop (block C) ---
-MIN_AVERAGE = 4.0  # weighted average out of 5
-MIN_PER_CRITERION = 3
-MAX_ITERATIONS = 3
+# Overridable from .env or the shell, e.g. MAX_ITERATIONS=1 for a cheap test run.
+MIN_AVERAGE = float(os.getenv("MIN_AVERAGE", "4.0"))  # weighted average out of 5
+MIN_PER_CRITERION = int(os.getenv("MIN_PER_CRITERION", "3"))
+MAX_ITERATIONS = int(os.getenv("MAX_ITERATIONS", "3"))
 CRITERION_WEIGHTS = {
     "envie_de_lire": 2,
     "respect_du_choix": 1,
@@ -21,7 +24,7 @@ CRITERION_WEIGHTS = {
 SCENARIST_MODEL = "claude-sonnet-5-5"
 WRITER_MODEL = "claude-sonnet-5-5"
 LEVEL_ADAPTER_MODEL = "claude-haiku-5-5"
-REVIEWER_MODEL = "gpt-5"  # TODO block C: pick the exact OpenAI model
+REVIEWER_MODEL = os.getenv("REVIEWER_MODEL", "gpt-5.5")
 IMAGE_MODEL = "gemini-3-pro-image"  # Nano Banana Pro; "gemini-nano-banana-3" is ~4x cheaper
 VISION_MODEL = "gemini-3.8-flash"  # describes the cast, plans shots, checks resemblance
 # Used instead when FAL_KEY is set:
@@ -44,6 +47,7 @@ PRICES_PER_MTOK = {  # (input, output) per million tokens
     "claude-haiku-5-5": (0.10, 0.50),
     "gemini-3.8-flash": (0.75, 3.75),  # until 2026-12-31
     "google/gemini-3.8-flash": (0.75, 3.75),  # fallback, fal reports the real cost
+    "gpt-5.5": (5.0, 30.0),  # third-party trackers, Dec 2026
 }
 PRICE_PER_IMAGE = {
     "gemini-3-pro-image": 0.134,

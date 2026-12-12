@@ -4,9 +4,15 @@ Défi G2M Solutions, hackathon Hypersphere « AI Agents for Good », 12 décembr
 
 Un workflow d'agents IA qui génère le chapitre suivant d'un feuilleton illustré, texte et illustrations, à partir du choix de l'enfant. Le résultat est une lettre A4 prête à imprimer.
 
+> **Aucune donnée réelle d'enfant.** Les héros (Léo, Nina…) et leurs fiches sont fictifs et viennent du brief du défi. Le projet n'utilise ni photo, ni prénom associé à une personne réelle.
+
+## Le principe
+
+Chaque semaine, l'enfant (du CP au CM2, qui n'aime pas lire) reçoit une lettre A4 imprimée : la suite de son histoire, illustrée, qui se termine par deux ou trois choix. Un QR code en bas de la lettre ouvre un formulaire où l'enfant ou son parent indique son choix, une idée libre et son avis (« trop facile », « parfait », « trop dur »). Ce retour lance la génération du chapitre suivant.
+
 ## Lancer le projet
 
-Il faut [uv](https://docs.astral.sh/uv/).
+Il faut Python 3.12 et [uv](https://docs.astral.sh/uv/).
 
 1. Installez les dépendances :
 
@@ -21,6 +27,12 @@ Il faut [uv](https://docs.astral.sh/uv/).
    ```bash
    cp .env.example .env
    ```
+
+   | Variable | Sert à |
+   | --- | --- |
+   | `ANTHROPIC_API_KEY` | scénariste, rédacteur, adaptateur de niveau (Claude) |
+   | `OPENAI_API_KEY` | relecteur |
+   | `GEMINI_API_KEY` | illustrations (Nano Banana) |
 
    Le fichier `.env` est ignoré par git. Ne mettez jamais de clé d'API ni de secret dans le dépôt.
 
@@ -50,30 +62,118 @@ Il faut [uv](https://docs.astral.sh/uv/).
 | `data/stories/<id>/` | Une histoire : `story.json`, `chapters/<n>.json`, illustrations | — |
 | `schemas/chapter.json` | Schéma JSON généré par `scripts/export_schemas.py` | — |
 
-## Comment marche la boucle
+## Architecture des agents
 
-1. Le scénariste décide de ce qui se passe, selon le choix de l'enfant et la bible de l'histoire.
-2. Le rédacteur écrit le chapitre à deux voix : le parent lit le récit, l'enfant lit les répliques de son héros.
-3. L'adaptateur de niveau ajuste le texte selon le niveau de l'enfant et son dernier avis.
-4. Le dessinateur illustre le chapitre avec la fiche du héros comme image de référence.
-5. Le relecteur note 6 critères de 1 à 5. Si la moyenne pondérée est sous 4, ou un critère sous 3, le travail retourne aux seuls agents concernés, avec les remarques. Au bout de 3 itérations, le chapitre passe au gestionnaire avec son meilleur score.
+Une simple boucle Python enchaîne les agents, sans framework d'orchestration (`src/storyletter/pipeline.py`).
 
-L'avis de l'enfant fait évoluer son « affinité avec la lecture » (de 1 à 5). Plus elle monte, moins il y a d'illustrations (de 4 à 2) et plus l'enfant lit une grande part du texte (de 10 % à 50 %).
+```
+choix de l'enfant + avis + bible de l'histoire
+        │
+        ▼
+  Scénariste (Claude Sonnet)            ce qui se passe, cliffhanger, choix pour la suite
+        │
+        ▼
+  Rédacteur (Claude Sonnet)             récit lu par le parent, répliques lues par l'enfant
+        │
+        ▼
+  Adaptateur de niveau (Claude Haiku)   texte ajusté au niveau et au dernier avis
+        │
+        ▼
+  Dessinateur (Gemini Nano Banana)      illustrations, fiche du héros en image de référence
+        │
+        ▼
+  Relecteur (OpenAI)                    6 critères notés de 1 à 5, remarques par agent
+        │
+        ├── sous le seuil et moins de 3 itérations : seuls les agents visés refont leur part
+        │
+        ▼
+  Lettre HTML A4 + QR code  →  impression
+```
+
+- **Grille.** Six critères notés de 1 à 5 : envie de lire et cohérence comptent double, puis respect du choix, niveau de lecture, adapté à l'âge, visuel. Le chapitre est accepté si la moyenne pondérée atteint 4 et qu'aucun critère n'est sous 3. Au bout de 3 itérations, le meilleur chapitre est retenu. Tout se règle dans `config.py`.
+- **Relecteur d'une autre famille de modèles.** Le relecteur n'est pas un modèle Claude, pour limiter le biais d'un modèle qui note mieux ses propres textes.
+- **Correction ciblée.** Chaque remarque du relecteur vise un agent. Seuls les agents visés refont leur travail, le reste est réutilisé.
+- **Traçabilité.** Chaque itération est conservée avec son score, les remarques, le temps et le coût.
+- **Affinité avec la lecture.** L'avis de l'enfant fait évoluer son affinité (de 1 à 5). Plus elle monte, moins il y a d'illustrations (de 4 à 2, jamais moins de 2) et plus l'enfant lit une grande part du texte (de 10 % à 50 %).
+- **Stockage.** Des fichiers JSON dans `data/stories/<id>/`, sans base de données.
+
+## Coût constaté
+
+<!-- TODO fin d'après-midi : remplir avec une génération réelle. -->
+
+| Étape | Modèle | Temps | Coût |
+| --- | --- | --- | --- |
+| Texte (toutes itérations) | Claude Sonnet / Haiku | à mesurer | à mesurer |
+| Relecture | OpenAI | à mesurer | à mesurer |
+| Illustrations | Gemini Nano Banana | à mesurer | à mesurer |
+| **Chapitre complet** | | **à mesurer** | **à mesurer** |
 
 ## Ce qui reste à faire
 
-À compléter en fin de journée.
+- Backoffice pour suivre les histoires (bonus du défi, non traité : l'écran Streamlit sert de démo).
+- Calibrer la grille du relecteur sur des chapitres notés par des adultes (enseignants, parents).
+- Garde-fous exigés par les fournisseurs pour un service destiné aux mineurs : filtrage du contenu, modération, signalement, conformité RGPD (voir [l'état de l'art](docs/etat-de-l-art.md#5-conditions-des-fournisseurs-et-mineurs)). Vérifier en particulier les conditions de l'API Gemini, qui excluent les services destinés aux moins de 18 ans.
+- Pour un usage commercial : remplacer Manulex (licence non commerciale) par Lexique 3.83, ou obtenir l'accord de ses auteurs.
+- Hors périmètre du défi : paiement, impression et envoi postal, comptes utilisateurs, interface enfant à l'écran.
+
+<!-- TODO fin d'après-midi : ajouter ce qui n'a pas été fini dans le code. -->
 
 ## Outils, modèles et licences
 
-| Outil | Usage | Licence |
-|---|---|---|
-| Claude Sonnet et Haiku (Anthropic) | Scénariste, rédacteur, adaptateur de niveau | Conditions d'utilisation Anthropic |
-| Modèle OpenAI | Relecteur | Conditions d'utilisation OpenAI |
-| Nano Banana (Google Gemini) | Illustrations | Conditions d'utilisation Google |
-| Manulex (Lété et al.) | Fréquence des mots par classe | CC BY-NC-SA 3.0, usage non commercial. Téléchargé, pas inclus dans le dépôt. Remplacement possible : Lexique 3.83 (CC BY-SA 4.0) |
-| Bibliothèques Python | Voir `pyproject.toml` | Licences des paquets |
+Vérifié le 12 décembre 2026.
 
-À compléter : polices et images utilisées.
+### Modèles d'IA
 
-Les fiches des héros sont fictives et viennent du brief du défi. Aucune donnée d'enfant réel.
+Identifiants exacts dans `src/storyletter/config.py`.
+
+| Modèle | Rôle | Conditions | Droits sur les sorties |
+| --- | --- | --- | --- |
+| Claude Sonnet (Anthropic) | scénariste, rédacteur | [Commercial Terms](https://www.anthropic.com/legal/commercial-terms), [Usage Policy](https://www.anthropic.com/aup) | Anthropic cède au client ses droits éventuels sur les sorties |
+| Claude Haiku (Anthropic) | adaptateur de niveau | idem | idem |
+| Modèle OpenAI | relecteur | [Services Agreement](https://openai.com/policies/services-agreement/), [consignes moins de 18 ans](https://developers.openai.com/api/docs/guides/safety-checks/under-18-api-guidance) | le client possède les sorties (section 4.1) |
+| Gemini Nano Banana (Google) | dessinateur | [Gemini API Additional Terms](https://ai.google.dev/gemini/terms) | Google ne revendique pas la propriété ; chaque image porte un filigrane invisible SynthID |
+| spaCy `fr_core_news_sm` | découpage en phrases et lemmes | [LGPL-LR](https://huggingface.co/spacy/fr_core_news_sm) | modèle téléchargé, pas inclus dans le dépôt |
+
+### Bibliothèques Python
+
+Liste complète dans `pyproject.toml`.
+
+| Bibliothèque | Usage | Licence |
+| --- | --- | --- |
+| anthropic | client API Claude | Apache-2.0 |
+| openai | client API OpenAI | Apache-2.0 |
+| google-genai | client API Gemini | Apache-2.0 |
+| pydantic | format de données commun | MIT |
+| streamlit | écran de démo et formulaire de retour | Apache-2.0 |
+| jinja2 | gabarit HTML de la lettre | BSD-3-Clause |
+| qrcode (avec Pillow) | QR code de la lettre | BSD (Pillow : MIT-CMU) |
+| spacy | analyse du texte | MIT |
+| pyphen | découpage en syllabes | GPL-2.0+ ou LGPL-2.1+ ou MPL-1.1, au choix |
+| pandas, xlrd | lecture de Manulex | BSD-3-Clause, BSD |
+| python-dotenv | lecture du fichier `.env` | BSD-3-Clause |
+
+### Données
+
+| Ressource | Usage | Licence |
+| --- | --- | --- |
+| [Manulex](http://www.manulex.org/fr/download.html) (Lété, Sprenger-Charolles et Colé, 2004) | fréquence des mots dans les manuels du CP au CM2 | **CC BY-NC-SA 3.0, usage non commercial.** Téléchargé par `scripts/download_manulex.sh`, pas inclus dans le dépôt. |
+| [Lexique 3.83](https://github.com/chrplr/openlexicon) (remplacement possible) | fréquence des mots | CC BY-SA 4.0, selon le dépôt OpenLexicon |
+| Fiches des héros | personnages de l'histoire | fictives, issues du brief du défi |
+
+Référence Manulex : Lété, B., Sprenger-Charolles, L., & Colé, P. (2004). MANULEX: A grade-level lexical database from French elementary school readers. *Behavior Research Methods, Instruments, & Computers*, 36(1), 156-166. [doi:10.3758/BF03195560](https://doi.org/10.3758/BF03195560)
+
+### Polices et images
+
+| Ressource | Usage | Licence |
+| --- | --- | --- |
+| [Andika](https://github.com/silnrsi/font-andika) (SIL), conçue pour les apprentis lecteurs | récit de la lettre | SIL Open Font License 1.1, fichiers et licence dans `assets/fonts/` |
+| [Comic Neue](https://comicneue.com/) | répliques lues par l'enfant | SIL Open Font License 1.1, fichiers et licence dans `assets/fonts/` |
+| Illustrations et fiches visuelles des héros | lettre | générées par Gemini Nano Banana ; la lettre porte la mention « Illustré avec l'aide d'une IA » |
+
+## Licence du code
+
+Le code est remis à G2M Solutions sous licence MIT, selon l'accord de participation d'Hypersphere. Les auteurs gardent leurs droits.
+
+## Pour aller plus loin
+
+- [État de l'art](docs/etat-de-l-art.md) : services existants, lisibilité en français, boucles de LLM juge, cohérence du personnage en image, conditions des fournisseurs pour les mineurs.
