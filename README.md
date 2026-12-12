@@ -12,7 +12,7 @@ Chaque semaine, l'enfant (du CP au CM2, qui n'aime pas lire) reçoit une lettre 
 
 ## Lancer le projet
 
-Il faut Python 3.12 et [uv](https://docs.astral.sh/uv/).
+Il faut Python 3.12 à 3.14 et [uv](https://docs.astral.sh/uv/).
 
 1. Installez les dépendances :
 
@@ -43,11 +43,27 @@ Il faut Python 3.12 et [uv](https://docs.astral.sh/uv/).
    uv run python -m storyletter.pipeline leo 4 --option 1 --feedback trop_dur
    ```
 
-4. Ou lancez l'écran de démo :
+4. Produisez la lettre A4 à imprimer (HTML autonome, et PDF avec `--pdf`) :
+
+   ```bash
+   uv run python -m storyletter.letter leo 4 --pdf
+   ```
+
+   Le PDF passe par WeasyPrint (`uv pip install weasyprint`), qui demande la bibliothèque système pango. Sur macOS : `brew install pango`. Sans pango, ouvrez le HTML dans Chrome et imprimez-le en PDF.
+
+5. Lancez l'écran de démo et le formulaire du QR code (détails dans [`app/README.md`](app/README.md)) :
 
    ```bash
    uv run streamlit run app/streamlit_app.py
    ```
+
+6. Lancez le back office du gestionnaire (histoires, familles, relecture des chapitres), sur http://127.0.0.1:8600 :
+
+   ```bash
+   python backoffice/server.py
+   ```
+
+   Il n'utilise que la bibliothèque standard de Python.
 
 ## Organisation du code
 
@@ -55,11 +71,13 @@ Il faut Python 3.12 et [uv](https://docs.astral.sh/uv/).
 |---|---|---|
 | `src/storyletter/models.py` | Format de données commun à tous les agents. À ne changer qu'en prévenant toute l'équipe. | tous |
 | `src/storyletter/config.py` | Seuils, modèles, prix, règle d'affinité avec la lecture | tous |
-| `src/storyletter/agents/scenarist.py`, `writer.py`, `level_adapter.py` | Scénariste, rédacteur, adaptateur de niveau | A |
-| `src/storyletter/readability.py` | Mesure du niveau de lecture par du code | A |
-| `src/storyletter/agents/illustrator.py` | Fiche du héros et illustrations | B |
+| `letter/` (agents, prompts, mesures), `src/storyletter/agents/` | Scénariste, rédacteur, adaptateur de niveau | A |
+| `src/storyletter/readability.py` | Mesure du niveau de lecture par du code (spaCy, pyphen, Manulex) | A |
+| `src/storyletter/visual/`, `src/storyletter/agents/illustrator.py` | Fiches de référence des personnages, plans et illustrations (fal.ai ou Gemini) | B |
 | `src/storyletter/agents/reviewer.py`, `pipeline.py`, `costs.py` | Relecteur, boucle, suivi des coûts | C |
-| `src/storyletter/letter.py`, `templates/letter.html.j2`, `app/` | Lettre A4, QR code, écran Streamlit | D |
+| `src/storyletter/letter.py`, `templates/letter.html.j2`, `assets/fonts/`, `app/` | Lettre A4, QR code, écran Streamlit | D |
+| `backoffice/` | Back office local du gestionnaire | bonus |
+| `examples/leo_chapter_4/` | Génération réelle de référence, rejouable en démo | — |
 | `data/stories/<id>/` | Une histoire : `story.json`, `chapters/<n>.json`, illustrations | — |
 | `schemas/chapter.json` | Schéma JSON généré par `scripts/export_schemas.py` | — |
 
@@ -80,7 +98,7 @@ choix de l'enfant + avis + bible de l'histoire
   Adaptateur de niveau (Claude Haiku)   texte ajusté au niveau et au dernier avis
         │
         ▼
-  Dessinateur (Gemini Nano Banana)      illustrations, fiche du héros en image de référence
+  Dessinateur (fal.ai ou Gemini)        illustrations, fiches des personnages en images de référence
         │
         ▼
   Relecteur (OpenAI)                    6 critères notés de 1 à 5, remarques par agent
@@ -100,24 +118,23 @@ choix de l'enfant + avis + bible de l'histoire
 
 ## Coût constaté
 
-<!-- TODO fin d'après-midi : remplir avec une génération réelle. -->
+Génération réelle du chapitre 4 de Léo, pour les deux choix proposés à l'enfant, texte et illustrations compris :
 
-| Étape | Modèle | Temps | Coût |
-| --- | --- | --- | --- |
-| Texte (toutes itérations) | Claude Sonnet / Haiku | à mesurer | à mesurer |
-| Relecture | OpenAI | à mesurer | à mesurer |
-| Illustrations | Gemini Nano Banana | à mesurer | à mesurer |
-| **Chapitre complet** | | **à mesurer** | **à mesurer** |
+| Choix | Score du relecteur | Itérations | Appels d'IA | Durée | Coût |
+| --- | --- | --- | --- | --- | --- |
+| Option 1 | 4,12 / 5 | 1 | 35 | 748 s (12 min 28 s) | 1,45 € |
+| Option 2 | 4,75 / 5 | — | 34 | 642 s (10 min 42 s) | 1,42 € |
+
+Le détail par appel (agent, modèle, jetons, durée, coût) est enregistré dans chaque génération (`GenerationResult`, champ `iterations`). Les prix utilisés sont dans `config.py`.
 
 ## Ce qui reste à faire
 
-- Backoffice pour suivre les histoires (bonus du défi, non traité : l'écran Streamlit sert de démo).
+- Brancher le back office sur la génération réelle de bout en bout (il lit déjà les chapitres générés, mais part d'un jeu de données fictif).
+- Réduire la durée d'une génération (plus de 10 minutes), surtout côté illustrations, par exemple en lançant les images en parallèle.
 - Calibrer la grille du relecteur sur des chapitres notés par des adultes (enseignants, parents).
-- Garde-fous exigés par les fournisseurs pour un service destiné aux mineurs : filtrage du contenu, modération, signalement, conformité RGPD (voir [l'état de l'art](docs/etat-de-l-art.md#5-conditions-des-fournisseurs-et-mineurs)). Vérifier en particulier les conditions de l'API Gemini, qui excluent les services destinés aux moins de 18 ans.
+- Garde-fous exigés par les fournisseurs pour un service destiné aux mineurs : filtrage du contenu, modération, signalement, conformité RGPD (voir [l'état de l'art](docs/etat-de-l-art.md#5-conditions-des-fournisseurs-et-mineurs)). Vérifier en particulier les conditions de l'API Gemini et de fal.ai, qui demandent des utilisateurs majeurs.
 - Pour un usage commercial : remplacer Manulex (licence non commerciale) par Lexique 3.83, ou obtenir l'accord de ses auteurs.
 - Hors périmètre du défi : paiement, impression et envoi postal, comptes utilisateurs, interface enfant à l'écran.
-
-<!-- TODO fin d'après-midi : ajouter ce qui n'a pas été fini dans le code. -->
 
 ## Outils, modèles et licences
 
@@ -132,7 +149,10 @@ Identifiants exacts dans `src/storyletter/config.py`.
 | Claude Sonnet (Anthropic) | scénariste, rédacteur | [Commercial Terms](https://www.anthropic.com/legal/commercial-terms), [Usage Policy](https://www.anthropic.com/aup) | Anthropic cède au client ses droits éventuels sur les sorties |
 | Claude Haiku (Anthropic) | adaptateur de niveau | idem | idem |
 | Modèle OpenAI | relecteur | [Services Agreement](https://openai.com/policies/services-agreement/), [consignes moins de 18 ans](https://developers.openai.com/api/docs/guides/safety-checks/under-18-api-guidance) | le client possède les sorties (section 4.1) |
-| Gemini Nano Banana (Google) | dessinateur | [Gemini API Additional Terms](https://ai.google.dev/gemini/terms) | Google ne revendique pas la propriété ; chaque image porte un filigrane invisible SynthID |
+| Nano Banana Pro (Google), via fal.ai | fiches de référence des personnages, dessinées une fois | [fal.ai Terms](https://fal.ai/legal/terms-of-service) et conditions du fournisseur du modèle | fal ne revendique aucun droit sur les sorties ; filigrane invisible SynthID de Google |
+| Seedream 4.5 Edit (ByteDance), via fal.ai | illustrations des chapitres, environ 4 fois moins cher | [fal.ai Terms](https://fal.ai/legal/terms-of-service) et conditions du fournisseur du modèle | fal ne revendique aucun droit sur les sorties |
+| Gemini Flash (Google), via fal.ai | décrire les personnages, préparer les plans, vérifier la ressemblance | idem | idem |
+| Gemini Nano Banana (Google), API Gemini | dessinateur de secours, si `FAL_KEY` est absente | [Gemini API Additional Terms](https://ai.google.dev/gemini/terms) | Google ne revendique pas la propriété ; chaque image porte un filigrane invisible SynthID |
 | spaCy `fr_core_news_sm` | découpage en phrases et lemmes | [LGPL-LR](https://huggingface.co/spacy/fr_core_news_sm) | modèle téléchargé, pas inclus dans le dépôt |
 
 ### Bibliothèques Python
@@ -144,6 +164,7 @@ Liste complète dans `pyproject.toml`.
 | anthropic | client API Claude | Apache-2.0 |
 | openai | client API OpenAI | Apache-2.0 |
 | google-genai | client API Gemini | Apache-2.0 |
+| fal-client | client API fal.ai | Apache-2.0 |
 | pydantic | format de données commun | MIT |
 | streamlit | écran de démo et formulaire de retour | Apache-2.0 |
 | jinja2 | gabarit HTML de la lettre | BSD-3-Clause |
@@ -152,6 +173,7 @@ Liste complète dans `pyproject.toml`.
 | pyphen | découpage en syllabes | GPL-2.0+ ou LGPL-2.1+ ou MPL-1.1, au choix |
 | pandas, xlrd | lecture de Manulex | BSD-3-Clause, BSD |
 | python-dotenv | lecture du fichier `.env` | BSD-3-Clause |
+| weasyprint (facultatif) | PDF de la lettre | BSD-3-Clause |
 
 ### Données
 
@@ -169,7 +191,8 @@ Référence Manulex : Lété, B., Sprenger-Charolles, L., & Colé, P. (2004). MA
 | --- | --- | --- |
 | [Andika](https://github.com/silnrsi/font-andika) (SIL), conçue pour les apprentis lecteurs | récit de la lettre | SIL Open Font License 1.1, fichiers et licence dans `assets/fonts/` |
 | [Comic Neue](https://comicneue.com/) | répliques lues par l'enfant | SIL Open Font License 1.1, fichiers et licence dans `assets/fonts/` |
-| Illustrations et fiches visuelles des héros | lettre | générées par Gemini Nano Banana ; la lettre porte la mention « Illustré avec l'aide d'une IA » |
+| Illustrations et fiches visuelles des personnages | lettre | générées par IA (Nano Banana Pro, Seedream 4.5) ; la lettre porte la mention « Illustré avec l'aide d'une IA ». Les noms des fichiers envoyés à fal.ai sont convertis en ASCII (PR 17), car fal refuse les accents. |
+| Logo et icônes du back office | `backoffice/static/` | créés pour le projet |
 
 ## Licence du code
 
