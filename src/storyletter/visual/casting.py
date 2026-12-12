@@ -6,6 +6,7 @@ Order matters for consistency:
 3. the multi-view sheet is derived from that anchor, never from text again.
 """
 
+import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -111,7 +112,9 @@ def draw_asset(story: Story, bible: vb.VisualBible, asset: vb.Asset, client, cos
     if asset.sheet and vb.absolute(asset.sheet).exists():
         return
     out_dir = out_dir or vb.visual_dir(story.id)
-    slug = "".join(c if c.isalnum() else "_" for c in asset.name.casefold())
+    # ASCII only: fal.ai sends the file name in an HTTP header, and "léo" breaks the upload
+    ascii_name = unicodedata.normalize("NFKD", asset.name.casefold()).encode("ascii", "ignore").decode()
+    slug = "".join(c if c.isalnum() else "_" for c in ascii_name)
     style_ref: Ref = (STYLE_REF, vb.absolute(bible.style_plate))
     look = f"{asset.description} Signature detail, always visible: {asset.marker}."
 
