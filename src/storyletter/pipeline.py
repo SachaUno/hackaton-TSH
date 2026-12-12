@@ -14,7 +14,7 @@ from datetime import datetime
 from typing import Literal
 
 from . import config, storage
-from .agents import illustrator, level_adapter, reviewer, scenarist, stubs, writer
+from .agents import block_a, illustrator, level_adapter, reviewer, scenarist, stubs, writer
 from .costs import CostTracker
 from .models import (
     ChapterRequest,
@@ -71,7 +71,12 @@ def generate(request: ChapterRequest, on_event: EventCallback | None = None,
     emit = on_event or (lambda _step, _data: None)
     run = _make_runner(stub_mode, emit)
     stubs.reset()
-    story = storage.load_story(request.story_id)
+    # The chapter before this one is now part of the story: remember it before writing the next.
+    memory_costs = CostTracker()
+    if stub_mode == "offline":
+        story = block_a.load_story(request.story_id)
+    else:
+        story = block_a.commit_previous(request.story_id, request.chapter_number, memory_costs)
     affinity = config.next_affinity(story.reading_affinity, request.feedback)
     illustration_count, child_share = config.AFFINITY_TABLE[affinity]
     illustration_count = max(illustration_count, config.MIN_ILLUSTRATIONS)
@@ -84,12 +89,15 @@ def generate(request: ChapterRequest, on_event: EventCallback | None = None,
 
     for number in range(1, config.MAX_ITERATIONS + 1):
         costs = CostTracker()
+        if number == 1:
+            costs.entries.extend(memory_costs.entries)
         remarks = previous.review.scores if previous else []
 
         # Re-run only the agents the reviewer pointed at; reuse the rest.
         redo_plan = previous is None or _remarks_for(remarks, "scenarist")
         redo_text = redo_plan or _remarks_for(remarks, "writer") or _remarks_for(remarks, "level_adapter")
-        redo_images = redo_plan or _remarks_for(remarks, "illustrator")
+        # The images are drawn from the text: a rewritten text means they must be checked again.
+        redo_images = redo_text or _remarks_for(remarks, "illustrator")
 
         emit("scenarist", {"iteration": number})
         plan = (
@@ -98,10 +106,15 @@ def generate(request: ChapterRequest, on_event: EventCallback | None = None,
         )
 
         if redo_text:
-            emit("writer", {"iteration": number})
-            text = run("writer", story, plan, costs, _remarks_for(remarks, "writer"))
+            if redo_plan or _remarks_for(remarks, "writer"):
+                emit("writer", {"iteration": number})
+                text = run("writer", story, plan, costs, _remarks_for(remarks, "writer"),
+                           request=request, child_share=child_share)
+            else:  # only the level is wrong: adapt the same text
+                text = previous.text
             emit("level_adapter", {"iteration": number})
-            text = run("level_adapter", story, text, child_share, costs, _remarks_for(remarks, "level_adapter"))
+            text = run("level_adapter", story, text, child_share, costs, _remarks_for(remarks, "level_adapter"),
+                       request=request)
         else:
             text = previous.text
 
@@ -112,6 +125,7 @@ def generate(request: ChapterRequest, on_event: EventCallback | None = None,
                 story, plan, images_dir / f"it{number}", costs,
                 previous=None if redo_plan else previous.illustrations,
                 remarks=_remarks_for(remarks, "illustrator"),
+                text=text,
             )
         else:
             images = previous.illustrations

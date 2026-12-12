@@ -3,6 +3,7 @@
 Tests replace it with a fake that has the same two methods: image() and ask().
 """
 
+import io
 import time
 from pathlib import Path
 from typing import TypeVar
@@ -23,6 +24,24 @@ def _mime(data: bytes) -> str:
     return "image/png" if data.startswith(b"\x89PNG") else "image/jpeg"
 
 
+MAX_REF_BYTES = 1_500_000
+
+
+def light(path: Path) -> tuple[bytes, str]:
+    """A reference small enough to be sent together with several others: a 2K sheet weighs
+    4-6 MB, and a request over the provider's limit would silently skip the visual check."""
+    data = path.read_bytes()
+    if len(data) <= MAX_REF_BYTES:
+        return data, _mime(data)
+    from PIL import Image
+
+    with Image.open(io.BytesIO(data)) as image:
+        image.thumbnail((1536, 1536))
+        out = io.BytesIO()
+        image.convert("RGB").save(out, "JPEG", quality=90)
+    return out.getvalue(), "image/jpeg"
+
+
 class GeminiClient:
     def __init__(self) -> None:
         from google import genai  # imported here so tests run without a key
@@ -34,8 +53,8 @@ class GeminiClient:
 
         parts: list = []
         for number, (caption, path) in enumerate(refs, start=1):
-            data = path.read_bytes()
-            parts += [f"Image {number}: {caption}", types.Part.from_bytes(data=data, mime_type=_mime(data))]
+            data, mime = light(path)
+            parts += [f"Image {number}: {caption}", types.Part.from_bytes(data=data, mime_type=mime)]
         return [*parts, prompt]
 
     def _retry(self, call):

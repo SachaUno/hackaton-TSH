@@ -12,11 +12,12 @@ import mimetypes
 from pathlib import Path
 from typing import Literal
 
-from openai import OpenAI
+from openai import OpenAI, OpenAIError
 from pydantic import BaseModel, ValidationError
 
 from .. import config
 from ..costs import CostTracker, timer
+from ..errors import AgentUnavailable
 from ..models import ChapterRequest, ChapterText, Criterion, CriterionScore, Illustration, Review, Story
 
 CRITERIA: list[Criterion] = list(config.CRITERION_WEIGHTS)
@@ -39,7 +40,7 @@ Note chaque critère de 1 (très mauvais) à 5 (excellent). Sois exigeant : 5 = 
 3. coherence : rien ne contredit la bible (personnages, lieux, objets, mystères ouverts, résumés). Les proches gardent leur rôle.
 4. niveau_de_lecture : les répliques lues par l'enfant (reader="child") sont à sa portée : mots courts et fréquents, phrases courtes. Appuie-toi sur les mesures fournies.
 5. adapte_a_l_age : ni violence, ni peur excessive, ni sujet adulte ; ton bienveillant ; vocabulaire du parent lisible à voix haute.
-6. visuel : le héros est reconnaissable d'une image à l'autre (apparence de la fiche), le style graphique demandé est respecté, chaque image montre le moment prévu. Sans image, juge seulement si les moments à illustrer sont clairs et dessinables.
+6. visuel : le héros est reconnaissable d'une image à l'autre (apparence de la fiche), le style graphique demandé est respecté, chaque image montre le moment prévu et concorde avec le passage du texte qu'elle accompagne (mêmes personnages, mêmes objets, même lieu, rien qui contredise le texte). Cite l'image fautive sous la forme « image 2 ». Sans image, juge seulement si les moments à illustrer sont clairs et dessinables.
 
 Pour chaque critère : une remarque courte et concrète (quoi changer, où). Si la note est sous 5, indique l'agent qui doit corriger :
 - scenarist : ce qui se passe, le choix de l'enfant, la cohérence, le suspense ;
@@ -109,11 +110,14 @@ def _image_parts(illustrations: list[Illustration]) -> list[dict]:
     parts: list[dict] = []
     for i, ill in enumerate(illustrations, 1):
         path = Path(ill.path)
+        if not path.is_absolute():
+            path = Path(__file__).resolve().parents[3] / path
         if not path.is_file():
             continue
         mime = mimetypes.guess_type(path.name)[0] or "image/png"
         data = base64.b64encode(path.read_bytes()).decode()
-        parts.append({"type": "input_text", "text": f"Image {i}, moment prévu : {ill.moment}"})
+        beside = f"\nPassage qu'elle accompagne : {ill.passage}" if ill.passage else ""
+        parts.append({"type": "input_text", "text": f"Image {i}, moment prévu : {ill.moment}{beside}"})
         parts.append({"type": "input_image", "image_url": f"data:{mime};base64,{data}", "detail": "low"})
     return parts
 
@@ -163,7 +167,10 @@ def review(
     costs: CostTracker,
 ) -> Review:
     """Score the 6 criteria from 1 to 5, one remark each, and name the agent that must fix it."""
-    client = OpenAI()
+    try:
+        client = OpenAI()
+    except OpenAIError as error:  # no key: the loop's "fallback" mode takes the stand-in
+        raise AgentUnavailable("OPENAI_API_KEY manquante dans .env (relecteur).") from error
     content = [{"type": "input_text", "text": _prompt(story, request, text)}, *_image_parts(illustrations)]
     last_error: Exception | None = None
     for _attempt in range(2):

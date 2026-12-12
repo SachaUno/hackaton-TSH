@@ -21,8 +21,14 @@ from .gemini import Ref
 STYLE_REF = "art style reference only: copy its linework, colouring and palette, not its content."
 
 
+class SameAs(BaseModel):
+    name: str  # a requested name
+    existing: str  # the already designed entity it refers to
+
+
 class EntityList(BaseModel):
     entities: list[vb.EntitySpec]
+    same_as: list[SameAs] = []
 
 
 class BestCandidate(BaseModel):
@@ -39,12 +45,14 @@ def open_bible(story: Story) -> vb.VisualBible:
     )
 
 
-def describe_cast(story: Story, bible: vb.VisualBible, client, costs: CostTracker) -> None:
-    """Freeze the visual description of everything the story already knows."""
+def describe_cast(story: Story, bible: vb.VisualBible, client, costs: CostTracker,
+                  names: list[str] = [], context: str = "") -> None:
+    """Freeze the visual description of everything the story knows, plus `names`:
+    characters the chapter text brings in, described from `context`."""
     hero = story.hero
     wanted = [hero.first_name, *(r.name for r in hero.relatives), *story.bible.characters,
-              *story.bible.places, *story.bible.objects]
-    missing = [name for name in dict.fromkeys(wanted) if not bible.find(name)]
+              *story.bible.places, *story.bible.objects, *names]
+    missing = [name for name in {vb.key(n): n for n in wanted if n.strip()}.values() if not bible.find(name)]
     if not missing:
         return
 
@@ -54,6 +62,8 @@ def describe_cast(story: Story, bible: vb.VisualBible, client, costs: CostTracke
                            ("OBJECT", story.bible.objects)):
         facts += [f"{label} {name}: {text}" for name, text in entries.items()]
     known = [f"{a.name}: {a.description}" for a in bible.assets]
+    if context:
+        facts.append(f"CHAPTER BEING ILLUSTRATED:\n{context}")
 
     answer = client.ask(
         "You are the character designer of an illustrated children's serial. All people are fictional.\n"
@@ -65,12 +75,18 @@ def describe_cast(story: Story, bible: vb.VisualBible, client, costs: CostTracke
         "for an animal, fur colours and markings; for a place or object, shapes, materials and colours. "
         "Keep every trait given in the facts. Give each character a different dominant colour and silhouette "
         "so they are never confused. `marker` is the single most recognisable detail. "
+        "If a requested name is the same being, place or thing as one already designed (another wording, "
+        "a title, a nickname), do not design it: return it in `same_as`. "
         "If two names are the same being (a teacher who is a queen in the story), return one entity and put "
         "the other name in `aliases`. Keep `name` exactly as written.",
         EntityList, costs,
     )
+    for pair in answer.same_as:
+        asset = bible.find(pair.existing)
+        if asset and not bible.find(pair.name):
+            asset.aliases.append(pair.name)
     for spec in answer.entities:
-        if spec.name.casefold() == hero.first_name.casefold():
+        if vb.key(spec.name) == vb.key(hero.first_name):
             spec.marker = spec.marker or hero.appearance
         bible.register(spec)
     if not bible.find(hero.first_name):  # everything else depends on the hero

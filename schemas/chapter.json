@@ -327,6 +327,12 @@
             },
             "title": "Illustration Moments",
             "type": "array"
+          },
+          "summary": {
+            "default": "",
+            "description": "What happens in the chapter, in two or three sentences.",
+            "title": "Summary",
+            "type": "string"
           }
         },
         "required": [
@@ -403,6 +409,20 @@
               "type": "string"
             },
             "title": "Next Options",
+            "type": "array"
+          },
+          "cliffhanger": {
+            "default": "",
+            "description": "Last sentence of the chapter; also the last segment.",
+            "title": "Cliffhanger",
+            "type": "string"
+          },
+          "illustrations": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/IllustrationScene"
+            },
+            "title": "Illustrations",
             "type": "array"
           },
           "readability": {
@@ -592,8 +612,35 @@
               }
             ],
             "default": null,
-            "description": "0-1, hero vs reference sheet.",
+            "description": "0-1, weakest of: characters vs sheets, style, image vs text.",
             "title": "Resemblance Score"
+          },
+          "characters": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Characters",
+            "type": "array"
+          },
+          "passage": {
+            "default": "",
+            "description": "Text of the chapter this image illustrates.",
+            "title": "Passage",
+            "type": "string"
+          },
+          "after_segment": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Where the image goes in the letter.",
+            "title": "After Segment"
           }
         },
         "required": [
@@ -602,6 +649,37 @@
           "prompt"
         ],
         "title": "Illustration",
+        "type": "object"
+      },
+      "IllustrationScene": {
+        "description": "An illustration the writer placed inside the text. Block B draws it from the text around it.",
+        "properties": {
+          "scene": {
+            "description": "What the image shows, in French.",
+            "title": "Scene",
+            "type": "string"
+          },
+          "characters": {
+            "default": [],
+            "description": "Characters visible in the image.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Characters",
+            "type": "array"
+          },
+          "after_segment": {
+            "default": 0,
+            "description": "Number of segments read before this image.",
+            "minimum": 0,
+            "title": "After Segment",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "scene"
+        ],
+        "title": "IllustrationScene",
         "type": "object"
       },
       "Iteration": {

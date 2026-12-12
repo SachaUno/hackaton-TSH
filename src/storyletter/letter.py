@@ -27,7 +27,7 @@ import qrcode.image.svg
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from . import storage
-from .models import GenerationResult, Story
+from .models import ChapterText, GenerationResult, Illustration, Story
 
 ROOT = Path(__file__).resolve().parents[2]
 TEMPLATES = ROOT / "templates"
@@ -140,9 +140,29 @@ def _interleave(segments: list[Block], images: list[Block]) -> list[Block]:
     return out
 
 
+def _place(segments: list[Block], images: list[Block], positions: list[int | None]) -> list[Block]:
+    """Put each image where the writer placed it, right after the text it shows.
+    Without positions (older results), spread them evenly."""
+    if not images or any(p is None for p in positions):
+        return _interleave(segments, images)
+    for i, img in enumerate(images):
+        img.css = "left" if i % 2 else ""
+    out: list[Block] = []
+    for number, segment in enumerate(segments, start=1):
+        out.append(segment)
+        out += [img for img, p in zip(images, positions) if max(1, min(p, len(segments))) == number]
+    return out
+
+
 def build_view(story: Story, result: GenerationResult, result_path: Path | None = None) -> LetterView:
     it = next(i for i in result.iterations if i.number == result.best_iteration)
-    text = it.text
+    return view_of(story, result.request.chapter_number, it.text, it.illustrations,
+                   it.plan.hook, it.plan.next_options, result_path)
+
+
+def view_of(story: Story, chapter: int, text: ChapterText, illustrations: list[Illustration],
+            hook: str = "", options: list[str] | None = None, result_path: Path | None = None) -> LetterView:
+    """The letter for a text and its images. `hook` and `options` are used when the text has none."""
     hero = story.hero.first_name
     segments = [
         Block(kind="child" if s.reader == "child" else "parent", text=s.text,
@@ -150,16 +170,16 @@ def build_view(story: Story, result: GenerationResult, result_path: Path | None 
         for s in text.segments
     ]
     search = [ROOT, storage.story_dir(story.id)] + ([result_path.parent] if result_path else [])
-    images = [Block(kind="image", src=src, alt=ill.moment)
-              for ill in it.illustrations if (src := _image_src(ill.path, search))]
+    found = [(Block(kind="image", src=src, alt=ill.moment), ill.after_segment)
+             for ill in illustrations if (src := _image_src(ill.path, search))]
     return LetterView(
         hero_name=hero,
-        chapter=result.request.chapter_number,
+        chapter=chapter,
         title=text.title,
-        hook=text.hook or it.plan.hook,
-        previously=_previously(story, result.request.chapter_number),
-        blocks=_interleave(segments, images),
-        choices=[Choice(i, o) for i, o in enumerate(text.next_options or it.plan.next_options, start=1)],
+        hook=text.hook or hook,
+        previously=_previously(story, chapter),
+        blocks=_place(segments, [image for image, _ in found], [position for _, position in found]),
+        choices=[Choice(i, o) for i, o in enumerate(text.next_options or options or [], start=1)],
     )
 
 
@@ -191,10 +211,14 @@ def render_letter(story: Story, result: GenerationResult, feedback_url: str,
     """Render the best iteration to data/stories/<id>/letters/<n>.html.
     The QR code encodes feedback_url (Streamlit form with story id and chapter number)."""
     view = build_view(story, result, result_path)
-    out = out_dir or storage.story_dir(story.id) / "letters"
+    return write_letter(view, story.id, feedback_url, out_dir)
+
+
+def write_letter(view: LetterView, story_id: str, url: str, out_dir: Path | None = None) -> Path:
+    out = out_dir or storage.story_dir(story_id) / "letters"
     out.mkdir(parents=True, exist_ok=True)
     path = out / f"{view.chapter}.html"
-    path.write_text(render_html(view, feedback_url), encoding="utf-8")
+    path.write_text(render_html(view, url), encoding="utf-8")
     return path
 
 
