@@ -24,6 +24,35 @@ Les valeurs entre crochets `[…]` sont à remplir à 15 h 15, à partir de l'é
 - [ ] Partage de connexion du téléphone prêt, si le wifi lâche.
 - [ ] Chronomètre sur le téléphone de Cédric, qui fait signe à 3 min.
 
+## Specs du chapitre de démo (Léo, chapitre 4)
+
+Tout est calculé par le code, à partir de la fiche de Léo (`data/stories/leo/story.json`) et de sa demande (`data/stories/leo/chapters/04/request.json`). Léo a 6 ans, il est en CP, il « déchiffre des mots simples, syllabe par syllabe ». Son goût pour la lecture vaut 2 sur 5, et son avis sur la lettre précédente est « trop dur ».
+
+| Paramètre | Valeur pour Léo ch. 4 | Règle dans le code | Pourquoi |
+| -- | -- | -- | -- |
+| Goût pour la lecture | 2, puis 1 après « trop dur » | `config.next_affinity`, `src/storyletter/config.py:70` | L'avis de l'enfant modifie la lettre suivante. |
+| Illustrations | **4** | `AFFINITY_TABLE[1]`, `config.py:62`, appliquée dans `pipeline.py:80-82` | Un enfant qui peine à lire s'appuie sur l'image pour comprendre. Le minimum de 2 vient du brief : le même héros sur au moins 2 illustrations. |
+| Part lue par l'enfant | **10 %** des mots | même table | À 6 ans, le parent lit le récit. Léo ne lit que ses propres répliques. |
+| Longueur du chapitre | **200 à 320 mots** | cible CP de 250 à 400 mots, × 0,8 après « trop dur », `letter/agents.py:23-38` | Le chapitre doit se lire en une séance. « Trop dur » donne des phrases plus simples, mais pas moins d'histoire : le code interdit de descendre sous le minimum. |
+| Phrases du récit (lues par le parent) | **10 mots au plus** | `letter/agents.py:64` | Une idée par phrase, pour que l'enfant suive à l'oreille. |
+| Répliques de Léo (lues par lui) | **4 mots au plus** | 5 mots au CP, moins 1 après « trop dur », `agents.py:37` | Un lecteur qui déchiffre syllabe par syllabe tient une réplique courte, avec des mots courants. |
+| Mots rares | mesurés avec Manulex | fréquence < 10 par million, `letter/metrics.py:22` | Manulex est une liste de fréquence des mots tirée des manuels scolaires du CP au CM2 (Lété, Sprenger-Charolles et Colé, 2004). |
+| Relecture | moyenne pondérée ≥ 4/5, aucun critère < 3, **3 itérations au plus** | `config.py:11-21` | Envie de lire et cohérence comptent double : ce sont les deux premiers critères du jury. |
+| Mise en page | A4, police Andika 15 pt, interligne 1,5, 2 à 3 pages | `templates/letter.html.j2` | Andika est une police dessinée pour les apprentis lecteurs. Le bloc D fixe au moins 14 pt. |
+
+Les seuils de longueur et de répliques sont des choix de l'équipe, pas une norme officielle. Pendant la génération, le code les mesure et le relecteur les vérifie.
+
+### Mesuré sur le texte de Léo ch. 4 (bloc A seul, 12/12 vers 12 h 30)
+
+205 mots, 5,4 mots par phrase, 1,2 syllabe par mot, 12 % des mots lus par Léo, 3,1 mots par réplique. Coût du texte : 0,035 € pour 3 appels et 40 s. Ce brouillon contient 3 illustrations, et non 4, parce qu'il a été produit sans la boucle (voir plus bas). La part des mots rares n'a pas été mesurée, car Manulex n'était pas téléchargé.
+
+### À régler avant la démo
+
+- Deux règles donnent le nombre d'illustrations. La boucle utilise `AFFINITY_TABLE` (4 images pour Léo). `letter/agents.py:44` sert de repli et en donne 3. Proposition : supprimer le repli et ne garder que la table, pour que la démo et le brouillon disent la même chose.
+- Avec l'avis « parfait », le goût pour la lecture monte de 1 (`AFFINITY_DELTA`), donc il y aura moins d'images au chapitre suivant. Pourtant, la consigne de l'adaptateur dit « on garde le même niveau ». Proposition : 0 pour « parfait », +1 seulement pour « trop facile ».
+- Lancer `scripts/download_manulex.sh` sur la machine de démo, sinon la mesure des mots rares reste vide.
+- Vérifier les prix dans `config.py` (ils sont marqués « TO VERIFY ») avant d'annoncer un coût.
+
 ## Déroulé minuté
 
 | Temps | Qui | Ce qu'on dit | Ce qu'on montre |
