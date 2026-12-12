@@ -21,11 +21,11 @@ from letter.schemas import (
 # --------------------------------------------------------------------------- level targets
 
 LEVEL_TARGETS = {
-    "CP": dict(words=(250, 400), sentence=8, hero_line=5, child_share="10 à 20 %"),
-    "CE1": dict(words=(350, 550), sentence=10, hero_line=7, child_share="15 à 25 %"),
-    "CE2": dict(words=(450, 700), sentence=12, hero_line=9, child_share="20 à 30 %"),
-    "CM1": dict(words=(550, 850), sentence=14, hero_line=12, child_share="25 à 35 %"),
-    "CM2": dict(words=(650, 1000), sentence=16, hero_line=14, child_share="30 à 40 %"),
+    "CP": dict(words=(250, 400), sentence=8, hero_line=5, child_share=(0.10, 0.20)),
+    "CE1": dict(words=(350, 550), sentence=10, hero_line=7, child_share=(0.15, 0.25)),
+    "CE2": dict(words=(450, 700), sentence=12, hero_line=9, child_share=(0.20, 0.30)),
+    "CM1": dict(words=(550, 850), sentence=14, hero_line=12, child_share=(0.25, 0.35)),
+    "CM2": dict(words=(650, 1000), sentence=16, hero_line=14, child_share=(0.30, 0.40)),
 }
 
 
@@ -52,12 +52,18 @@ def illustration_count(hero: HeroSheet, feedback: Feedback | None) -> int:
 
 def describe_target(hero: HeroSheet, feedback: Feedback | None) -> str:
     t = level_target(hero, feedback)
+    low, high = t["words"]
+    share_low, share_high = t["child_share"]
+    hero_lines = max(round(low * share_low / max(t["hero_line"] - 1, 2)), 4)
     return (
-        f"- Longueur totale : {t['words'][0]} à {t['words'][1]} mots.\n"
-        f"- Phrases du récit : {t['sentence']} mots au plus, une idée par phrase.\n"
-        f"- Répliques du héros (lues par l'enfant) : {t['hero_line']} mots au plus, mots courants et "
+        f"- Longueur totale : {low} à {high} mots. Ne descends jamais sous {low} mots : "
+        f"un chapitre plus facile a des phrases plus simples, pas moins d'histoire.\n"
+        f"- Phrases du récit (lu par le parent) : {max(t['sentence'], 10)} mots au plus, une idée par phrase. Chaque bloc de récit "
+        f"regroupe 2 à 4 phrases qui vont ensemble : pas de bloc d'une seule phrase, le parent lit d'une traite.\n"
+        f"- Répliques du héros (lues par l'enfant) : {t['hero_line']} mots au plus chacune, mots courants et "
         f"faciles à déchiffrer, pas de mots longs ni de lettres muettes difficiles.\n"
-        f"- Part du texte lue par l'enfant : {t['child_share']}.\n"
+        f"- Au moins {hero_lines} répliques du héros, pour que l'enfant lise {round(share_low * 100)} à "
+        f"{round(share_high * 100)} % du texte.\n"
         f"- Illustrations : exactement {illustration_count(hero, feedback)}."
     )
 
@@ -177,10 +183,12 @@ def writer(hero: HeroSheet, bible: StoryBible, request: ChapterRequest, plan: Sc
 ADAPTER_SYSTEM = """Tu es l'adaptateur de niveau d'un feuilleton illustré pour enfants. Tu reçois un chapitre déjà écrit, la fiche de l'enfant, son dernier avis, des cibles de niveau et des mesures calculées sur le texte.
 
 Ta tâche : ajuster le chapitre pour qu'il corresponde au niveau de lecture de l'enfant, sans changer l'histoire.
-- Raccourcis ou allonge pour tenir la longueur cible.
+- Compare les mesures actuelles aux cibles, et corrige chaque écart. Tiens la longueur cible : si le texte est trop court, ajoute des détails concrets ou des répliques, sans ajouter d'événement.
 - Coupe les phrases trop longues. Remplace les mots rares ou difficiles à déchiffrer par des mots courants.
 - Soigne surtout les répliques du héros (is_hero à true) : c'est l'enfant qui les lit seul. Mots courts et réguliers, phrases très courtes.
-- Ajuste la part lue par l'enfant en ajoutant, retirant ou découpant des répliques du héros.
+- Ajuste la part lue par l'enfant en ajoutant, retirant ou découpant des répliques du héros. Le héros réagit, s'étonne, pose des questions : c'est son caractère.
+- Garde les blocs de récit groupés en petits paragraphes de 2 à 4 phrases, jamais une phrase isolée par bloc.
+- Vérifie la cohérence des lieux et des détails (un tunnel n'est pas une pièce).
 - Garde le titre, la phrase d'accroche, les illustrations (même nombre, même place approximative), le suspense et les choix. Simplifie-les seulement si leurs mots sont trop durs.
 - Les choix pour la suite doivent rester lisibles par l'enfant seul.
 - Ne change ni les événements, ni les personnages, ni la fin."""
