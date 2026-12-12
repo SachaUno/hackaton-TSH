@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business plan lettre-feuilleton</title>
+<meta name="claude:search" content="Business plan d'un service de lettres-feuilletons illustrées par IA pour enfants de 6 à 12 ans, à présenter à des investisseurs. On y lit le coût de chaque lettre poste par poste, l'économie par client pour trois offres, un plan sur trois ans et les risques. Un simulateur permet de changer les hypothèses (prix, images, timbre, coût d'acquisition, renouvellement) et recalcule la marge et le point mort. Style rapport d'architecte, blanc, noir, gris béton et une touche de jaune.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#ecece8);--soft:light-dark(#55554f,#a9a9a2);--plane:light-dark(#d8d8d4,#2c2c2a);--line:light-dark(#111,#ecece8);--hi:#ffe600;--hiink:#111}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.plane{background:var(--plane)}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:700;margin:0 0 16px;max-width:22ch;letter-spacing:-.01em}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.1;font-weight:700;margin:0 0 12px;max-width:30ch}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:18px;color:var(--soft)}
+.note{font-size:13px;color:var(--soft)}
+nav.scroll{display:flex;gap:4px 18px;white-space:nowrap;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);font-size:15px}
+nav a{color:var(--ink);text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}
+.bar{display:flex;height:clamp(84px,12vw,132px);margin:28px 0 8px;border:2px solid var(--line)}
+.bar div{display:flex;align-items:flex-end;padding:8px;font-weight:700;font-size:15px;line-height:1.15;overflow:hidden;border-right:2px solid var(--line)}
+.bar div:last-child{border-right:0}
+.seg-ai{background:var(--hi);color:var(--hiink)}.seg-post{background:var(--ink);color:var(--bg)}.seg-print,.seg-fee{background:var(--plane)}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px 20px;font-size:15px}
+.legend b{display:block;font-size:22px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));border-top:2px solid var(--line);margin-top:36px}
+.figs div{padding:16px 16px 0 0}
+.figs b{display:block;font-size:clamp(30px,4vw,44px);line-height:1.05;font-weight:700}
+.figs span{color:var(--soft);font-size:15px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px 48px;align-items:start}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{font-weight:700;border-top:2px solid var(--line)}
+.tag{display:inline-block;font-size:13px;padding:1px 7px;border:1px solid var(--line);white-space:nowrap}
+.tag.m{background:var(--hi);color:var(--hiink);border-color:var(--hiink)}
+.cmp{margin:20px 0}.cmp div{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0}.cmp i{display:block;height:22px;background:var(--plane);border:2px solid var(--line)}.cmp i.hi{background:var(--hi)}.cmp b{font-variant-numeric:tabular-nums}
+@media(max-width:600px){.cmp div{grid-template-columns:minmax(0,1fr) auto}.cmp i{grid-column:1/-1;grid-row:2}}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.presets button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chk label{display:flex;gap:10px;align-items:center;min-height:44px}.chk input{width:22px;height:22px;accent-color:var(--ink)}
+.offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0;border-top:2px solid var(--line)}
+.offers section{padding:20px 20px 8px 0}
+.offers .price{font-size:36px;font-weight:700;line-height:1.1}
+.sim{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:24px 48px}
+.ctl{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.ctl label{font-weight:500}
+.ctl output{font-weight:700;font-variant-numeric:tabular-nums}
+.ctl input{grid-column:1/-1;width:100%;height:44px;accent-color:var(--ink)}
+.ctl small{grid-column:1/-1;color:var(--soft);font-size:13px}
+select,button{font:inherit;font-size:16px;min-height:44px;padding:8px 14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:0}
+button{cursor:pointer;font-weight:700}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.out b{font-size:clamp(28px,3.4vw,40px);display:block;line-height:1.1}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin:16px 0}
+.verdict{padding:14px 16px;border:2px solid var(--line);margin-top:8px}
+.verdict.ok{background:var(--hi);color:var(--hiink);border-color:var(--hiink)}
+ol,ul{padding-left:20px;margin:0 0 12px}li{margin-bottom:8px;max-width:68ch}
+a{color:inherit}
+footer{border-top:2px solid var(--line)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}.bar div{font-size:12px;padding:4px}}
+@media(prefers-reduced-motion:no-preference){.bar div{transition:flex-grow .3s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+<div class="in">
+<p class="note">Business plan, version de travail du 12 décembre 2026, hackathon Hypersphere. Le coût d'IA d'un chapitre est mesuré sur deux vrais runs du prototype ; tout le reste est une hypothèse, signalée comme telle.</p>
+<h1>Une lettre coûte 3,86 € à produire et à envoyer. L'IA et le timbre en font chacun plus de 40 %.</h1>
+<p class="lead">Chaque semaine, un enfant de 6 à 12 ans qui n'aime pas lire reçoit par la poste le chapitre suivant d'une histoire illustrée dont il est le héros, écrite et dessinée par des agents d'IA selon son choix et son niveau. L'IA et le timbre pèsent autant : la rentabilité se joue sur le tarif postal, le coût des images, le prix et la fidélité.</p>
+<div class="bar" id="heroBar" role="img" aria-label="Coût d'une lettre : IA 1,62 €, impression 0,45 €, timbre 1,67 €, frais de paiement 0,12 €"></div>
+<div class="legend" id="heroLegend"></div>
+<div class="figs">
+<div><b>6,58 €</b><span>prix d'une lettre dans l'offre Famille (79 € la saison de 12 lettres)</span></div>
+<div><b>41 %</b><span>marge brute sur l'offre Famille, après IA, impression, timbre et paiement</span></div>
+<div><b>2,3</b><span>valeur d'un client rapportée à son coût d'acquisition (offre Famille ; viser 3)</span></div>
+<div><b>≈ 9 000</b><span>enfants actifs pour atteindre le point mort, soit 0,23 % des élèves d'élémentaire</span></div>
+<div><b>≈ 535 k€</b><span>besoin de financement sur trois ans, dans le scénario du plan</span></div>
+</div>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#offres">Offres</a><a href="#couts">Coût d'une lettre</a><a href="#client">Économie par client</a><a href="#simulateur">Simulateur</a><a href="#marche">Marché</a><a href="#plan">Plan sur 3 ans</a><a href="#leviers">Leviers</a><a href="#risques">Risques</a><a href="#sources">Sources</a>
+</nav>
+
+<section class="band" id="offres">
+<div class="in">
+<h2>Trois offres, pour trois façons de payer</h2>
+<p>Une saison compte 12 lettres, une par semaine pendant trois mois. L'histoire continue d'une saison à l'autre : c'est le feuilleton qui fait renouveler.</p>
+<div class="offers">
+<section><h3>Famille</h3><div class="price">79 €</div><p class="note">la saison, soit 6,58 € la lettre (environ 26 € par mois)</p><p>Les parents s'abonnent. La lettre arrive au nom de l'enfant, par la poste. Renouvellement supposé : 60 % à chaque saison.</p></section>
+<section><h3>Cadeau</h3><div class="price">89 €</div><p class="note">la saison prépayée, offerte par un proche</p><p>Vendu comme un coffret par les grands-parents, parrains ou marraines. Moins de renouvellement (35 %), mais un panier plus élevé et aucun impayé.</p></section>
+<section><h3>École, mairie, bibliothèque</h3><div class="price">39 €</div><p class="note">par enfant et par saison, lettres livrées en un colis</p><p>Programmes de lecture et de lutte contre l'illettrisme. Un envoi groupé remplace le timbre. Renouvellement supposé : 70 %, sur l'année scolaire.</p></section>
+</div>
+<p class="note">Repères de prix : un abonnement annuel à un magazine de lecture jeunesse coûtait environ 60 € pour 12 numéros en 2017-2018 ; un livre personnalisé au nom de l'enfant se vend autour de 30 £ chez Wonderbly. Notre lettre est personnalisée chaque semaine et suit les choix de l'enfant.</p>
+</div>
+</section>
+
+<section class="band plane" id="couts">
+<div class="in two">
+<div>
+<h2>L'IA et le timbre pèsent autant : environ 1,65 € chacun</h2>
+<p>Coût d'une lettre de l'offre Famille, poste par poste. Le coût d'IA est mesuré sur deux vrais runs du chapitre 4 de Léo : 1,45 € et 1,42 €, texte, relecture et illustrations compris, en une itération. C'est un plancher : les runs qui échouent sont payés mais pas enregistrés.</p>
+<p>La création des personnages (les fiches de référence du héros et de ses proches) n'est pas comptée dans ces runs : elle est payée une fois par histoire. Nous l'estimons à 2 € en attendant le relevé du tableau de bord fal, et la répartissons sur les 12 lettres d'une saison.</p>
+<p class="note">Statuts : <span class="tag m">mesuré</span> relevé sur une génération réelle ; <span class="tag">tarif public</span> prix publié par le fournisseur ; <span class="tag">hypothèse</span> à valider avant tout engagement.</p>
+</div>
+<div class="scroll">
+<table class="stack" id="costTable">
+<thead><tr><th>Poste</th><th>Détail</th><th>Statut</th><th class="n">€ / lettre</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="client">
+<div class="in">
+<h2>Un client Famille rapporte 82 € de marge pour 35 € d'acquisition</h2>
+<p>La valeur d'un client est la marge d'une saison multipliée par le nombre de saisons qu'il reste en moyenne : 1 ÷ (1 − taux de renouvellement). La règle courante pour un abonnement est une valeur au moins trois fois supérieure au coût d'acquisition. L'offre École l'atteint largement ; les offres Famille et Cadeau restent sous 3, et dépendent du renouvellement et des leviers décrits plus bas.</p>
+<div class="scroll">
+<table class="stack" id="unitTable">
+<thead><tr><th>Offre</th><th class="n">Prix saison</th><th class="n">Coût saison</th><th class="n">Marge saison</th><th class="n">Acquisition</th><th class="n">Saisons moyennes</th><th class="n">Valeur client</th><th class="n">Valeur ÷ acquisition</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+<p class="note">Coûts d'acquisition supposés : 35 € pour une famille et 30 € pour un cadeau (les repères publiés pour les box par abonnement vont de 20 à 100 $), 8 € par enfant pour une école ou une mairie, où une vente apporte une classe entière.</p>
+</div>
+</section>
+
+<section class="band plane" id="simulateur">
+<div class="in">
+<h2>Changez les hypothèses, la marge se recalcule</h2>
+<p>Le simulateur reprend le modèle de cette page. Il part des hypothèses du plan, que les autres sections gardent ; vos réglages restent dans votre navigateur. Les boutons appliquent les scénarios d'économies décrits plus bas.</p>
+<div class="sim">
+<div id="ctls"></div>
+<div>
+<div class="presets" id="presets"><button type="button" data-p="plan">Plan</button><button type="button" data-p="eco">Économies sans changer le produit</button><button type="button" data-p="post">Et tarif postal en nombre</button><button type="button" data-p="ai">Et IA moins chère</button></div>
+<p class="note" id="presetNote"></p>
+<div class="ctl"><label for="offer">Offre étudiée</label><select id="offer"><option value="fam">Famille</option><option value="gift">Cadeau</option><option value="edu">École, mairie</option></select></div>
+<div class="ctl chk"><label for="c-sepa"><input type="checkbox" id="c-sepa"> Prélèvement SEPA au lieu de la carte</label><small>0,35 € par saison au lieu de 1,5 % + 0,25 €</small></div>
+<div class="bar" id="simBar" role="img" aria-label="Coût d'une lettre avec vos hypothèses"></div>
+<div class="legend" id="simLegend"></div>
+<div class="out" id="simOut"></div>
+<div class="verdict" id="verdict"></div>
+
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="marche">
+<div class="in two">
+<div>
+<h2>Le point mort tient dans une part infime des élèves</h2>
+<p>La France comptait environ 3,86 millions d'élèves en élémentaire, du CP au CM2, à la rentrée 2025 (DEPP). Le premier degré a encore perdu 2,2 % d'élèves à la rentrée 2026.</p>
+<p>Avec les hypothèses du plan, chaque enfant actif dégage environ <b id="perChild">67 €</b> par an, une fois remplacés les clients qui partent. Il faut donc <b id="beChildren">9 000</b> enfants actifs pour couvrir <b id="beFixed">600 000 €</b> de charges fixes annuelles, l'équipe de l'année 3. C'est <b id="beShare">0,23 %</b> des élèves d'élémentaire, sans compter la Belgique, la Suisse ni le Québec.</p>
+</div>
+<div>
+<div class="bar" style="height:56px" role="img" aria-label="Part des élèves d'élémentaire nécessaire au point mort"><div class="seg-ai" id="shareSeg" style="flex:0 0 auto;min-width:6px"></div><div class="seg-print" style="flex:1"></div></div>
+<p class="note">La barre représente les 3,86 millions d'élèves d'élémentaire ; la part jaune, les enfants actifs nécessaires au point mort (agrandie pour rester visible).</p>
+</div>
+</div>
+</section>
+
+<section class="band plane" id="plan">
+<div class="in">
+<h2>Environ 535 000 € pour atteindre 15 000 enfants actifs en trois ans</h2>
+<p>Scénario illustratif, calculé avec les hypothèses du plan. Mix de clients : 55 % Famille, 15 % Cadeau, 30 % École. Quatre saisons par an. Le marketing finance à la fois la croissance et le remplacement des clients qui ne renouvellent pas.</p>
+<div class="scroll">
+<table class="stack" id="planTable">
+<thead><tr><th>Année</th><th class="n">Enfants actifs fin d'année</th><th class="n">Chiffre d'affaires</th><th class="n">Marge brute</th><th class="n">Acquisition</th><th class="n">Charges fixes</th><th class="n">Résultat</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+<p class="note">Charges fixes supposées : 210 000 € l'année 1 (trois personnes, hébergement, juridique), 380 000 € l'année 2, 600 000 € l'année 3. Le besoin de financement est le creux de trésorerie : le plus bas niveau atteint par le cumul des résultats. L'année 3 reste en perte, d'environ 100 000 €, parce que le marketing finance encore une forte croissance ; à 15 000 enfants, l'activité devient rentable dès que la croissance ralentit, puisque le point mort est à environ 9 000 enfants.</p>
+</div>
+</section>
+
+<section class="band" id="leviers">
+<div class="in two">
+<div>
+<h2>Le tarif postal et le coût des images décident de la rentabilité</h2>
+<div class="cmp" role="img" aria-label="Coût d'une lettre selon le scénario">
+<div><span>Plan</span><i style="width:100%"></i><b>3,86 €</b></div>
+<div><span>Imprimeur en volume et SEPA</span><i style="width:95.3%"></i><b>3,68 €</b></div>
+<div><span>Et tarif postal en nombre</span><i style="width:83.1%"></i><b>3,21 €</b></div>
+<div><span>Et IA à 0,90 € le chapitre</span><i class="hi" style="width:68.9%"></i><b>2,66 €</b></div>
+</div>
+<p>À chaque étape, la valeur d'un client Famille rapportée à son coût d'acquisition passe de 2,3 à 2,5, puis 2,9, puis 3,4. Les deux derniers scénarios reposent sur des hypothèses à confirmer : un devis de La Poste et une mesure du coût des images. Le simulateur applique ces scénarios.</p>
+<ol>
+<li><b>Le tarif postal en nombre</b> : c'est le premier poste de coût. À 1,20 € la lettre au lieu de 1,67 €, on gagne 0,47 € par lettre, soit 5,64 € par saison. Ce tarif est une hypothèse, à confirmer par un devis de La Poste. Pour l'offre École, l'envoi groupé en un colis ramène déjà l'envoi à 0,15 € par lettre.</li>
+<li><b>Un modèle d'image moins cher</b> : les illustrations font l'essentiel du coût d'IA. Sur fal, Seedream 4.5 coûte 0,04 $ l'image, contre 0,15 $ pour Nano Banana Pro. Le gain exact reste à mesurer, et dépend de la ressemblance du héros : un modèle qui ressemble moins bien redessine plus souvent.</li>
+<li><b>Un imprimeur en volume et le recto verso</b> : 0,06 € la page au lieu de 0,09 € fait gagner 0,09 € par lettre. Le recto verso sur deux feuilles garde la lettre sous 20 g, la limite du tarif.</li>
+<li><b>Le prélèvement SEPA</b> : 0,35 € par saison au lieu de 1,5 % + 0,25 € par carte, soit 0,09 € de moins par lettre.</li>
+<li><b>Moins d'images quand l'enfant aime lire</b> : le prototype passe déjà de 4 à 2 illustrations quand l'affinité de l'enfant avec la lecture monte. Une image de moins fait gagner environ 0,14 € par lettre avec Nano Banana Pro, plus les redessins évités.</li>
+<li><b>L'arbre de chapitres</b> : quand un autre enfant fait le même choix, on réutilise un chapitre déjà écrit en ne changeant que les prénoms et les proches. Le coût d'IA baisse avec le nombre de clients.</li>
+<li><b>Le renouvellement</b> : passer de 60 % à 70 % sur l'offre Famille porte la valeur d'un client de 82 € à 109 €. Le feuilleton y aide : on ne quitte pas une histoire dont on est le héros au milieu d'un suspense.</li>
+</ol>
+<p class="note">Le texte n'est pas un levier : il coûte moins de 0,05 € par lettre.</p>
+</div>
+<div id="risques">
+<h2>Six risques à traiter avant de lever</h2>
+<ul>
+<li><b>Le prix du timbre augmente vite :</b> + 9,9 % au 1<sup>er</sup> janvier 2027, à 1,67 €. Chaque hausse de 10 centimes coûte 1,20 € de marge par saison.</li>
+<li><b>Les conditions des fournisseurs d'IA pour les mineurs.</b> Celles de l'API Gemini excluent les services destinés aux moins de 18 ans. Le prototype passe par fal.ai, et l'enfant ne parle jamais au modèle : il reçoit une lettre imprimée. Ce montage doit être validé juridiquement avant le lancement.</li>
+<li><b>La licence de Manulex est non commerciale.</b> Il faut passer à Lexique 3.83, sous licence libre, ou obtenir l'accord de ses auteurs.</li>
+<li><b>Les données d'enfants et le RGPD.</b> Le service traite le prénom, l'apparence et le niveau de lecture d'un mineur : consentement parental, minimisation et hébergement en Europe sont nécessaires.</li>
+<li><b>Aucune relecture humaine n'est prévue.</b> Le relecteur IA décide seul de l'envoi d'une lettre à un enfant. Faire relire par une personne les seuls chapitres que le relecteur refuse, par exemple 10 à 20 % d'entre eux, coûterait de l'ordre de 0,05 € par lettre.</li>
+<li><b>Le coût mesuré est un plancher.</b> Les 1,45 € par chapitre ne comptent ni les runs qui échouent, payés mais pas enregistrés, ni la création des personnages, estimée ici à 2 € par histoire. Une génération prend aussi plus de 10 minutes.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<footer class="band plane" id="sources">
+<div class="in">
+<h2>Sources et hypothèses</h2>
+<ul class="note">
+<li>Coûts d'IA : deux vrais runs du prototype sur le chapitre 4 de Léo, avis « trop dur » : 1,45 € (option 1, 35 appels, 12 min 30) et 1,42 € (option 2, 34 appels, 10 min 40), en une itération chacun. Prix unitaires vérifiés sur les pages des fournisseurs : fal Nano Banana Pro 0,15 $ et Seedream 4.5 0,04 $ par image, Claude Sonnet et Haiku 5.5, GPT-5.5.</li>
+<li>Timbre : <a href="https://www.caissedesdepots.fr/sites/ms-cdc-fr/files/2026-07/CP_La_Poste_tarifs_au_010127.pdf">La Poste, tarifs au 1<sup>er</sup> janvier 2027</a> (Lettre verte 20 g à 1,67 €) ; <a href="https://www.laposte.fr/tarif-lettre-verte">tarif Lettre verte 2026</a> (1,52 €). Trois feuilles A4 de 80 g et une enveloppe atteignent tout juste 20 g : le recto verso sur deux feuilles garde une marge.</li>
+<li>Élèves : <a href="https://www.education.gouv.fr/les-effectifs-dans-le-premier-degre-6155-millions-d-eleves-scolarises-la-rentree-2025-451624">DEPP, effectifs du premier degré à la rentrée 2025</a>.</li>
+<li>Coût d'acquisition et renouvellement : repères publiés pour les box par abonnement, qui varient beaucoup (<a href="https://eightx.co/blog/subscription-box-financial-metrics">eightx</a>, <a href="https://swell.is/content/subscription-box-statistics">Swell</a>) ; à remplacer par des tests d'acquisition réels.</li>
+<li>Prix comparables : <a href="https://www.caes.cnrs.fr/wp-content/uploads/2017/05/ABONNEMENTS-BAYARD-2017-2018-CAES-CNRS-V2.pdf">catalogue d'abonnements jeunesse 2017-2018</a> ; <a href="https://www.notonthehighstreet.com/wonderbly/product/starting-nursery-gift-personalised-childrens-book">livre personnalisé Wonderbly</a>.</li>
+<li>Hypothèses propres à ce plan : impression couleur 0,09 € la page, enveloppe 0,06 €, mise sous pli 0,12 €, frais de paiement 1,5 % + 0,25 € par saison, envoi groupé 0,15 € par lettre, charges fixes et mix de clients. Création des personnages : 2 € par histoire. Pour les économies : imprimeur en volume 0,06 € la page, prélèvement SEPA 0,35 € par saison, tarif postal en nombre 1,20 € la lettre, chapitre à 0,90 € d'IA, à confirmer par des devis et des mesures.</li>
+</ul>
+</div>
+</footer>
+
+<script>
+{
+const BASE={aiChapter:1.45,cast:2,letters:12,
+print:0.09,pages:3,env:0.06,fold:0.12,stamp:1.67,bulk:0.15,feePct:0.015,feeFix:0.25,sepa:0,sepaFee:0.35,
+price_fam:79,price_gift:89,price_edu:39,cac_fam:35,cac_gift:30,cac_edu:8,renew_fam:60,renew_gift:35,renew_edu:70};
+const MIX={fam:0.55,gift:0.15,edu:0.30};
+const PLAN=[{end:1500,fixed:210000},{end:6000,fixed:380000},{end:15000,fixed:600000}];
+const PUPILS=3864600;
+const CH=['fam','gift','edu'];
+const NAMES={fam:'Famille',gift:'Cadeau',edu:'École, mairie'};
+
+const eur=(v,d=2)=>v.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d})+' €';
+const k=v=>(Math.abs(v)>=1e6?(v/1e6).toLocaleString('fr-FR',{maximumFractionDigits:2})+' M€':Math.round(v/1000).toLocaleString('fr-FR')+' k€');
+const num=v=>Math.round(v).toLocaleString('fr-FR');
+
+function letter(p,ch){
+  const ai_chap=p.aiChapter,ai_cast=p.cast/p.letters,ai=ai_chap+ai_cast;
+  const print=p.print*p.pages+p.env+p.fold;
+  const post=ch==='edu'?p.bulk:p.stamp;
+  const fee=ch==='edu'?0:(p.sepa?p.sepaFee:p['price_'+ch]*p.feePct+p.feeFix)/p.letters;
+  return{ai,ai_chap,ai_cast,print,post,fee,total:ai+print+post+fee};
+}
+function unit(p,ch){
+  const l=letter(p,ch),price=p['price_'+ch],cac=p['cac_'+ch],r=p['renew_'+ch]/100;
+  const cost=l.total*p.letters,margin=price-cost,seasons=1/(1-Math.min(r,0.95));
+  return{l,price,cac,r,cost,margin,pct:margin/price,seasons,ltv:margin*seasons,ratio:margin*seasons/cac};
+}
+function blend(p){
+  let price=0,margin=0,churnCac=0,cac=0,churn=0;
+  for(const ch of CH){const u=unit(p,ch),w=MIX[ch];price+=w*u.price;margin+=w*u.margin;cac+=w*u.cac;churn+=w*(1-u.r);churnCac+=w*(1-u.r)*u.cac}
+  return{price,margin,cac,churn,churnCac,perChildYear:4*(margin-churnCac)};
+}
+function plan(p){
+  const b=blend(p);let start=0,cum=0;
+  return PLAN.map((y,i)=>{
+    const avg=(start+y.end)/2,seasons=avg*4;
+    const revenue=seasons*b.price,gross=seasons*b.margin;
+    const newKids=Math.max(y.end-start,0)+seasons*b.churn;
+    const acq=newKids*b.cac,result=gross-acq-y.fixed;cum+=result;start=y.end;
+    return{year:i+1,end:y.end,revenue,gross,acq,fixed:y.fixed,result,cum};
+  });
+}
+
+function segs(l){return[
+  {c:'seg-ai',label:'IA',v:l.ai},{c:'seg-print',label:'Impression',v:l.print},
+  {c:'seg-post',label:'Envoi',v:l.post},{c:'seg-fee',label:'Paiement',v:l.fee}].filter(s=>s.v>0.001)}
+function drawBar(id,legId,l){
+  const s=segs(l);
+  document.getElementById(id).innerHTML=s.map(x=>`<div class="${x.c}" style="flex:${x.v} 1 0">${x.v/l.total>0.09?x.label:''}</div>`).join('');
+  document.getElementById(legId).innerHTML=s.map(x=>`<div><b>${eur(x.v)}</b>${x.label}${x.label==='IA'?' (chapitre et personnages)':''}</div>`).join('')+`<div><b>${eur(l.total)}</b>Total par lettre</div>`;
+}
+
+function costRows(p){
+  const l=letter(p,'fam');
+  const rows=[
+    ['IA : chapitre complet',`texte, relecture et illustrations ; moyenne de deux vrais runs de Léo (1,45 € et 1,42 €), 1 itération, 34 à 35 appels`,'mesuré',l.ai_chap],
+    ['IA : création des personnages',`fiches de référence du héros et de ses proches, ${eur(p.cast)} une fois par histoire, réparties sur ${p.letters} lettres`,'hypothèse',l.ai_cast],
+    ['Impression',`${p.pages} pages A4 couleur à ${p.print.toLocaleString('fr-FR')} €, enveloppe, mise sous pli`,'hypothèse',l.print],
+    ['Timbre','Lettre verte 20 g, tarif 2027','tarif public',l.post],
+    ['Paiement',p.sepa?'prélèvement SEPA, 0,35 € par saison, réparti sur 12 lettres':'carte, 1,5 % + 0,25 € par saison, réparti sur 12 lettres','hypothèse',l.fee]];
+  document.querySelector('#costTable tbody').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td><span class="tag${r[2]==='mesuré'?' m':''}">${r[2]}</span></td><td class="n">${eur(r[3])}</td></tr>`).join('')
+    +`<tr class="tot"><td>Total</td><td>dont IA : ${eur(l.ai)}</td><td></td><td class="n">${eur(l.total)}</td></tr>`;
+}
+function unitRows(p){
+  document.querySelector('#unitTable tbody').innerHTML=CH.map(ch=>{const u=unit(p,ch);
+    return`<tr><td>${NAMES[ch]}</td><td class="n">${eur(u.price,0)}</td><td class="n">${eur(u.cost)}</td><td class="n">${eur(u.margin)} (${Math.round(u.pct*100)} %)</td><td class="n">${eur(u.cac,0)}</td><td class="n">${u.seasons.toLocaleString('fr-FR',{maximumFractionDigits:1})}</td><td class="n">${eur(u.ltv,0)}</td><td class="n">${u.ratio.toLocaleString('fr-FR',{maximumFractionDigits:1})}</td></tr>`}).join('');
+}
+function planRows(p){
+  document.querySelector('#planTable tbody').innerHTML=plan(p).map(y=>`<tr><td>Année ${y.year}</td><td class="n">${num(y.end)}</td><td class="n">${k(y.revenue)}</td><td class="n">${k(y.gross)}</td><td class="n">−${k(y.acq)}</td><td class="n">−${k(y.fixed)}</td><td class="n">${y.result<0?'−':''}${k(Math.abs(y.result))}</td></tr>`).join('')
+    +(()=>{const ys=plan(p),need=Math.max(0,...ys.map(y=>-y.cum));return`<tr class="tot"><td>Besoin de financement</td><td></td><td></td><td></td><td></td><td></td><td class="n">${k(need)}</td></tr>`})();
+}
+function market(p){
+  const b=blend(p),fixed=PLAN.at(-1).fixed;
+  const per=b.perChildYear,be=per>0?fixed/per:Infinity;
+  const share=be/PUPILS;
+  document.getElementById('perChild').textContent=eur(per,0);
+  document.getElementById('beFixed').textContent=eur(fixed,0);
+  document.getElementById('beChildren').textContent=per>0?num(Math.round(be/100)*100):'jamais';
+  document.getElementById('beShare').textContent=per>0?(share*100).toLocaleString('fr-FR',{maximumFractionDigits:2})+' %':'—';
+  document.getElementById('shareSeg').style.flexBasis=Math.min(100,share*100*20)+'%';
+  return{be,per};
+}
+
+const CTL=[
+  ['aiChapter','Coût d\'IA d\'un chapitre',0.3,2.5,0.05,v=>eur(v),'1,45 € mesuré sur deux vrais runs'],
+  ['cast','Création des personnages, par histoire',0,10,0.5,v=>eur(v),'payée une fois, à mesurer sur le tableau de bord fal'],
+  ['stamp','Timbre (offres Famille et Cadeau)',0.8,2.2,0.01,v=>eur(v),'1,67 € au tarif public 2027'],
+  ['print','Impression par page couleur',0.03,0.15,0.01,v=>eur(v),'0,09 € en petite série, moins chez un imprimeur en volume'],
+  ['price_fam','Prix Famille par saison',39,129,1,v=>eur(v,0),'12 lettres'],
+  ['price_gift','Prix Cadeau par saison',39,139,1,v=>eur(v,0),'saison prépayée'],
+  ['price_edu','Prix École par enfant et par saison',9,79,1,v=>eur(v,0),'envoi groupé'],
+  ['cac_fam','Acquisition d\'une famille',5,120,1,v=>eur(v,0),'repères publiés : 20 à 100 $'],
+  ['renew_fam','Renouvellement Famille par saison',20,90,1,v=>v+' %','part des familles qui reprennent une saison'],
+  ['renew_edu','Renouvellement École par saison',20,95,1,v=>v+' %','sur l\'année scolaire'],
+];
+let P;try{P={...BASE,...JSON.parse(localStorage.getItem('bp-hyp2')||'{}')}}catch(e){P={...BASE}}
+let offer='fam';try{offer=localStorage.getItem('bp-offer')||'fam'}catch(e){}
+
+const ctls=document.getElementById('ctls');
+ctls.innerHTML=CTL.map(([id,lab,min,max,step,,hint])=>`<div class="ctl"><label for="c-${id}">${lab}</label><output id="o-${id}" for="c-${id}"></output><input type="range" id="c-${id}" min="${min}" max="${max}" step="${step}"><small>${hint}</small></div>`).join('');
+
+const PRESETS={
+  plan:{p:{},note:'Les hypothèses de ce plan, avec le coût d\'IA mesuré.'},
+  eco:{p:{print:0.06,sepa:1},note:'Imprimeur en volume (0,06 € la page) et prélèvement SEPA. Le produit ne change pas.'},
+  post:{p:{print:0.06,sepa:1,stamp:1.20},note:'Les mêmes économies, et un tarif postal en nombre supposé à 1,20 € la lettre, à confirmer par un devis de La Poste.'},
+  ai:{p:{print:0.06,sepa:1,stamp:1.20,aiChapter:0.90},note:'Tout ce qui précède, et un chapitre à 0,90 € d\'IA, par exemple avec un modèle d\'image moins cher. Hypothèse à mesurer.'}};
+function same(a,b){return Object.keys(BASE).every(k=>Math.abs((a[k]??0)-(b[k]??0))<1e-9)}
+function render(){
+  for(const [id,,,,,fmt] of CTL){document.getElementById('c-'+id).value=P[id];document.getElementById('o-'+id).textContent=fmt(P[id])}
+  document.getElementById('c-sepa').checked=!!P.sepa;
+  document.getElementById('offer').value=offer;
+  let cur='';for(const [n,x] of Object.entries(PRESETS)){const on=same(P,{...BASE,...x.p});document.querySelector(`[data-p="${n}"]`).setAttribute('aria-pressed',on);if(on)cur=x.note}
+  document.getElementById('presetNote').textContent=cur||'Réglages personnalisés.';
+  const u=unit(P,offer);
+  drawBar('simBar','simLegend',u.l);
+  const b=blend(P),be=b.perChildYear>0?PLAN.at(-1).fixed/b.perChildYear:Infinity,need=Math.max(0,...plan(P).map(y=>-y.cum));
+  document.getElementById('simOut').innerHTML=[
+    [eur(u.cost),'coût d\'une saison de 12 lettres'],
+    [eur(u.margin),'marge par saison ('+Math.round(u.pct*100)+' %)'],
+    [eur(u.ltv,0),'valeur d\'un client'],
+    [u.ratio.toLocaleString('fr-FR',{maximumFractionDigits:1}),'valeur ÷ acquisition'],
+    [isFinite(be)?num(Math.round(be/100)*100):'jamais','enfants actifs au point mort (mix des 3 offres)'],
+    [need>0?k(need):'aucun','besoin de financement (creux de trésorerie sur 3 ans)']]
+    .map(([x,y])=>`<div><b>${x}</b>${y}</div>`).join('');
+  const v=document.getElementById('verdict');
+  if(u.margin<=0){v.className='verdict';v.textContent='Chaque saison vendue perd de l\'argent : le prix ne couvre pas le coût des lettres.'}
+  else if(u.ratio>=3){v.className='verdict ok';v.textContent='Au-dessus de 3 : un client rapporte plus de trois fois ce qu\'il coûte à acquérir.'}
+  else{v.className='verdict';v.textContent='Sous 3 : rentable par saison, mais le coût d\'acquisition met longtemps à être remboursé.'}
+  try{localStorage.setItem('bp-hyp2',JSON.stringify(P));localStorage.setItem('bp-offer',offer)}catch(e){}
+}
+ctls.addEventListener('input',e=>{const id=e.target.id.slice(2);if(id in P){P[id]=+e.target.value;render()}});
+document.getElementById('c-sepa').addEventListener('change',e=>{P.sepa=e.target.checked?1:0;render()});
+document.getElementById('offer').addEventListener('change',e=>{offer=e.target.value;render()});
+document.getElementById('presets').addEventListener('click',e=>{const n=e.target.dataset?.p;if(n){P={...BASE,...PRESETS[n].p};render()}});
+
+costRows(BASE);unitRows(BASE);planRows(BASE);market(BASE);
+drawBar('heroBar','heroLegend',letter(BASE,'fam'));
+render();
+}
+</script>
+</body>
+</html>
