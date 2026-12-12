@@ -166,11 +166,9 @@ Référence Manulex : Lété, B., Sprenger-Charolles, L., & Colé, P. (2004). MA
 
 | Ressource | Usage | Licence |
 | --- | --- | --- |
-| Arial, Verdana (police système) | récit de la lettre | polices propriétaires installées sur l'ordinateur, non distribuées avec le projet |
-| [Comic Neue](https://comicneue.com/) | répliques lues par l'enfant | SIL Open Font License 1.1 |
+| [Andika](https://github.com/silnrsi/font-andika) (SIL), conçue pour les apprentis lecteurs | récit de la lettre | SIL Open Font License 1.1, fichiers et licence dans `assets/fonts/` |
+| [Comic Neue](https://comicneue.com/) | répliques lues par l'enfant | SIL Open Font License 1.1, fichiers et licence dans `assets/fonts/` |
 | Illustrations et fiches visuelles des héros | lettre | générées par Gemini Nano Banana ; la lettre porte la mention « Illustré avec l'aide d'une IA » |
-
-<!-- TODO fin d'après-midi : vérifier les polices réellement utilisées dans templates/letter.html.j2. -->
 
 ## Licence du code
 
