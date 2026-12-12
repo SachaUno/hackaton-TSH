@@ -194,7 +194,7 @@ Référence Manulex : Lété, B., Sprenger-Charolles, L., & Colé, P. (2004). MA
 | [Hanken Grotesk](https://github.com/marcologous/hanken-grotesk) | interface du back office | SIL Open Font License 1.1, fichier et licence dans `assets/fonts/` |
 | [Phosphor Icons](https://phosphoricons.com/) | icônes du back office | MIT, texte dans `backoffice/static/icons.js` |
 | [Source Serif Pro](https://github.com/adobe-fonts/source-serif) (Adobe) | nom dans le logo, converti en tracés | SIL Open Font License 1.1 |
-| Illustrations et fiches visuelles des personnages | lettre | générées par IA (Nano Banana, Nano Banana Pro, Seedream 4.5) ; la lettre porte la mention « Illustré avec l'aide d'une IA ». Les noms des fichiers envoyés à fal.ai sont convertis en ASCII (PR 17), car fal refuse les accents. |
+| Illustrations et fiches visuelles des personnages | lettre | générées par IA (Nano Banana, Nano Banana Pro, Seedream 4.5) ; la lettre imprimée ne porte pas de mention d'IA (choix de l'équipe). Les noms des fichiers envoyés à fal.ai sont convertis en ASCII (PR 17), car fal refuse les accents. |
 
 ## Licence du code
 

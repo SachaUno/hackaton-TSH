@@ -62,20 +62,35 @@ Les seuils de longueur et de répliques sont des choix de l'équipe, pas une nor
 - Lancer `scripts/download_manulex.sh` sur la machine de démo, sinon la mesure des mots rares reste vide.
 - Vérifier les prix dans `config.py` (ils sont marqués « TO VERIFY ») avant d'annoncer un coût.
 
-## Déroulé minuté
+## Déroulé minuté (version technique, 12/12 vers 15 h 40)
+
+Le jury veut une démo technique : comment ça marche, le parcours de l'équipe, les problèmes rencontrés. Chaque intervenant montre une partie de la machine, puis raconte **un problème et comment on l'a résolu**.
 
 | Temps | Qui | Ce qu'on dit | Ce qu'on montre |
 | -- | -- | -- | -- |
-| 0:00 à 0:20 | Antoine | Accroche (voir plus bas) | Rien à l'écran. Il tient la lettre de Léo à la main. |
-| 0:20 à 0:40 | Corinne | « Léo a 6 ans, il est en CP. Au chapitre 3, il devait choisir : descendre par la trappe, ou prévenir la Reine. Il a aussi dit que la dernière lettre était trop dure. Une génération prend 11 minutes : on rejoue en accéléré celle de l'option 2, faite cet après-midi. » | Écran Streamlit : fiche de Léo, résumé, options. Clic sur ▶ (rejeu ×16). |
-| 0:40 à 1:30 | Corinne | « Cinq agents travaillent l'un après l'autre : le scénariste, le rédacteur, l'adaptateur de niveau, le dessinateur, puis un relecteur d'une autre famille de modèle, qui note sur 6 critères. Ici, il a validé dès la première version. » Puis, sur le second onglet : « Voici un exemple enregistré, pour voir la boucle : sous 4 de moyenne, ou un critère sous 3, le relecteur renvoie le travail au seul agent concerné, avec ses remarques. » | D'abord le vrai run : l'agent actif, le score, les remarques. Puis l'onglet de l'exemple (`origine=exemple`) : 3 itérations, scores 3,4 puis 4,0 puis 4,6. Ne pas lire ses coûts. |
-| 1:30 à 2:10 | Sacha | « Voici l'option 1, générée cet après-midi. » Il distribue la lettre option 1 au jury. « C'est le même Léo, mêmes lunettes rouges, même dent en moins, sur chaque image. Le dessinateur part toujours de la même fiche du héros. » | La lettre imprimée. À l'écran, la fiche de Léo à côté des illustrations. |
-| 2:10 à 2:50 | Cédric | « Comme Léo a trouvé la dernière lettre trop dure, l'adaptateur a raccourci les phrases. Le parent lit le récit, Léo lit seulement ses répliques, en couleur. » Il lit deux lignes du récit, puis une réplique de Léo. | La lettre, les répliques de Léo dans l'autre police. À l'écran, les mesures : mots par phrase, mots rares. |
-| 2:50 à 3:20 | Corinne | « Option 2 : score 4,75 sur 5. L'option 1 avait 4,12. Les deux ont été validées du premier coup. Même situation, choix 2 : Léo et Tom vont voir la Reine, l'histoire part ailleurs, avec le même héros. » | Le chapitre option 2 et ses illustrations, à côté de l'option 1. |
-| 3:20 à 3:40 | Corinne | Le chiffre fort (voir plus bas). | Le panneau des coûts : durée, appels, jetons, images, euros. |
-| 3:40 à 4:00 | Antoine | « En fin de lettre, un QR code : l'enfant choisit la suite, propose son idée, dit si c'était trop facile ou trop dur. Le chapitre suivant tient compte de tout ça. Le code est dans le dépôt, sous licence MIT, avec un README. Merci. » | Le QR code sur la lettre, puis l'onglet du README. |
+| 0:00 à 0:20 | Antoine | « Chaque semaine, Léo, 6 ans, reçoit une lettre dans sa boîte. Le héros, c'est lui, et c'est lui qui décide de la suite. Derrière cette lettre, il y a 5 agents et aucun humain. On vous montre comment ça marche. » | La lettre à la main. |
+| 0:20 à 0:50 | Antoine | **Architecture.** « La fiche de l'enfant, la bible de l'histoire et son dernier avis entrent dans une boucle Python. Un scénariste et un rédacteur (Claude Sonnet 5.5) écrivent, un adaptateur de niveau (Haiku 5.5) ajuste, un dessinateur produit les images sur fal.ai, et un relecteur d'une autre famille de modèle (GPT-5.5) note le tout. Pas de base de données : des fichiers JSON. En sortie, une lettre A4 avec un QR code ; l'avis de l'enfant nourrit le chapitre suivant. » | Onglet README, section « Architecture des agents ». |
+| 0:50 à 1:40 | Corinne | **La boucle.** Rejeu ×16 de l'option 2. « Une génération prend 11 minutes, on rejoue en accéléré un vrai run de cet après-midi. Le relecteur note 6 critères, envie de lire et cohérence comptent double. Ici : 4,75 sur 5, validé du premier coup. » **Problème** : « Nos deux vrais runs ont été validés du premier coup, la boucle ne se voyait pas. Voici un exemple enregistré : sous 4 de moyenne, le relecteur renvoie le travail au seul agent fautif, avec ses remarques. » | Rejeu option 2 (agent actif, score, remarques), puis l'onglet `&origine=exemple` (3,4 puis 4,0 puis 4,6). Ne pas lire ses coûts. |
+| 1:40 à 2:20 | Cédric | **Le texte.** « Léo a dit "trop dur". Le code en tire des règles : 200 à 320 mots, phrases de 10 mots au plus, répliques de Léo de 4 mots au plus. » **Problème** : « Le modèle ne respecte pas les longueurs demandées. Donc on ne lui fait pas confiance : le code mesure mots par phrase, syllabes et mots rares avec Manulex, une liste de fréquence tirée des manuels du CP au CM2, et le relecteur reçoit ces mesures. » Puis : « Notre premier livrable, à midi, a été un format de données commun : il a permis aux 4 blocs d'avancer en parallèle. » | La lettre, répliques de Léo en couleur. À l'écran, les mesures de lisibilité. |
+| 2:20 à 3:00 | Sacha | **Les images.** « Le héros est dessiné une fois, sur une fiche. Chaque scène part de cette fiche, et un juge (Gemini Flash) vérifie la ressemblance : sous 0,82, l'image est redessinée, 3 fois au plus. » **Problèmes** : « Au début, les illustrations sortaient comme des fiches de référence, pas comme des scènes. Puis les corps étaient incohérents, des jambes sous une trappe. Depuis 15 h, le découpage dit où se tient chaque personnage et ce qu'il touche, et le juge note le placement. Côté coût : fiches dessinées une seule fois et versionnées, scènes sur un modèle 4 fois moins cher. » | La fiche de Léo à côté des illustrations (essais try1, try2, try3). Puis les nouvelles illustrations du chapitre 4 (`data/stories/leo/illustrations/ch4/text/`). Distribue la lettre option 1. |
+| 3:00 à 3:30 | Corinne | **Les coûts.** « Le suivi des coûts est intégré à la boucle. Un chapitre complet, texte, images et relecture : 1,45 € et 12 minutes, 35 appels. C'était avant le passage aux modèles d'image moins chers : les images sont le premier poste, c'est là qu'on a gagné. » | Le panneau des coûts : durée, appels, jetons, images, euros. |
+| 3:30 à 3:50 | Antoine | **Le parcours.** « 6 personnes, 4 blocs codés en parallèle avec des agents de code, une vingtaine de pull requests dans la journée, une intégration à midi sur le contrat commun. Ce qu'on referait autrement : mesurer les coûts réels plus tôt. » | La liste des PR fusionnées sur GitHub, ou le README. |
+| 3:50 à 4:00 | Antoine | « Et la boucle se ferme ici. » Il scanne le QR code de la lettre : le formulaire s'ouvre. « L'enfant choisit la suite, propose son idée, dit si c'était trop dur. Le code est sous licence MIT. Merci. » | Le téléphone, formulaire `/retour`. |
 
-Si le rejeu n'est pas fini à 2:50, cliquer sur ⏭ pour aller à la fin.
+Cédric fait signe à 3:00. Si le rejeu n'est pas fini à 1:40, cliquer sur ⏭.
+
+## Lettres à imprimer et QR code (Mac d'Antoine)
+
+Imprimer **`demo-assets/leo-ch4/lettre-leo-ch4-option1.html`** et **`option2.html`** (cette branche) : mêmes vrais runs que le rejeu, **sans mention d'IA**, QR vers `http://192.168.9.92:8501/retour?story_id=leo&chapter=4`. Ouvrir dans Chrome, Ctrl+P (Cmd+P), A4, « Graphiques d'arrière-plan » coché. **Ne plus imprimer les anciens PDF** : ils portent encore la mention d'IA.
+
+1. Vérifier l'IP du Mac : `ipconfig getifaddr en0` doit donner `192.168.9.92`. Sinon, régénérer : `uv run python -m storyletter.letter leo 4 --result demo-assets/leo-ch4/option1/chapters/4.json --base-url http://<IP>:8501 --out /tmp/l1` (idem option 2), puis imprimer `/tmp/l1/4.html`.
+2. Lancer l'écran sur le réseau : `uv run streamlit run app/streamlit_app.py --server.address 0.0.0.0` (le `0.0.0.0` est indispensable).
+3. Accepter la fenêtre du pare-feu de macOS (connexions entrantes pour Python).
+4. Avant 15 h 45, depuis un téléphone sur le même wifi : scanner le QR imprimé, le formulaire doit s'ouvrir.
+5. Si le wifi isole les appareils : Mac sur le partage de connexion du téléphone, régénérer avec la nouvelle IP (étape 1), réimprimer.
+6. Après `git pull` (Sacha a fusionné à 15 h 18), vérifier que `/demo` rejoue toujours le chapitre 4.
+
+Les lettres reprennent les illustrations des vrais runs, pour rester cohérentes avec le rejeu et les chiffres annoncés. Les nouvelles illustrations de Sacha (chapitre 4 option 1, « Le noir sous la tour », 0,91 € sans relecteur) se montrent à l'écran, comme la dernière amélioration.
 
 ## Phrase d'accroche
 
@@ -113,6 +128,12 @@ Par trois moyens : la fiche (Léo déchiffre syllabe par syllabe), son dernier a
 
 **5. Et les données des enfants, la sécurité du contenu ?**
 Aucune donnée d'enfant réel dans la démo : Léo est une fiche fictive du brief. Aucun secret dans le dépôt, chacun a son `.env`. Le relecteur a un critère « contenu adapté à l'âge », et une génération sous le seuil n'est jamais envoyée : elle passe au gestionnaire.
+
+**6. Pourquoi un relecteur d'une autre famille de modèle ?**
+Pour qu'un modèle ne valide pas son propre style. Et le niveau de lecture est mesuré par du code, pas seulement jugé.
+
+**7. Qu'est-ce qui a été le plus dur ?**
+L'intégration de 4 blocs écrits en parallèle (conflits sur `config.py` et le README), et la cohérence des images : fiches prises pour des scènes, corps mal placés, noms de fichiers accentués refusés par fal.
 
 **Question bonus possible : est-ce réutilisable par G2M ?**
 Oui : une simple boucle Python, des fichiers JSON sans base de données, des agents interchangeables, le code sous licence MIT, et la liste des modèles, bibliothèques, polices et images avec leurs licences dans le README.
