@@ -146,6 +146,7 @@
       {
         "action": "Léo kneels beside the open trapdoor, carefully knotting the braided hemp rope to the rusted iron pull-ring with focused determination. Tom holds his shield while watching eagerly, and Moustache peers curiously down into the pitch-black darkness below.",
         "framing": "Slightly high-angle medium shot",
+        "staging": "",
         "characters": [
           "Léo",
           "Tom",
@@ -169,6 +170,7 @@
       {
         "action": "Léo edges forward through the dim corridor, cautiously holding up his wooden sword to feel the smooth, chilly stone wall. Moustache leads the way with his tail raised high, guided by an eerie blue glow ahead, while Tom follows behind with wide, nervous eyes.",
         "framing": "Eye-level wide shot looking down the corridor",
+        "staging": "",
         "characters": [
           "Léo",
           "Moustache",
@@ -193,6 +195,7 @@
       {
         "action": "Inside the quiet chamber, Léo kneels down, pointing with his wooden sword at delicate, miniature footprints stamped in the dust. Tom gasps in astonishment beside him, while Moustache sniffs near a vacant red velvet cushion resting on a low stone slab.",
         "framing": "Low-angle medium close-up",
+        "staging": "",
         "characters": [
           "Léo",
           "Tom",
@@ -214,26 +217,105 @@
           "the unseen intruder running away"
         ]
       }
+    ],
+    "5223580dac4f": [
+      {
+        "action": "Léo kneels on the stone floor, concentrating as he ties the rope securely to the trapdoor's iron pull-ring. Tom stands close beside him holding his buckler, while Moustache peers curiously down into the dark abyss.",
+        "framing": "Medium shot, high angle looking down at the open trapdoor.",
+        "staging": "In the centre foreground, the open trapdoor reveals a pitch-black opening in the stone floor. Léo kneels to the left on the flagstones, using both hands to fasten La corde to the iron ring. Tom stands to the right on the stones, clutching Le bouclier de Tom in his left hand while watching Léo. Moustache crouches at the rim, front paws on the stone edge, staring down. Cat reaches knee-height to the boys.",
+        "characters": [
+          "Léo",
+          "Tom",
+          "Moustache"
+        ],
+        "place": "La tour",
+        "objects": [
+          "La corde",
+          "Le bouclier de Tom",
+          "L'épée en bois de Léo"
+        ],
+        "must_show": [
+          "open wooden trapdoor",
+          "iron ring",
+          "rope knot",
+          "dark opening",
+          "stone flagstones"
+        ],
+        "must_not_show": [
+          "La couronne"
+        ]
+      },
+      {
+        "action": "In the narrow subterranean corridor, Léo edges cautiously forward, holding out his wooden sword to feel the smooth, damp wall. Moustache leads the way with his tail raised, while Tom follows behind toward a distant blue luminescence.",
+        "framing": "Wide shot, eye-level angle looking down the narrow corridor.",
+        "staging": "Moustache trots forward in the right foreground along the damp stone floor, head and tail raised toward the blue glow ahead. In the middle ground, Léo walks carefully in the centre, his right hand pressing the tip of L'épée en bois de Léo against the left wall. Tom walks behind Léo on the left, holding Le bouclier de Tom. Moustache is calf-height to Léo.",
+        "characters": [
+          "Léo",
+          "Moustache",
+          "Tom"
+        ],
+        "place": "Le couloir secret",
+        "objects": [
+          "L'épée en bois de Léo",
+          "Le bouclier de Tom"
+        ],
+        "must_show": [
+          "narrow stone walls",
+          "wooden sword tip on stone wall",
+          "cat with raised tail",
+          "faint blue glow ahead"
+        ],
+        "must_not_show": [
+          "La couronne",
+          "red cushion"
+        ]
+      },
+      {
+        "action": "Inside the blue-lit secret chamber, Léo crouches beside an empty red cushion, pointing in wonder at small footprints pressed into the dusty floor. Behind him, Tom and Moustache stare at the tracks with wide eyes.",
+        "framing": "Medium shot, low angle focused on the dusty floor and cushion.",
+        "staging": "An empty red velvet cushion sits directly on the stone floor in the centre foreground. Léo squats on the left flagstones, pointing his right forefinger at tiny footprints in the dust, gazing down with an open mouth. Tom stands just behind Léo to the left, gripping Le bouclier de Tom against his waist, looking at the tracks. Moustache sits upright on the right flagstones, amber eyes fixed on the prints. Moustache reaches Tom's knees.",
+        "characters": [
+          "Léo",
+          "Tom",
+          "Moustache"
+        ],
+        "place": "La salle secrète",
+        "objects": [
+          "L'épée en bois de Léo",
+          "Le bouclier de Tom"
+        ],
+        "must_show": [
+          "empty red cushion",
+          "small footprints in dust",
+          "dusty stone floor",
+          "soft blue light"
+        ],
+        "must_not_show": [
+          "La couronne",
+          "blue feather",
+          "thief"
+        ]
+      }
     ]
   },
   "gallery": [
     {
-      "path": "data/stories/leo/illustrations/ch4/text/image3_try2.jpg",
+      "path": "data/stories/leo/illustrations/ch4/mise_en_scene/image3.jpg",
       "chapter": 4,
       "place": "La salle secrète",
-      "score": 0.68
+      "score": 0.7
     },
     {
-      "path": "data/stories/leo/illustrations/ch4/text/image1_try2.jpg",
+      "path": "data/stories/leo/illustrations/ch4/mise_en_scene/image1.jpg",
       "chapter": 4,
       "place": "La tour",
-      "score": 0.6
+      "score": 0.62
     },
     {
-      "path": "data/stories/leo/illustrations/ch4/text/image2_try1.jpg",
+      "path": "data/stories/leo/illustrations/ch4/mise_en_scene/image2.jpg",
       "chapter": 4,
       "place": "Le couloir secret",
-      "score": 0.58
+      "score": 0.45
     }
   ]
 }

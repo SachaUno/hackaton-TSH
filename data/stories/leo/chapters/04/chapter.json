@@ -71,7 +71,7 @@
         "Tom",
         "Moustache"
       ],
-      "image_path": "data/stories/leo/illustrations/ch4/text/image1_try2.jpg"
+      "image_path": "data/stories/leo/illustrations/ch4/mise_en_scene/image1.jpg"
     },
     {
       "type": "narration",
@@ -102,7 +102,7 @@
         "Moustache",
         "Tom"
       ],
-      "image_path": "data/stories/leo/illustrations/ch4/text/image2_try1.jpg"
+      "image_path": "data/stories/leo/illustrations/ch4/mise_en_scene/image2.jpg"
     },
     {
       "type": "narration",
@@ -141,7 +141,7 @@
         "Tom",
         "Moustache"
       ],
-      "image_path": "data/stories/leo/illustrations/ch4/text/image3_try2.jpg"
+      "image_path": "data/stories/leo/illustrations/ch4/mise_en_scene/image3.jpg"
     },
     {
       "type": "narration",
