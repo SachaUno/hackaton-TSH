@@ -13,4 +13,6 @@ def plan_chapter(
 ) -> ChapterPlan:
     """Follow the child's choice, never contradict story.bible.
     Return exactly `illustration_count` illustration_moments."""
-    raise NotImplementedError("Block A")
+    from . import block_a
+
+    return block_a.plan_chapter(story, request, illustration_count, costs, remarks)

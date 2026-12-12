@@ -11,4 +11,6 @@ def write_chapter(
     remarks: list[CriterionScore] | None = None,
 ) -> ChapterText:
     """Parent reads the narration (reader='parent'), the child reads the hero's lines (reader='child')."""
-    raise NotImplementedError("Block A")
+    from . import block_a
+
+    return block_a.write_chapter(story, plan, costs, remarks)

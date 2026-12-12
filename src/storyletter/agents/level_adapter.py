@@ -13,4 +13,6 @@ def adapt_level(
 ) -> ChapterText:
     """Target `child_share` of the text read by the child. Fill text.readability
     with storyletter.readability.measure()."""
-    raise NotImplementedError("Block A")
+    from . import block_a
+
+    return block_a.adapt_level(story, text, child_share, costs, remarks)
