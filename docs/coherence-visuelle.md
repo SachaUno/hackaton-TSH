@@ -56,7 +56,8 @@ uv run python -m storyletter.visual cast leo --redo Tom      # refaire une feuil
 ```
 
 `chapter` lit `chapters/04/text_draft.json` et écrit `chapters/04/chapter.json` avec les
-`image_path`.
+`image_path`, ainsi que la lettre à imprimer, `letters/4.html` (à ouvrir dans le navigateur,
+puis Ctrl+P).
 
 Regardez les feuilles dans `data/stories/leo/visual/` avant d'illustrer : une feuille ratée se
 retrouve dans toutes les images suivantes. Une fois validées, commitez le dossier `visual/` pour

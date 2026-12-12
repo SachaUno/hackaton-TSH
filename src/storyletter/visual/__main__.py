@@ -13,6 +13,7 @@ from letter import schemas as ls
 from letter import text as block_a_text
 
 from .. import config, storage
+from .. import letter as page
 from ..agents import block_a, illustrator
 from ..costs import CostTracker
 from ..models import ChapterPlan
@@ -52,6 +53,9 @@ def illustrate_chapter(story_id: str, source: Path, out: Path, costs: CostTracke
     block_a_text.save_json(out, chapter)
     for block, image in zip(blocks, images):
         print(f"{block.id}  {image.resemblance_score}  {image.path}")
+    view = page.view_of(story, chapter.chapter_number, text, images)
+    printed = page.write_letter(view, story_id, page.feedback_url(story_id, chapter.chapter_number))
+    print(f"Letter to print: {printed}")
     return chapter
 
 
