@@ -111,7 +111,7 @@ choix de l'enfant + avis + bible de l'histoire
 
 ## Ce qui reste à faire
 
-- Backoffice pour suivre les histoires (bonus du défi, non traité : l'écran Streamlit sert de démo).
+- Backoffice (`python backoffice/server.py`, voir [son mode d'emploi](backoffice/README.md)) : brancher « Renvoyer » sur les agents, remplacer le jeu fictif par une vraie base de familles.
 - Calibrer la grille du relecteur sur des chapitres notés par des adultes (enseignants, parents).
 - Garde-fous exigés par les fournisseurs pour un service destiné aux mineurs : filtrage du contenu, modération, signalement, conformité RGPD (voir [l'état de l'art](docs/etat-de-l-art.md#5-conditions-des-fournisseurs-et-mineurs)). Vérifier en particulier les conditions de l'API Gemini, qui excluent les services destinés aux moins de 18 ans.
 - Pour un usage commercial : remplacer Manulex (licence non commerciale) par Lexique 3.83, ou obtenir l'accord de ses auteurs.
