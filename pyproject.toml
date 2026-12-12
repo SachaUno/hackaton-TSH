@@ -2,7 +2,7 @@
 name = "storyletter"
 version = "0.1.0"
 description = "Agents IA qui écrivent et illustrent le chapitre suivant d'une lettre-feuilleton pour enfants."
-requires-python = ">=3.12,<3.14"
+requires-python = ">=3.12,<3.15"
 license = "MIT"
 dependencies = [
     "anthropic>=0.70",

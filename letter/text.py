@@ -60,7 +60,7 @@ def save_json(path: Path, model) -> None:
 
 
 def to_chapter(request: ChapterRequest, plan: ScenePlan, draft: agents.Draft,
-               costs: list[CostEntry], iteration: int = 1) -> Chapter:
+               costs: list[CostEntry], iteration: int = 1, grade: str = "CP") -> Chapter:
     blocks = []
     ill = 0
     for b in draft.blocks:
@@ -84,7 +84,7 @@ def to_chapter(request: ChapterRequest, plan: ScenePlan, draft: agents.Draft,
         next_choices=[Choice(id=i, text=t) for i, t in enumerate(draft.next_choices[:3], start=1)],
         costs=costs,
     )
-    chapter.metrics = measure(chapter)
+    chapter.metrics = measure(chapter, grade)
     return chapter
 
 
@@ -120,10 +120,10 @@ def _run(story_dir: Path, request: ChapterRequest, *, plan: ScenePlan | None = N
         draft, cost = agents.writer(hero, bible, request, plan, remarks.get("writer"))
         costs.append(cost)
 
-    before = to_chapter(request, plan, draft, [], iteration)
+    before = to_chapter(request, plan, draft, [], iteration, hero.grade)
     adapted, cost = agents.level_adapter(hero, request, draft, before.metrics, remarks.get("level_adapter"))
     costs.append(cost)
-    return to_chapter(request, plan, adapted, costs, iteration)
+    return to_chapter(request, plan, adapted, costs, iteration, hero.grade)
 
 
 def write_chapter(story_dir: str | Path, request: ChapterRequest) -> Chapter:
