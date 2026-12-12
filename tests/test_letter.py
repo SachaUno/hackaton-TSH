@@ -16,8 +16,8 @@ def _load():
     return story, result
 
 
-def test_feedback_url_keeps_base_query():
-    assert feedback_url("leo", 4, "https://x.org/form?lang=fr") == "https://x.org/form?lang=fr&story_id=leo&chapter=4"
+def test_feedback_url_matches_streamlit_form():
+    assert feedback_url("leo", 4, "https://x.org/") == "https://x.org/retour?story_id=leo&chapter=4"
 
 
 def test_fr_typo():

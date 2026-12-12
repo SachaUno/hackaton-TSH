@@ -4,8 +4,8 @@ Run:
     uv run python -m storyletter.letter leo 4 --pdf
     uv run python -m storyletter.letter leo 4 --result examples/leo_chapter_4/result.json --pdf
 
-The QR code opens the Streamlit feedback form: <base>?story_id=<id>&chapter=<n>.
-Base URL: --base-url, else the FEEDBACK_BASE_URL env variable, else http://localhost:8501.
+The QR code opens the Streamlit feedback form: <base>/retour?story_id=<id>&chapter=<n>.
+Base URL: --base-url, else the RETOUR_BASE_URL env variable (shared with app/qr.py), else http://localhost:8501.
 The HTML is self-contained (fonts, images and QR code embedded), so it can be opened,
 printed or sent anywhere. The PDF uses WeasyPrint if installed (optional dependency).
 """
@@ -20,7 +20,7 @@ import os
 import re
 from dataclasses import dataclass
 from pathlib import Path
-from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+from urllib.parse import urlencode
 
 import qrcode
 import qrcode.image.svg
@@ -71,12 +71,10 @@ class LetterView:
 
 
 def feedback_url(story_id: str, chapter: int, base_url: str | None = None) -> str:
-    """Streamlit form address, keeping any query already in the base URL."""
-    base = base_url or os.environ.get("FEEDBACK_BASE_URL") or DEFAULT_BASE_URL
-    parts = urlsplit(base)
-    query = dict(parse_qsl(parts.query))
-    query.update({"story_id": story_id, "chapter": str(chapter)})
-    return urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(query), parts.fragment))
+    """Streamlit feedback form: <base>/retour?story_id=<id>&chapter=<n>.
+    Same rule and same RETOUR_BASE_URL variable as app/qr.py, so both always agree."""
+    base = (base_url or os.environ.get("RETOUR_BASE_URL") or DEFAULT_BASE_URL).rstrip("/")
+    return f"{base}/retour?{urlencode({'story_id': story_id, 'chapter': chapter})}"
 
 
 def qr_svg(data: str) -> str:
@@ -205,7 +203,7 @@ def main() -> None:
     parser.add_argument("story_id")
     parser.add_argument("chapter", type=int)
     parser.add_argument("--result", help="GenerationResult JSON (default: data/stories/<id>/chapters/<n>.json)")
-    parser.add_argument("--base-url", help="Streamlit address (default: $FEEDBACK_BASE_URL or localhost:8501)")
+    parser.add_argument("--base-url", help="Streamlit address (default: $RETOUR_BASE_URL or http://localhost:8501)")
     parser.add_argument("--out", help="output folder (default: data/stories/<id>/letters/)")
     parser.add_argument("--pdf", action="store_true", help="also write a PDF (needs weasyprint)")
     args = parser.parse_args()
