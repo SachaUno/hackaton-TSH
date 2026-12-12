@@ -31,6 +31,7 @@ def calls(monkeypatch, tmp_path):
 
     monkeypatch.setattr(llm, "ask", fake_ask)
     monkeypatch.setitem(pipeline.REAL, "reviewer", stubs.review)
+    monkeypatch.setitem(pipeline.REAL, "illustrator", stubs.illustrate)
     block_a._CONTEXT.clear()
     return seen
 
