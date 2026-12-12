@@ -9,9 +9,9 @@ Scénario : Léo, chapitre 4, options 1 et 2. **Pas de génération en direct** 
 | Run | Score | Itérations | Coût | Durée | Appels | Lettre |
 | -- | -- | -- | -- | -- | -- | -- |
 | Option 1 (descendre par la trappe) | 4,12 / 5 | 1 (validé du premier coup) | 1,45 € | 748 s (12 min 28) | 35 | 3 pages |
-| Option 2 (prévenir la Reine) | 4,75 / 5 | `[à lire dans le rejeu]` | 1,42 € | 642 s (10 min 42) | 34 | 4 pages |
+| Option 2 (prévenir la Reine) | 4,75 / 5 | 1 (validé du premier coup) | 1,42 € | 642 s (10 min 42) | 34 | 4 pages |
 
-Ce sont les seuls chiffres à annoncer. Ceux du rejeu de secours (`origine=exemple`) ne sont pas mesurés.
+Les deux options ont été validées dès la première itération : en réel, le relecteur n'a rien renvoyé. Pour montrer la boucle de correction, on utilise le rejeu de l'exemple, présenté comme un exemple. Ce sont les seuls chiffres à annoncer. Ceux du rejeu de secours (`origine=exemple`) ne sont pas mesurés.
 
 ## Qui fait quoi
 
@@ -27,8 +27,8 @@ Ce sont les seuls chiffres à annoncer. Ceux du rejeu de secours (`origine=exemp
 - [ ] Lettres imprimées : Léo ch. 4 option 1 et Léo ch. 4 option 2. Un exemplaire par membre du jury, plus un pour nous.
 - [ ] Ordinateur branché, sur secteur, mise en veille coupée, notifications coupées.
 - [ ] Streamlit ouvert sur l'écran de démo, zoom navigateur à 125 %, génération Léo ch. 4 (données) choisie, mode « Rejeu », vitesse ×16 : le run de l'option 2 dure alors 40 s environ.
-- [ ] Vérifier que les résultats JSON **des deux options** sont bien gardés. L'app lit un seul fichier par chapitre (`data/stories/leo/chapters/4.json`) : le second run a pu écraser le premier. Garder une copie de chaque.
-- [ ] Un second onglet ouvert sur le rejeu de secours : `<adresse Streamlit>/demo?story_id=leo&chapter=4&origine=exemple`. Le tester une fois à 15 h 45.
+- [ ] Les deux runs sont sauvegardés sur le Mac. L'app lit un seul fichier par chapitre : pour changer d'option, lancer `~/Desktop/demo-leo-option.sh 1` ou `2` dans un terminal, puis recharger `/demo`. Laisser l'option 2 chargée avant de monter sur scène.
+- [ ] Un second onglet ouvert sur le rejeu de l'exemple : `<adresse Streamlit>/demo?story_id=leo&chapter=4&origine=exemple`, vitesse ×16. Il sert à montrer la boucle de correction. Le tester une fois à 15 h 45.
 - [ ] Un troisième onglet sur le README du dépôt.
 - [ ] Partage de connexion du téléphone prêt, si le wifi lâche.
 - [ ] Chronomètre sur le téléphone de Cédric, qui fait signe à 3 min.
@@ -68,10 +68,10 @@ Les seuils de longueur et de répliques sont des choix de l'équipe, pas une nor
 | -- | -- | -- | -- |
 | 0:00 à 0:20 | Antoine | Accroche (voir plus bas) | Rien à l'écran. Il tient la lettre de Léo à la main. |
 | 0:20 à 0:40 | Corinne | « Léo a 6 ans, il est en CP. Au chapitre 3, il devait choisir : descendre par la trappe, ou prévenir la Reine. Il a aussi dit que la dernière lettre était trop dure. Une génération prend 11 minutes : on rejoue en accéléré celle de l'option 2, faite cet après-midi. » | Écran Streamlit : fiche de Léo, résumé, options. Clic sur ▶ (rejeu ×16). |
-| 0:40 à 1:30 | Corinne | « Cinq agents travaillent l'un après l'autre : le scénariste, le rédacteur, l'adaptateur de niveau, le dessinateur, puis un relecteur d'une autre famille de modèle, qui note sur 6 critères. Sous 4 de moyenne, ou un critère sous 3, il renvoie le travail au seul agent concerné, avec ses remarques. » | L'agent actif, le numéro d'itération, le score de chaque itération, les remarques du relecteur. |
+| 0:40 à 1:30 | Corinne | « Cinq agents travaillent l'un après l'autre : le scénariste, le rédacteur, l'adaptateur de niveau, le dessinateur, puis un relecteur d'une autre famille de modèle, qui note sur 6 critères. Ici, il a validé dès la première version. » Puis, sur le second onglet : « Voici un exemple enregistré, pour voir la boucle : sous 4 de moyenne, ou un critère sous 3, le relecteur renvoie le travail au seul agent concerné, avec ses remarques. » | D'abord le vrai run : l'agent actif, le score, les remarques. Puis l'onglet de l'exemple (`origine=exemple`) : 3 itérations, scores 3,4 puis 4,0 puis 4,6. Ne pas lire ses coûts. |
 | 1:30 à 2:10 | Sacha | « Voici l'option 1, générée cet après-midi. » Il distribue la lettre option 1 au jury. « C'est le même Léo, mêmes lunettes rouges, même dent en moins, sur chaque image. Le dessinateur part toujours de la même fiche du héros. » | La lettre imprimée. À l'écran, la fiche de Léo à côté des illustrations. |
 | 2:10 à 2:50 | Cédric | « Comme Léo a trouvé la dernière lettre trop dure, l'adaptateur a raccourci les phrases. Le parent lit le récit, Léo lit seulement ses répliques, en couleur. » Il lit deux lignes du récit, puis une réplique de Léo. | La lettre, les répliques de Léo dans l'autre police. À l'écran, les mesures : mots par phrase, mots rares. |
-| 2:50 à 3:20 | Corinne | « Option 2 : score 4,75 sur 5. L'option 1 avait 4,12, validée du premier coup. Même situation, choix 2 : Léo et Tom vont voir la Reine, l'histoire part ailleurs, avec le même héros. » | Le chapitre option 2 et ses illustrations, à côté de l'option 1. |
+| 2:50 à 3:20 | Corinne | « Option 2 : score 4,75 sur 5. L'option 1 avait 4,12. Les deux ont été validées du premier coup. Même situation, choix 2 : Léo et Tom vont voir la Reine, l'histoire part ailleurs, avec le même héros. » | Le chapitre option 2 et ses illustrations, à côté de l'option 1. |
 | 3:20 à 3:40 | Corinne | Le chiffre fort (voir plus bas). | Le panneau des coûts : durée, appels, jetons, images, euros. |
 | 3:40 à 4:00 | Antoine | « En fin de lettre, un QR code : l'enfant choisit la suite, propose son idée, dit si c'était trop facile ou trop dur. Le chapitre suivant tient compte de tout ça. Le code est dans le dépôt, sous licence MIT, avec un README. Merci. » | Le QR code sur la lettre, puis l'onglet du README. |
 
@@ -92,7 +92,7 @@ Mesuré sur le run de l'option 1 (1,45 €, 748 s, 35 appels). 4 lettres × 1,45
 | Problème | Ce qu'on fait | Ce qu'on dit |
 | -- | -- | -- |
 | Le rejeu du vrai run ne s'affiche pas (fichier manquant ou écrasé) | Passer à l'onglet du rejeu de secours (`origine=exemple`). Il rejoue Léo ch. 4 : 3 itérations, scores 3,4 puis 4,0 puis 4,6, avec les remarques du relecteur. | « Voici la boucle sur un exemple enregistré. » Ne pas annoncer ses coûts ni sa durée : c'est un exemple préparé, avec des illustrations dessinées à la main. Garder les chiffres mesurés du tableau du haut. |
-| Le jury veut voir plusieurs itérations | L'option 1 a été validée du premier coup. Montrer le rejeu de secours pour la boucle. | « Sur ce run, le relecteur a validé dès la première version. Voici à quoi ressemble un renvoi. » |
+| Le jury veut voir l'option 1 à l'écran | `~/Desktop/demo-leo-option.sh 1` dans un terminal, puis recharger `/demo`. | « Même situation, l'autre choix. » |
 | Le jury demande un lancement en direct | Lancer la génération, puis revenir à la démo. | « Elle prend 11 minutes. On vous montre le résultat pendant les questions s'il est arrivé. » |
 | Streamlit ne démarre pas | Montrer les lettres imprimées et les fichiers JSON de `data/stories/` dans l'éditeur. | Même déroulé, à partir du papier. |
 | Plus de réseau | Partage de connexion du téléphone, sinon tout en papier. | — |
