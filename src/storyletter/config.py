@@ -1,13 +1,16 @@
 """All tunable settings in one place."""
 
+import os
+
 from dotenv import load_dotenv
 
 load_dotenv()
 
 # --- Review loop (block C) ---
-MIN_AVERAGE = 4.0  # weighted average out of 5
-MIN_PER_CRITERION = 3
-MAX_ITERATIONS = 3
+# Overridable from .env or the shell, e.g. MAX_ITERATIONS=1 for a cheap test run.
+MIN_AVERAGE = float(os.getenv("MIN_AVERAGE", "4.0"))  # weighted average out of 5
+MIN_PER_CRITERION = int(os.getenv("MIN_PER_CRITERION", "3"))
+MAX_ITERATIONS = int(os.getenv("MAX_ITERATIONS", "3"))
 CRITERION_WEIGHTS = {
     "envie_de_lire": 2,
     "respect_du_choix": 1,
@@ -21,13 +24,14 @@ CRITERION_WEIGHTS = {
 SCENARIST_MODEL = "claude-sonnet-5-5"
 WRITER_MODEL = "claude-sonnet-5-5"
 LEVEL_ADAPTER_MODEL = "claude-haiku-5-5"
-REVIEWER_MODEL = "gpt-5"  # TODO block C: pick the exact OpenAI model
+REVIEWER_MODEL = os.getenv("REVIEWER_MODEL", "gpt-5.5")
 IMAGE_MODEL = "gemini-3-pro-image-preview"  # TODO block B: confirm the Nano Banana model id
 
 # --- Prices in USD. TO VERIFY on the providers' pricing pages before the demo. ---
 PRICES_PER_MTOK = {  # (input, output) per million tokens
     "claude-sonnet-5-5": (2.0, 10.0),
     "claude-haiku-5-5": (0.10, 0.50),
+    "gpt-5.5": (5.0, 30.0),  # third-party trackers, Dec 2026
 }
 PRICE_PER_IMAGE = {"gemini-3-pro-image-preview": 0.134}
 USD_TO_EUR = 0.92  # TO VERIFY
