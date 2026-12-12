@@ -33,6 +33,7 @@ MEDIA_DIRS = [REPO / "data", REPO / "examples", REPO / "app" / ".factice"]
 RESULT_DIRS = [(REPO / "data" / "stories", "agents"), (REPO / "app" / ".factice" / "stories", "simulation")]
 STATE_FILE = HERE / ".state.json"
 IMAGE_TYPES = {".png", ".jpg", ".jpeg", ".webp", ".svg"}
+mimetypes.add_type("font/woff2", ".woff2")  # inconnu sur certains postes Windows
 
 REMINDER_AFTER_DAYS = 7
 PAUSE_AFTER_REMINDERS = 3

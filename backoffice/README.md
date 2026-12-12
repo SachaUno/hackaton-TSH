@@ -10,10 +10,15 @@ Puis ouvrez <http://127.0.0.1:8600>. Python 3.10 ou plus, aucune dépendance, ri
 
 | Adresse | Contenu |
 | --- | --- |
-| `#/` | Les lettres qui attendent le gestionnaire, puis toutes les histoires (filtre par statut, recherche) |
-| `#/familles` | Toutes les familles : ancienneté, enfants, score moyen, lettres envoyées, coût |
-| `#/famille/<id>` | Fiche famille et chapitres de chaque enfant |
-| `#/chapitre/<histoire>/<n>` | La lettre, les 6 notes, les itérations, le coût, et l'action à faire |
+| `#/` | Ma journée : les familles triées par urgence à gauche (recherche, filtres), la fiche de la première à droite |
+| `#/famille/<id>` | Fiche famille : note, action suggérée, saison et chapitres de chaque enfant, composition de la note, abonnement, historique |
+| `#/chapitre/<histoire>/<n>` | La lettre à relire, les 6 notes, les itérations, le coût, et l'action à faire en bas |
+| `#/familles` | Toutes les familles : ancienneté, enfants, note moyenne, lettres envoyées, coût |
+| `#/histoires` | Toutes les histoires : saison, statut, note et tendance |
+
+## Interface
+
+Même système que la maquette CRM « La Fusion » (dépôt `CRM-AIR-FRANCOIS`) : une feuille blanche sur fond sauge, liste et fiche côte à côte, vert sapin, police Hanken Grotesk, icônes Phosphor. Le logo est dans `assets/logo/` (le serveur en sert une copie depuis `static/`).
 
 ## Statuts
 
