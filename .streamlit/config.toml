@@ -3,3 +3,9 @@ toolbarMode = "minimal"
 
 [browser]
 gatherUsageStats = false
+
+[theme]
+# Thème clair forcé : le CSS de l'écran de démo suppose un fond blanc (illisible si le Mac est en mode sombre)
+base = "light"
+backgroundColor = "#FFFFFF"
+textColor = "#1F1F1F"
