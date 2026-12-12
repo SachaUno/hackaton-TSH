@@ -46,6 +46,10 @@ class Shot(BaseModel):
 
     action: str = Field(description="What we see, in English.")
     framing: str = ""
+    staging: str = Field(
+        default="",
+        description="Where each one is, on what, what they touch and look at, relative sizes, in English.",
+    )
     characters: list[str] = []
     place: str | None = None
     objects: list[str] = []

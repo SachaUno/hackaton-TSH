@@ -32,12 +32,14 @@ Rien n'est redécrit ni redessiné d'un chapitre à l'autre. Chaque histoire a u
    puis la feuille face, trois quarts, profil et visage est dérivée de ce portrait, jamais du texte.
 4. **Découpage** : chaque illustration devient un plan qui nomme les personnages (ceux du rédacteur,
    4 au plus, héros toujours présent), le lieu, les objets, ce qui doit se voir et ce qui ne doit pas
-   apparaître (la couronne disparue, par exemple).
+   apparaître (la couronne disparue, par exemple). Il fixe aussi la mise en scène : où se tient
+   chacun, sur quoi, ce qu'il touche et regarde, les tailles relatives.
 5. **Génération liée** : chaque image reçoit les feuilles de ce qu'elle montre, la planche de
    style et, pour un même lieu, la dernière image validée (chapitre précédent compris). Cette
    dernière ne sert qu'au décor : l'identité vient toujours des feuilles.
 6. **Contrôle** : un modèle de vision compare l'image aux feuilles **et au texte**. La note est le
-   point le plus faible : personnage, style, concordance avec le passage, décor et objets, intrus.
+   point le plus faible : personnage, style, concordance avec le passage, placement et interactions,
+   décor et objets, intrus.
    Sous 0,82, l'image seule est refaite, 3 essais au plus, avec la correction demandée ; on garde la
    meilleure.
 7. **Retour du relecteur** : seules les images citées (« image 2 ») ou les plus faibles sont
