@@ -3,46 +3,24 @@
 ## Lancer
 
 ```bash
-pip install -r app/requirements.txt
-streamlit run app/demo.py
+uv run streamlit run app/streamlit_app.py
 ```
 
-- Écran de démo : http://localhost:8501/?story_id=leo&chapter=4
-- Formulaire du QR code : http://localhost:8501/retour?story_id=leo&chapter=4
-- QR code d'une lettre : `RETOUR_BASE_URL=http://<ip-du-portable>:8501 python app/qr.py leo 4 qr.png`
+- Formulaire du QR code : `http://<hôte>:8501/retour?story_id=leo&chapter=4` (aussi à la racine). C'est l'adresse que produit `storyletter.letter.feedback_url()` : réglez `RETOUR_BASE_URL=http://<ip-du-portable>:8501` avant d'imprimer la lettre.
+- Écran de démo (projecteur) : `http://<hôte>:8501/demo?story_id=leo&chapter=4`. Ajoutez `&origine=exemple` pour le rejeu de secours (exemple livré avec l'app, jamais écrasé). Repliez la barre latérale (`<<`) une fois la génération choisie.
 
-Sur projecteur, repliez la barre latérale (`<<`) une fois la génération choisie.
+## Écran de démo
 
-## Modes
-
-- **Rejeu** (sécurité démo) : ▶ rejoue une génération enregistrée, ⏸ met en pause, ⏭ montre l'état final. Vitesse réglable.
-- **Direct** : relit le fichier toutes les 0,5 s pendant que la boucle du bloc C l'écrit.
+- **Rejeu** (sécurité démo) : ▶ rejoue une génération enregistrée, ⏸ pause, ⏭ état final, vitesse réglable. La chronologie est rebâtie à partir des durées des appels (`CostEntry.duration_s`).
+- **Direct** : suit une génération lancée depuis le formulaire, relue toutes les 0,5 s. Les 6 notes de chaque itération s'affichent dès que la boucle a enregistré l'itération.
 
 ## Génération du chapitre suivant
 
-Le formulaire appelle `generation.lancer_generation()`, seul point d'appel vers le bloc C.
+Le formulaire appelle `generation.lancer_generation()`, seul point d'appel vers le bloc C. Elle tourne en arrière-plan et écrit sa progression (les `on_event` de la boucle) dans `app/.runs/<id>-<n>.json`.
 
-- `GENERATION_MODE=factice` (défaut) : simule la boucle en ~20 s et écrit `app/.factice/stories/<id>/chapitre-NN.json`.
-- `GENERATION_MODE=reel` + `GENERATION_CMD="python -m ... --story {story_id} --chapter {chapter} --retour {retour}"` : lance la commande du bloc C en arrière-plan. `{retour}` est le JSON du retour de l'enfant (`choix_id`, `choix_label`, `idee`, `avis`), enregistré dans `app/.retours/`.
+- `GENERATION_MODE=factice` (défaut) : rejoue l'exemple Léo ch. 4 en ~20 s, sans appel d'IA, et écrit le résultat dans `app/.factice/`.
+- `GENERATION_MODE=reel` : appelle `storyletter.pipeline.generate()`. Le résultat va dans `data/stories/<id>/chapters/<n>.json`. `GENERATION_STUBS` choisit les remplaçants du bloc C : `fallback` (défaut, remplace les agents pas encore écrits), `real`, ou `offline` (aucun appel d'IA).
 
 ## Données lues
 
-Ordre de recherche : `data/stories/<id>/chapitre-NN.json` (ou `DATA_DIR`), puis `app/.factice/`, puis `app/fixtures/` (exemple Léo ch. 4).
-Si le format du bloc C diffère, seule `adapter.normalise()` est à modifier. Format attendu aujourd'hui (voir `fixtures/stories/leo/chapitre-04.json`) :
-
-```json
-{
-  "story_id": "leo", "chapter": 4, "title": "…",
-  "hero": {"name": "Léo", "age": 8, "level": "CE2"},
-  "child_choice": "…", "status": "running | done",
-  "thresholds": {"average": 4, "min": 3, "max_iterations": 3},
-  "events": [{"t": 0.0, "agent": "scenariste", "iteration": 1, "message": "…",
-              "cost": {"input_tokens": 0, "output_tokens": 0, "images": 0, "calls": 1, "eur": 0.0}}],
-  "iterations": [{"n": 1, "scores": {"envie": 3, "choix": 4, "coherence": 2, "niveau": 4, "age": 5, "heros": 4},
-                  "remarks": {"envie": "…"}, "agents": ["scenariste", "redacteur"]}],
-  "options": [{"id": 1, "label": "…"}, {"id": 2, "label": "…"}]
-}
-```
-
-Agents reconnus : `scenariste`, `redacteur`, `adaptateur`, `dessinateur`, `relecteur`, `gestionnaire`.
-La moyenne est pondérée (envie et cohérence comptent double) ; validé si moyenne ≥ seuil et aucun critère sous le minimum.
+`GenerationResult` de `storyletter.models`, cherché dans `data/stories/<id>/chapters/<n>.json`, puis `app/.factice/`, puis `app/fixtures/` (exemple Léo ch. 4 en 3 itérations, même texte que l'exemple de la lettre). Le prénom vient de `story.json`. Toute la conversion est dans `adapter.py`.
