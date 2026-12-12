@@ -99,6 +99,7 @@ class Generation:
     events: list[Event]
     options: list[str]
     origin: str
+    started_at: str = ""
 
     @property
     def duree(self) -> float:
@@ -144,8 +145,10 @@ def _texte_choix(story_id: str, chapter: int, choice: dict | None) -> str:
 
 
 # ---------- Résultat final (GenerationResult) ----------
-def _resultat_brut(story_id: str, chapter: int) -> tuple[dict | None, str]:
+def _resultat_brut(story_id: str, chapter: int, seulement: str | None = None) -> tuple[dict | None, str]:
     for base, origine in RESULT_DIRS:
+        if seulement and origine != seulement:
+            continue
         p = base / story_id / "chapters" / f"{chapter}.json"
         if p.exists():
             try:
@@ -184,7 +187,10 @@ def depuis_resultat(raw: dict, origine: str) -> Generation:
     for it in raw.get("iterations") or []:
         n = int(it.get("number", len(iterations) + 1))
         review = it.get("review") or {}
-        for c in it.get("costs") or []:
+        couts = it.get("costs") or [  # agents de remplacement : pas d'appel, pas de coût
+            {"agent": a, "duration_s": 1.0, "calls": 0} for a in ("scenarist", "writer", "level_adapter",
+                                                                   "illustrator", "reviewer")]
+        for c in couts:
             agent = c.get("agent", "?")
             msg = MESSAGES.get(agent, "")
             if agent == "reviewer":
@@ -192,7 +198,7 @@ def depuis_resultat(raw: dict, origine: str) -> Generation:
             elif agent == "illustrator" and c.get("images"):
                 msg = f"{c['images']} illustration(s) générée(s) avec la fiche du héros."
             cout = {"input_tokens": c.get("input_tokens", 0), "output_tokens": c.get("output_tokens", 0),
-                    "images": c.get("images", 0), "calls": 1, "eur": c.get("cost_usd", 0.0) * USD_TO_EUR}
+                    "images": c.get("images", 0), "calls": c.get("calls", 1), "eur": c.get("cost_usd", 0.0) * USD_TO_EUR}
             events.append(Event(round(t, 1), agent, n, msg, cout))
             t += float(c.get("duration_s", 1.0))
         iterations.append(_iteration_depuis_review(n, review, end_t=events[-1].t if events else None))
@@ -227,6 +233,9 @@ def depuis_progression(prog: dict) -> Generation:
             iterations.append(it)
             msg = f"Moyenne {it.average:.1f}".replace(".", ",") + (" : validé." if it.passed else " : à reprendre.")
             events.append(Event(t, "reviewer", n, msg, cout))
+        elif step == "stub":
+            nom = data.get("agent", "?")
+            events.append(Event(t, nom, n, "Agent pas encore prêt : remplaçant sans IA.", dict(COUT_VIDE)))
         elif step == "done":
             events.append(Event(t, "manager", n, STATUTS.get(data.get("status"), "Génération terminée."), dict(COUT_VIDE)))
         elif step == "error":
@@ -235,7 +244,7 @@ def depuis_progression(prog: dict) -> Generation:
         story_id=story_id, chapter=chapter, title="", hero_name=hero_name(story_id),
         child_choice=_texte_choix(story_id, chapter, prog.get("choice")),
         status=prog.get("status", "running"), thresholds=SEUIL, iterations=iterations,
-        events=events, options=[], origin="en cours",
+        events=events, options=[], origin="en cours", started_at=prog.get("started_at", ""),
     )
 
 
@@ -247,15 +256,32 @@ def _progression(story_id: str, chapter: int) -> dict | None:
         return None
 
 
+def _completer_notes(gen: Generation) -> None:
+    """La boucle enregistre le résultat après chaque itération : on y prend les 6 notes
+    et les remarques des itérations déjà relues (l'événement iteration_done n'a que la moyenne)."""
+    raw, _ = _resultat_brut(gen.story_id, gen.chapter)
+    if not raw or (raw.get("request") or {}).get("chapter_number") != gen.chapter:
+        return
+    if str(raw.get("started_at", ""))[:19] < gen.started_at[:19]:
+        return  # résultat d'une génération précédente du même chapitre
+    reviews = {it.get("number"): it.get("review") or {} for it in raw.get("iterations") or []}
+    for i, it in enumerate(gen.iterations):
+        if not it.scores and reviews.get(it.n):
+            gen.iterations[i] = _iteration_depuis_review(it.n, reviews[it.n], it.end_t)
+
+
 # ---------- Accès ----------
-def charger(story_id: str, chapter: int) -> Generation | None:
-    prog = _progression(story_id, chapter)
+def charger(story_id: str, chapter: int, origine: str | None = None) -> Generation | None:
+    """origine : "en cours", "données", "factice" ou "exemple" ; None = la plus récente."""
+    prog = _progression(story_id, chapter) if origine in (None, "en cours") else None
     if prog and prog.get("status") in ("running", "error"):
-        return depuis_progression(prog)
-    raw, origine = _resultat_brut(story_id, chapter)
+        gen = depuis_progression(prog)
+        _completer_notes(gen)
+        return gen
+    raw, trouve = _resultat_brut(story_id, chapter, None if origine == "en cours" else origine)
     if raw is not None:
         try:
-            return depuis_resultat(raw, origine)
+            return depuis_resultat(raw, trouve)
         except (KeyError, TypeError, ValueError, IndexError):
             pass
     return depuis_progression(prog) if prog else None
@@ -274,8 +300,10 @@ def lister() -> list[tuple[str, int, str]]:
                     else (p.parent.parent.name, int(p.stem))
             except (ValueError, IndexError):
                 continue
-            if cle not in vus:
-                vus.add(cle)
+            if base == RUNS_DIR and (_progression(*cle) or {}).get("status") == "done":
+                continue  # génération finie : listée avec son résultat
+            if (*cle, origine) not in vus:
+                vus.add((*cle, origine))
                 out.append((*cle, origine))
     return out
 

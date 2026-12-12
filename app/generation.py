@@ -6,7 +6,9 @@ en mode Direct. Deux modes, choisis par GENERATION_MODE :
 - "factice" (défaut) : rejoue l'exemple Léo ch. 4 en accéléré et écrit le
   résultat dans `app/.factice/stories/<id>/chapters/<n>.json`. Aucun appel d'API.
 - "reel" : appelle `storyletter.pipeline.generate()` (bloc C), qui enregistre
-  le résultat dans `data/stories/<id>/chapters/<n>.json`.
+  le résultat dans `data/stories/<id>/chapters/<n>.json` après chaque itération.
+  GENERATION_STUBS règle les agents de remplacement du bloc C :
+  "fallback" (défaut : remplace les agents pas encore écrits), "real", "offline".
 """
 
 from __future__ import annotations
@@ -16,6 +18,7 @@ import os
 import threading
 import time
 import traceback
+from datetime import datetime
 from pathlib import Path
 
 from adapter import FACTICE_DIR, FIXTURES_DIR, RUNS_DIR
@@ -54,7 +57,8 @@ class _Progression:
         self.path = RUNS_DIR / f"{story_id}-{chapter}.json"
         self.t0 = time.monotonic()
         self.doc = {"story_id": story_id, "chapter": chapter, "choice": choice,
-                    "feedback": feedback, "status": "running", "events": []}
+                    "feedback": feedback, "status": "running", "events": [],
+                    "started_at": datetime.now().isoformat(timespec="seconds")}
         self._ecrire()
 
     def on_event(self, step: str, data: dict) -> None:
@@ -95,7 +99,8 @@ def _reel(prog: _Progression) -> None:
     choice = ChildChoice(**c) if (c.get("option_index") or c.get("free_idea")) else None
     request = ChapterRequest(story_id=d["story_id"], chapter_number=d["chapter"], choice=choice,
                              feedback=Feedback(d["feedback"]) if d["feedback"] else None)
-    generate(request, on_event=prog.on_event)
+    stubs = os.environ.get("GENERATION_STUBS", "fallback").strip().lower()
+    generate(request, on_event=prog.on_event, stub_mode=stubs)
 
 
 def _factice(prog: _Progression, vitesse: float = 4.0) -> None:
