@@ -25,16 +25,17 @@ SCENARIST_MODEL = "claude-sonnet-5-5"
 WRITER_MODEL = "claude-sonnet-5-5"
 LEVEL_ADAPTER_MODEL = "claude-haiku-5-5"
 REVIEWER_MODEL = os.getenv("REVIEWER_MODEL", "gpt-5.5")
-IMAGE_MODEL = "gemini-3-pro-image"  # Nano Banana Pro; "gemini-nano-banana-3" is ~4x cheaper
+# Standard Nano Banana, used with a Gemini key only. Google retires this model on 2027-03-15.
+IMAGE_MODEL = "gemini-2.5-flash-image"
 VISION_MODEL = "gemini-3.8-flash"  # describes the cast, plans shots, checks resemblance
 # Used instead when FAL_KEY is set:
-FAL_IMAGE_MODEL = "fal-ai/nano-banana-pro"  # reference sheets: drawn once, they drive every later image
-FAL_SCENE_MODEL = "fal-ai/bytedance/seedream/v4.5/edit"  # chapter illustrations, ~4x cheaper
+FAL_IMAGE_MODEL = "fal-ai/nano-banana"  # standard Nano Banana: sheets of characters, places and objects
+FAL_SCENE_MODEL = "fal-ai/bytedance/seedream/v4.5/edit"  # chapter illustrations
 FAL_SCENE_SIZES = {"4:3": {"width": 2304, "height": 1728}}  # Seedream needs 3.7 MP or more
 FAL_VISION_MODEL = "google/gemini-3.8-flash"
 
 # --- Visual consistency (block B) ---
-IMAGE_SIZE = "2K"  # same price as 1K on the Pro model, sharper in print
+IMAGE_SIZE = None  # standard Nano Banana has a single size; "2K" only with a Pro model
 CONSISTENCY_THRESHOLD = 0.82  # below this an image is redrawn
 MAX_IMAGE_ATTEMPTS = 3
 CASTING_CANDIDATES = 2  # hero portraits to choose from
@@ -50,6 +51,8 @@ PRICES_PER_MTOK = {  # (input, output) per million tokens
     "gpt-5.5": (5.0, 30.0),  # third-party trackers, Dec 2026
 }
 PRICE_PER_IMAGE = {
+    "gemini-2.5-flash-image": 0.039,
+    "fal-ai/nano-banana": 0.0398,
     "gemini-3-pro-image": 0.134,
     "gemini-nano-banana-3": 0.0504,
     "fal-ai/nano-banana-pro": 0.15,

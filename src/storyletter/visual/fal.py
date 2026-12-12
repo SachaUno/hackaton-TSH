@@ -1,6 +1,6 @@
 """fal.ai, with the same two methods as GeminiClient: image() and ask().
 
-Mixed setup: Nano Banana Pro draws the reference sheets, Seedream 4.5 draws the scenes from them.
+Mixed setup: standard Nano Banana draws the reference sheets, Seedream 4.5 draws the scenes from them.
 
 default_client() picks fal when FAL_KEY is set, else Gemini.
 """
@@ -79,7 +79,9 @@ class FalClient:
             model = config.FAL_IMAGE_MODEL
             endpoint = model + "/edit" if refs else model
             arguments = {"prompt": _numbered(prompt, refs), "aspect_ratio": aspect_ratio,
-                         "resolution": config.IMAGE_SIZE, "output_format": "png", "num_images": 1}
+                         "output_format": "png", "num_images": 1}
+            if config.IMAGE_SIZE:  # Pro models only
+                arguments["resolution"] = config.IMAGE_SIZE
         if refs:
             arguments["image_urls"] = [self._upload(path) for _, path in refs]
 

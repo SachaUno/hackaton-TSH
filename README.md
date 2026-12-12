@@ -32,7 +32,7 @@ Il faut Python 3.12 à 3.14 et [uv](https://docs.astral.sh/uv/).
    | --- | --- |
    | `ANTHROPIC_API_KEY` | scénariste, rédacteur, adaptateur de niveau (Claude) |
    | `OPENAI_API_KEY` | relecteur |
-   | `FAL_KEY` | illustrations (fal.ai : Nano Banana Pro et Seedream), utilisée en priorité |
+   | `FAL_KEY` | illustrations (fal.ai : Nano Banana et Seedream), utilisée en priorité |
    | `GEMINI_API_KEY` | illustrations (Nano Banana), sans `FAL_KEY` |
 
    Le fichier `.env` est ignoré par git. Ne mettez jamais de clé d'API ni de secret dans le dépôt.
@@ -149,7 +149,7 @@ Identifiants exacts dans `src/storyletter/config.py`.
 | Claude Sonnet (Anthropic) | scénariste, rédacteur | [Commercial Terms](https://www.anthropic.com/legal/commercial-terms), [Usage Policy](https://www.anthropic.com/aup) | Anthropic cède au client ses droits éventuels sur les sorties |
 | Claude Haiku (Anthropic) | adaptateur de niveau | idem | idem |
 | Modèle OpenAI | relecteur | [Services Agreement](https://openai.com/policies/services-agreement/), [consignes moins de 18 ans](https://developers.openai.com/api/docs/guides/safety-checks/under-18-api-guidance) | le client possède les sorties (section 4.1) |
-| Nano Banana Pro (Google), via fal.ai | fiches de référence des personnages, dessinées une fois | [fal.ai Terms](https://fal.ai/legal/terms-of-service) et conditions du fournisseur du modèle | fal ne revendique aucun droit sur les sorties ; filigrane invisible SynthID de Google |
+| Nano Banana (Google), via fal.ai | fiches de référence des personnages, des décors et des objets, dessinées une fois (les premières avec Nano Banana Pro) | [fal.ai Terms](https://fal.ai/legal/terms-of-service) et conditions du fournisseur du modèle | fal ne revendique aucun droit sur les sorties ; filigrane invisible SynthID de Google |
 | Seedream 4.5 Edit (ByteDance), via fal.ai | illustrations des chapitres, environ 4 fois moins cher | [fal.ai Terms](https://fal.ai/legal/terms-of-service) et conditions du fournisseur du modèle | fal ne revendique aucun droit sur les sorties |
 | Gemini Flash (Google), via fal.ai | décrire les personnages, préparer les plans, vérifier la ressemblance | idem | idem |
 | Gemini Nano Banana (Google), API Gemini | dessinateur de secours, si `FAL_KEY` est absente | [Gemini API Additional Terms](https://ai.google.dev/gemini/terms) | Google ne revendique pas la propriété ; chaque image porte un filigrane invisible SynthID |
@@ -194,7 +194,7 @@ Référence Manulex : Lété, B., Sprenger-Charolles, L., & Colé, P. (2004). MA
 | [Hanken Grotesk](https://github.com/marcologous/hanken-grotesk) | interface du back office | SIL Open Font License 1.1, fichier et licence dans `assets/fonts/` |
 | [Phosphor Icons](https://phosphoricons.com/) | icônes du back office | MIT, texte dans `backoffice/static/icons.js` |
 | [Source Serif Pro](https://github.com/adobe-fonts/source-serif) (Adobe) | nom dans le logo, converti en tracés | SIL Open Font License 1.1 |
-| Illustrations et fiches visuelles des personnages | lettre | générées par IA (Nano Banana Pro, Seedream 4.5) ; la lettre porte la mention « Illustré avec l'aide d'une IA ». Les noms des fichiers envoyés à fal.ai sont convertis en ASCII (PR 17), car fal refuse les accents. |
+| Illustrations et fiches visuelles des personnages | lettre | générées par IA (Nano Banana, Nano Banana Pro, Seedream 4.5) ; la lettre porte la mention « Illustré avec l'aide d'une IA ». Les noms des fichiers envoyés à fal.ai sont convertis en ASCII (PR 17), car fal refuse les accents. |
 
 ## Licence du code
 

@@ -9,9 +9,23 @@
   "universe": "Médiéval",
   "art_style": "BD européenne",
   "close_people": [
-    {"name": "Mme Dupuis", "role": "maîtresse", "description": "Dans l'histoire : la Reine Dupuis"},
-    {"name": "Tom", "role": "copain", "description": "Dans l'histoire : l'écuyer de Léo"},
-    {"name": "Moustache", "role": "chat", "description": "Le chat de Léo, qui le guide"}
+    {
+      "name": "Mme Dupuis",
+      "role": "maîtresse",
+      "description": "Dans l'histoire : la Reine Dupuis"
+    },
+    {
+      "name": "Tom",
+      "role": "copain",
+      "description": "Dans l'histoire : l'écuyer de Léo"
+    },
+    {
+      "name": "Moustache",
+      "role": "chat",
+      "description": "Le chat de Léo, qui le guide"
+    }
   ],
-  "reference_images": []
+  "reference_images": [
+    "data/stories/leo/visual/leo_sheet.png"
+  ]
 }

@@ -1,0 +1,239 @@
+{
+  "style_block": "Franco-Belgian children's comic (ligne claire): clean even black outlines, flat bright colours, very light cel shading, rounded friendly shapes, readable backgrounds",
+  "universe_block": "storybook Middle Ages: warm grey stone castle, wooden doors, torches, banners, tunics and capes, no modern objects",
+  "style_plate": "data/stories/leo/visual/style_plate.png",
+  "assets": [
+    {
+      "name": "Léo",
+      "kind": "character",
+      "description": "Six-year-old boy, petite and slender with fair skin, curly brown hair, and wide hazel eyes. He sports round red glasses and a missing front tooth, wearing a bright azure tunic with a silver emblem, beige hose, and brown leather boots.",
+      "marker": "Round red spectacles and a missing front tooth",
+      "aliases": [],
+      "anchor": "data/stories/leo/visual/leo_candidate1.png",
+      "sheet": "data/stories/leo/visual/leo_sheet.png"
+    },
+    {
+      "name": "Tom",
+      "kind": "character",
+      "description": "Six-year-old boy, stocky and round-faced with freckled tan skin, spiky bright orange hair, and lively dark eyes. He wears an ochre-yellow squire tunic belted over an olive-green long-sleeved shirt, brown cloth trousers, and soft tan boots.",
+      "marker": "Bright orange spiky hair and ochre-yellow tunic",
+      "aliases": [],
+      "anchor": "data/stories/leo/visual/tom_candidate1.png",
+      "sheet": "data/stories/leo/visual/tom_sheet.png"
+    },
+    {
+      "name": "Reine Dupuis",
+      "kind": "character",
+      "description": "Slender woman in her late thirties with fair skin, gentle green eyes, and neat auburn hair woven into a regal chignon. She wears an emerald-green velvet medieval gown featuring draped cream sleeves, gold hem embroidery, and a high lace-trimmed collar.",
+      "marker": "Bare auburn braided chignon lacking her missing crown",
+      "aliases": [
+        "Mme Dupuis"
+      ],
+      "anchor": "data/stories/leo/visual/reine_dupuis_candidate1.png",
+      "sheet": "data/stories/leo/visual/reine_dupuis_sheet.png"
+    },
+    {
+      "name": "Moustache",
+      "kind": "character",
+      "description": "Sleek, agile tuxedo cat with glossy black fur, a clean white chest bib, four white paws, and curious amber eyes. His trademark feature is an unusually long, curved pair of white whiskers sweeping upward across his black muzzle.",
+      "marker": "Extravagant sweeping white mustache-like whiskers",
+      "aliases": [],
+      "anchor": "data/stories/leo/visual/moustache_candidate1.png",
+      "sheet": "data/stories/leo/visual/moustache_sheet.png"
+    },
+    {
+      "name": "Le château",
+      "kind": "place",
+      "description": "Sprawling medieval fortress constructed from warm honey-grey stone blocks, featuring tall round turrets with conical slate-blue roofs, fluttering scarlet banners, arched stone embrasures, and an enormous arched oak gate reinforced with heavy black iron studs.",
+      "marker": "Conical slate-blue turret roofs and scarlet banners",
+      "aliases": [],
+      "anchor": null,
+      "sheet": "data/stories/leo/visual/place_le_chateau.png"
+    },
+    {
+      "name": "La trappe",
+      "kind": "place",
+      "description": "Heavy circular trapdoor built from thick, aged dark-oak timber planks bound by bolted black iron straps. It sits flush in the tower’s damp flagstone floor, featuring a solitary, heavily rusted iron pull-ring embedded at its center.",
+      "marker": "Circular dark-oak hatch with a rusted iron ring",
+      "aliases": [],
+      "anchor": null,
+      "sheet": "data/stories/leo/visual/place_la_trappe.png"
+    },
+    {
+      "name": "La couronne",
+      "kind": "object",
+      "description": "Delicate royal circlet crafted from burnished yellow gold, topped with four sculpted fleur-de-lis peaks. It is encrusted with polished oval rubies and teardrop sapphires, bordered by delicate rope engravings, and lined with crimson velvet.",
+      "marker": "Golden fleur-de-lis peaks set with alternating rubies and sapphires",
+      "aliases": [
+        "La couronne de la Reine"
+      ],
+      "anchor": null,
+      "sheet": "data/stories/leo/visual/object_la_couronne.png"
+    },
+    {
+      "name": "La salle du trône",
+      "kind": "place",
+      "description": "Cavernous grand hall of warm grey dressed stone, illuminated by burning iron wall torches. An ornate carved oak throne rests atop a low stone dais, facing a plush crimson velvet display cushion positioned upon a gilded pedestal.",
+      "marker": "empty crimson velvet display cushion on a gilded pedestal",
+      "aliases": [],
+      "anchor": null,
+      "sheet": null
+    },
+    {
+      "name": "La tour",
+      "kind": "place",
+      "description": "Ancient, crumbling circular stone tower interior with spiraling uneven flagstone stairs. Cracked grey masonry walls are draped in cobwebs, while dusty shafts of pale light filter through narrow arrow-slit windows onto shadowy floors strewn with forgotten debris.",
+      "marker": "cobwebbed crumbling stone walls with narrow arrow slits",
+      "aliases": [],
+      "anchor": null,
+      "sheet": "data/stories/leo/visual/place_la_tour.png"
+    },
+    {
+      "name": "L'épée en bois de Léo",
+      "kind": "object",
+      "description": "Toy knight's sword carved from light honey-coloured pine, featuring a rounded blunt tip, a simple flat crossguard, and a hilt wrapped tightly in red cord. It shows smooth, child-safe sanded edges with no sharp points.",
+      "marker": "light pine blade with red cord-wrapped hilt and blunt tip",
+      "aliases": [],
+      "anchor": null,
+      "sheet": "data/stories/leo/visual/object_l_epee_en_bois_de_leo.png"
+    },
+    {
+      "name": "La corde",
+      "kind": "object",
+      "description": "Thick, braided golden-hemp climbing rope with neatly whipped twine ends and small knotted grip loops along its length. It appears sturdy yet flexible, coiled neatly into an easy-to-carry shoulder loop secured by a leather strap.",
+      "marker": "thick braided hemp rope with knotted grip loops",
+      "aliases": [],
+      "anchor": null,
+      "sheet": "data/stories/leo/visual/object_la_corde.png"
+    },
+    {
+      "name": "Le bouclier de Tom",
+      "kind": "object",
+      "description": "Small round wooden buckler painted heraldic orange and yellow, featuring a polished steel central boss, brass rim rivets, and sturdy leather forearm straps on the reverse side.",
+      "marker": "heraldic orange and yellow painted face with steel central boss",
+      "aliases": [
+        "le bouclier"
+      ],
+      "anchor": null,
+      "sheet": "data/stories/leo/visual/object_le_bouclier_de_tom.png"
+    },
+    {
+      "name": "Le couloir secret",
+      "kind": "place",
+      "description": "Narrow subterranean stone passage beneath the castle tower, walled in cold, smooth grey masonry blocks with clinging cobwebs. Shadows envelop the damp floor, leading forward toward an eerie, faint blue luminescence in the distance.",
+      "marker": "smooth dark stone walls leading to a blue glow",
+      "aliases": [
+        "le couloir noir",
+        "le petit couloir"
+      ],
+      "anchor": null,
+      "sheet": "data/stories/leo/visual/place_le_couloir_secret.png"
+    },
+    {
+      "name": "La salle secrète",
+      "kind": "place",
+      "description": "Small, hidden vaulted stone chamber deep underground, with damp grey masonry walls covered in fine dust. A soft ambient blue radiance filters through shadows across uneven stone flags and empty low pedestals.",
+      "marker": "dusty stone floor and low stone pedestals",
+      "aliases": [
+        "la petite salle"
+      ],
+      "anchor": null,
+      "sheet": "data/stories/leo/visual/place_la_salle_secrete.png"
+    }
+  ],
+  "shots": {
+    "6779acb3f32c": [
+      {
+        "action": "Léo kneels beside the open trapdoor, carefully knotting the braided hemp rope to the rusted iron pull-ring with focused determination. Tom holds his shield while watching eagerly, and Moustache peers curiously down into the pitch-black darkness below.",
+        "framing": "Slightly high-angle medium shot",
+        "characters": [
+          "Léo",
+          "Tom",
+          "Moustache"
+        ],
+        "place": "La tour",
+        "objects": [
+          "La corde",
+          "Le bouclier de Tom"
+        ],
+        "must_show": [
+          "open trapdoor with black hole",
+          "rope tied to the iron pull-ring",
+          "Moustache looking into the opening"
+        ],
+        "must_not_show": [
+          "the secret corridor below",
+          "bottom of the hole"
+        ]
+      },
+      {
+        "action": "Léo edges forward through the dim corridor, cautiously holding up his wooden sword to feel the smooth, chilly stone wall. Moustache leads the way with his tail raised high, guided by an eerie blue glow ahead, while Tom follows behind with wide, nervous eyes.",
+        "framing": "Eye-level wide shot looking down the corridor",
+        "characters": [
+          "Léo",
+          "Moustache",
+          "Tom"
+        ],
+        "place": "Le couloir secret",
+        "objects": [
+          "L'épée en bois de Léo",
+          "Le bouclier de Tom"
+        ],
+        "must_show": [
+          "Léo touching the wall with his wooden sword",
+          "Moustache walking ahead with tail up",
+          "distant blue light at the end of the passage"
+        ],
+        "must_not_show": [
+          "La salle secrète",
+          "empty red cushion",
+          "the thief"
+        ]
+      },
+      {
+        "action": "Inside the quiet chamber, Léo kneels down, pointing with his wooden sword at delicate, miniature footprints stamped in the dust. Tom gasps in astonishment beside him, while Moustache sniffs near a vacant red velvet cushion resting on a low stone slab.",
+        "framing": "Low-angle medium close-up",
+        "characters": [
+          "Léo",
+          "Tom",
+          "Moustache"
+        ],
+        "place": "La salle secrète",
+        "objects": [
+          "L'épée en bois de Léo",
+          "Le bouclier de Tom"
+        ],
+        "must_show": [
+          "tiny footprints in the dust",
+          "empty red cushion",
+          "Léo crouching to inspect the ground"
+        ],
+        "must_not_show": [
+          "La couronne",
+          "blue feather",
+          "the unseen intruder running away"
+        ]
+      }
+    ]
+  },
+  "gallery": [
+    {
+      "path": "data/stories/leo/illustrations/ch4/text/image3_try2.jpg",
+      "chapter": 4,
+      "place": "La salle secrète",
+      "score": 0.68
+    },
+    {
+      "path": "data/stories/leo/illustrations/ch4/text/image1_try2.jpg",
+      "chapter": 4,
+      "place": "La tour",
+      "score": 0.6
+    },
+    {
+      "path": "data/stories/leo/illustrations/ch4/text/image2_try1.jpg",
+      "chapter": 4,
+      "place": "Le couloir secret",
+      "score": 0.58
+    }
+  ]
+}
