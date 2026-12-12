@@ -14,11 +14,16 @@ from threading import Lock
 
 from .. import config
 from ..costs import CostTracker
+from ..errors import AgentUnavailable
 from .gemini import ATTEMPTS, GeminiClient, Ref, Schema, _mime
 
 
 def default_client():
-    return FalClient() if os.getenv("FAL_KEY") else GeminiClient()
+    if os.getenv("FAL_KEY"):
+        return FalClient()
+    if os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY"):
+        return GeminiClient()
+    raise AgentUnavailable("Ni FAL_KEY ni GEMINI_API_KEY dans .env : pas d'illustrations (bloc B).")
 
 
 def _numbered(prompt: str, refs: list[Ref], label: str = "Image") -> str:
@@ -44,7 +49,7 @@ class FalClient:
                     self._urls[key] = self._retry(lambda: self._client.upload_file(
                         path, repository="fal_v3", fallback_repository=[]))
                 except Exception as error:
-                    raise RuntimeError("Envoi refusé par fal.ai. Vérifiez le solde du compte : "
+                    raise AgentUnavailable("Envoi refusé par fal.ai. Vérifiez le solde du compte : "
                                        "https://fal.ai/dashboard/billing") from error
             return self._urls[key]
 
@@ -52,7 +57,9 @@ class FalClient:
         for attempt in range(ATTEMPTS):
             try:
                 return call()
-            except Exception:
+            except Exception as error:
+                if "exhausted balance" in str(error).lower():  # no point in trying again
+                    raise AgentUnavailable("Solde fal.ai épuisé : https://fal.ai/dashboard/billing") from error
                 if attempt == ATTEMPTS - 1:
                     raise
                 time.sleep(2**attempt)

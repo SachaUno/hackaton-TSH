@@ -55,7 +55,7 @@ class Fake:
         score = self.scores.get(name, 0.95)
         expected = prompt.split("Expected characters: ")[1].split(". For each")[0].split(", ")
         return Verdict(characters=[CharacterCheck(name=n, score=score) for n in expected],
-                       style_score=0.95, fix="wrong glasses")
+                       style_score=0.95, scene_score=0.95, setting_score=0.95, fix="wrong glasses")
 
 
 @pytest.fixture

@@ -50,10 +50,13 @@ def illustration_count(hero: HeroSheet, feedback: Feedback | None) -> int:
     return 2
 
 
-def describe_target(hero: HeroSheet, feedback: Feedback | None) -> str:
+def describe_target(hero: HeroSheet, feedback: Feedback | None,
+                    illustrations: int | None = None, child_share: float | None = None) -> str:
+    """`illustrations` and `child_share` come from the review loop (reading affinity table)
+    and replace the grade-based defaults when given."""
     t = level_target(hero, feedback)
     low, high = t["words"]
-    share_low, share_high = t["child_share"]
+    share_low, share_high = t["child_share"] if child_share is None else (child_share, child_share + 0.10)
     hero_lines = max(round(low * share_low / max(t["hero_line"] - 1, 2)), 4)
     return (
         f"- Longueur totale : {low} à {high} mots. Ne descends jamais sous {low} mots : "
@@ -64,7 +67,7 @@ def describe_target(hero: HeroSheet, feedback: Feedback | None) -> str:
         f"faciles à déchiffrer, pas de mots longs ni de lettres muettes difficiles.\n"
         f"- Au moins {hero_lines} répliques du héros, pour que l'enfant lise {round(share_low * 100)} à "
         f"{round(share_high * 100)} % du texte.\n"
-        f"- Illustrations : exactement {illustration_count(hero, feedback)}."
+        f"- Illustrations : exactement {illustrations or illustration_count(hero, feedback)}."
     )
 
 
@@ -116,10 +119,11 @@ Tu décides de ce qui se passe dans le prochain chapitre, sans l'écrire :
 
 
 def scenarist(hero: HeroSheet, bible: StoryBible, request: ChapterRequest,
-              remarks: list[str] | None = None) -> tuple[ScenePlan, CostEntry]:
+              remarks: list[str] | None = None,
+              illustrations: int | None = None) -> tuple[ScenePlan, CostEntry]:
     user = (
         context_block(hero, bible, request)
-        + f"\n\nNombre d'illustrations : {illustration_count(hero, request.feedback)}."
+        + f"\n\nNombre d'illustrations : {illustrations or illustration_count(hero, request.feedback)}."
         + remarks_block(remarks or [])
         + "\n\nÉcris le plan du chapitre."
     )
@@ -159,6 +163,7 @@ Règles d'écriture :
 - Le titre est court. La phrase d'accroche (hook) ouvre la lettre : une phrase courte, intrigante, lisible en dix secondes.
 - Alterne récit et répliques pour garder du rythme. Le héros parle souvent.
 - Place les illustrations (blocs « illustration ») aux moments forts, réparties dans le chapitre. Dans text, décris la scène en une ou deux phrases pour l'illustrateur : qui, où, quelle action, quelle émotion. Le héros apparaît dans chaque illustration.
+- Les images sont dessinées à partir de ton texte. Place chaque illustration juste après le passage qu'elle montre, et ne décris que ce que ce passage raconte : mêmes personnages (tous listés dans characters, avec le même nom que dans la bible), mêmes objets, même lieu. N'ajoute rien qui n'est pas dans le texte.
 - Le chapitre se termine sur le suspense (cliffhanger), une phrase courte, puis les choix pour la suite repris du plan.
 - Français correct, vocabulaire concret, présent de narration de préférence. Pas de mots anglais.
 - Respecte strictement la fiche du héros et la bible.
@@ -166,11 +171,14 @@ Règles d'écriture :
 
 
 def writer(hero: HeroSheet, bible: StoryBible, request: ChapterRequest, plan: ScenePlan,
-           remarks: list[str] | None = None) -> tuple[Draft, CostEntry]:
+           remarks: list[str] | None = None, illustrations: int | None = None,
+           child_share: float | None = None) -> tuple[Draft, CostEntry]:
     user = (
         context_block(hero, bible, request)
         + f"\n\n<plan>\n{plan.model_dump_json(indent=2)}\n</plan>"
-        + f"\n\n<cibles_de_niveau>\n{describe_target(hero, request.feedback)}\n</cibles_de_niveau>"
+        + "\n\n<cibles_de_niveau>\n"
+        + describe_target(hero, request.feedback, illustrations, child_share)
+        + "\n</cibles_de_niveau>"
         + remarks_block(remarks or [])
         + "\n\nÉcris le chapitre."
     )
@@ -190,17 +198,20 @@ Ta tâche : ajuster le chapitre pour qu'il corresponde au niveau de lecture de l
 - Garde les blocs de récit groupés en petits paragraphes de 2 à 4 phrases, jamais une phrase isolée par bloc.
 - Vérifie la cohérence des lieux et des détails (un tunnel n'est pas une pièce).
 - Garde le titre, la phrase d'accroche, les illustrations (même nombre, même place approximative), le suspense et les choix. Simplifie-les seulement si leurs mots sont trop durs.
+- Chaque image est dessinée d'après le passage qui la précède : si tu changes un détail visible (objet, lieu, action, personnage), corrige la description de l'illustration pour qu'elle dise la même chose.
 - Les choix pour la suite doivent rester lisibles par l'enfant seul.
 - Ne change ni les événements, ni les personnages, ni la fin."""
 
 
 def level_adapter(hero: HeroSheet, request: ChapterRequest, draft: Draft, metrics: ReadingMetrics,
-                  remarks: list[str] | None = None) -> tuple[Draft, CostEntry]:
+                  remarks: list[str] | None = None, illustrations: int | None = None,
+                  child_share: float | None = None) -> tuple[Draft, CostEntry]:
     feedback = FEEDBACK_LABEL.get(request.feedback, "aucun") if request.feedback else "aucun"
     user = (
         f"<enfant>\nPrénom : {hero.first_name}, {hero.age} ans, {hero.grade}.\n"
         f"Niveau de lecture : {hero.reading_level}\nDernier avis : {feedback}\n</enfant>\n\n"
-        f"<cibles_de_niveau>\n{describe_target(hero, request.feedback)}\n</cibles_de_niveau>\n\n"
+        f"<cibles_de_niveau>\n{describe_target(hero, request.feedback, illustrations, child_share)}\n"
+        f"</cibles_de_niveau>\n\n"
         f"<mesures_actuelles>\n{metrics.model_dump_json(indent=2)}\n</mesures_actuelles>\n\n"
         f"<chapitre>\n{json.dumps(draft.model_dump(), ensure_ascii=False, indent=2)}\n</chapitre>"
         + remarks_block(remarks or [])

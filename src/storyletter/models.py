@@ -109,6 +109,7 @@ class ChapterPlan(BaseModel):
     illustration_moments: list[str] = Field(
         description="One short scene description per illustration to draw."
     )
+    summary: str = Field(default="", description="What happens in the chapter, in two or three sentences.")
 
 
 class Segment(BaseModel):
@@ -119,6 +120,14 @@ class Segment(BaseModel):
     text: str
 
 
+class IllustrationScene(BaseModel):
+    """An illustration the writer placed inside the text. Block B draws it from the text around it."""
+
+    scene: str = Field(description="What the image shows, in French.")
+    characters: list[str] = Field(default=[], description="Characters visible in the image.")
+    after_segment: int = Field(default=0, ge=0, description="Number of segments read before this image.")
+
+
 class ChapterText(BaseModel):
     """Writer output, then level adapter output (block A)."""
 
@@ -126,6 +135,8 @@ class ChapterText(BaseModel):
     hook: str
     segments: list[Segment]
     next_options: list[str]
+    cliffhanger: str = Field(default="", description="Last sentence of the chapter; also the last segment.")
+    illustrations: list[IllustrationScene] = []
     readability: dict[str, float] = Field(
         default_factory=dict,
         description="Code-computed metrics: words_per_sentence, syllables_per_word, rare_word_pct, child_share.",
@@ -138,7 +149,12 @@ class Illustration(BaseModel):
     path: str
     moment: str
     prompt: str
-    resemblance_score: float | None = Field(default=None, description="0-1, hero vs reference sheet.")
+    resemblance_score: float | None = Field(
+        default=None, description="0-1, weakest of: characters vs sheets, style, image vs text."
+    )
+    characters: list[str] = []
+    passage: str = Field(default="", description="Text of the chapter this image illustrates.")
+    after_segment: int | None = Field(default=None, description="Where the image goes in the letter.")
 
 
 Criterion = Literal[

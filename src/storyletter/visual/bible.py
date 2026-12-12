@@ -5,6 +5,8 @@ An asset is frozen once registered: its description and images are reused as the
 in every later chapter.
 """
 
+import re
+import unicodedata
 from pathlib import Path
 from typing import Literal
 
@@ -15,6 +17,13 @@ from .. import storage
 REPO_DIR = Path(__file__).resolve().parents[3]
 
 Kind = Literal["character", "place", "object"]
+
+
+def key(name: str) -> str:
+    """«La Reine Dupuis», «reine dupuis» and «Reine Dupuis» are one name."""
+    decomposed = unicodedata.normalize("NFKD", name.casefold().replace("’", "'"))
+    plain = "".join(c for c in decomposed if not unicodedata.combining(c)).strip()
+    return re.sub(r"^(?:(?:le|la|les|un|une)\s+|l')", "", plain)
 
 
 class EntitySpec(BaseModel):
@@ -40,6 +49,10 @@ class Shot(BaseModel):
     characters: list[str] = []
     place: str | None = None
     objects: list[str] = []
+    must_show: list[str] = Field(default=[], description="Visible things the text requires, in English.")
+    must_not_show: list[str] = Field(
+        default=[], description="Things the story says are absent, lost or not yet revealed, in English."
+    )
 
 
 class DrawnImage(BaseModel):
@@ -60,9 +73,9 @@ class VisualBible(BaseModel):
     gallery: list[DrawnImage] = []
 
     def find(self, name: str) -> Asset | None:
-        wanted = name.strip().casefold()
+        wanted = key(name)
         for asset in self.assets:
-            if wanted == asset.name.casefold() or wanted in (a.casefold() for a in asset.aliases):
+            if wanted in (key(n) for n in [asset.name, *asset.aliases]):
                 return asset
         return None
 
