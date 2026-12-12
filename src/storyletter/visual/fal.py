@@ -15,7 +15,7 @@ from threading import Lock
 from .. import config
 from ..costs import CostTracker
 from ..errors import AgentUnavailable
-from .gemini import ATTEMPTS, GeminiClient, Ref, Schema, _mime
+from .gemini import ATTEMPTS, MAX_REF_BYTES, GeminiClient, Ref, Schema, _mime, light
 
 
 def default_client():
@@ -37,17 +37,22 @@ class FalClient:
         import fal_client  # imported here so tests run without it being configured
 
         self._client = fal_client.SyncClient()  # reads FAL_KEY
-        self._urls: dict[tuple[Path, int], str] = {}
+        self._urls: dict[tuple[Path, int, bool], str] = {}
         self._lock = Lock()
 
-    def _upload(self, path: Path) -> str:
-        """Each sheet is uploaded once per run, again only if the file changed."""
-        key = (path, path.stat().st_mtime_ns)
+    def _upload(self, path: Path, lighten: bool = False) -> str:
+        """Each sheet is uploaded once per run, again only if the file changed.
+        `lighten` sends a smaller copy of a heavy image (for the judge)."""
+        stat = path.stat()
+        lighten = lighten and stat.st_size > MAX_REF_BYTES
+        key = (path, stat.st_mtime_ns, lighten)
+        only = {"repository": "fal_v3", "fallback_repository": []}
         with self._lock:
             if key not in self._urls:
                 try:  # one repository: the SDK's fallback hides the real reason of a refusal
-                    self._urls[key] = self._retry(lambda: self._client.upload_file(
-                        path, repository="fal_v3", fallback_repository=[]))
+                    self._urls[key] = self._retry(
+                        lambda: self._client.upload(*light(path), **only) if lighten
+                        else self._client.upload_file(path, **only))
                 except Exception as error:
                     raise AgentUnavailable("Envoi refusé par fal.ai. Vérifiez le solde du compte : "
                                        "https://fal.ai/dashboard/billing") from error
@@ -102,7 +107,7 @@ class FalClient:
             + json.dumps(schema.model_json_schema()),
         }
         if refs:
-            arguments["image_urls"] = [self._upload(path) for _, path in refs]
+            arguments["image_urls"] = [self._upload(path, lighten=True) for _, path in refs]
         endpoint = "openrouter/router/vision" if refs else "openrouter/router"
 
         def call() -> Schema:

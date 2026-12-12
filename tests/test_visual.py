@@ -5,6 +5,7 @@ from pathlib import Path
 from threading import Lock
 
 import pytest
+from PIL import Image
 
 from storyletter import storage
 from storyletter.agents import illustrator
@@ -13,6 +14,7 @@ from storyletter.models import ChapterPlan, CriterionScore
 from storyletter.visual import bible as vb
 from storyletter.visual import fal
 from storyletter.visual.casting import BestCandidate, EntityList
+from storyletter.visual.gemini import light
 from storyletter.visual.scene import CharacterCheck, Verdict
 from storyletter.visual.shots import ShotPlan
 
@@ -147,3 +149,34 @@ def test_fal_draws_sheets_with_pro_and_scenes_with_seedream(tmp_path, monkeypatc
     assert seedream == "fal-ai/bytedance/seedream/v4.5/edit" and seedream_args["prompt"].startswith("Figure 1: Leo")
     assert seedream_args["image_size"]["width"] * seedream_args["image_size"]["height"] >= 2560 * 1440
     assert round(costs.total_usd, 2) == 0.19
+
+
+def test_heavy_references_are_lightened_for_the_judge_only(tmp_path):
+    heavy = tmp_path / "sheet.png"
+    Image.effect_noise((2400, 1350), 90).convert("RGB").save(heavy)
+    assert heavy.stat().st_size > 1_500_000
+    data, mime = light(heavy)
+    assert mime == "image/jpeg" and len(data) < 1_500_000
+
+    sent = []
+
+    class Sdk:
+        def upload(self, data, content_type, **kwargs):
+            sent.append(("light", len(data)))
+            return "https://files/light"
+
+        def upload_file(self, path, **kwargs):
+            sent.append(("full", path.stat().st_size))
+            return "https://files/full"
+
+    client = fal.FalClient.__new__(fal.FalClient)
+    client._client, client._urls, client._lock = Sdk(), {}, Lock()
+    assert client._upload(heavy, lighten=True) == "https://files/light"
+    assert client._upload(heavy) == "https://files/full"  # generation keeps the full sheet
+    assert [kind for kind, _ in sent] == ["light", "full"]
+
+
+def test_judge_names_match_without_accents():
+    verdict = Verdict(characters=[CharacterCheck(name="leo", score=0.9)], style_score=1, scene_score=1,
+                      setting_score=1)
+    assert verdict.overall(["Léo"]) == 0.9

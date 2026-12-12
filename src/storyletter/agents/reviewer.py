@@ -12,11 +12,12 @@ import mimetypes
 from pathlib import Path
 from typing import Literal
 
-from openai import OpenAI
+from openai import OpenAI, OpenAIError
 from pydantic import BaseModel, ValidationError
 
 from .. import config
 from ..costs import CostTracker, timer
+from ..errors import AgentUnavailable
 from ..models import ChapterRequest, ChapterText, Criterion, CriterionScore, Illustration, Review, Story
 
 CRITERIA: list[Criterion] = list(config.CRITERION_WEIGHTS)
@@ -166,7 +167,10 @@ def review(
     costs: CostTracker,
 ) -> Review:
     """Score the 6 criteria from 1 to 5, one remark each, and name the agent that must fix it."""
-    client = OpenAI()
+    try:
+        client = OpenAI()
+    except OpenAIError as error:  # no key: the loop's "fallback" mode takes the stand-in
+        raise AgentUnavailable("OPENAI_API_KEY manquante dans .env (relecteur).") from error
     content = [{"type": "input_text", "text": _prompt(story, request, text)}, *_image_parts(illustrations)]
     last_error: Exception | None = None
     for _attempt in range(2):

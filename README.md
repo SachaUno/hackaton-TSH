@@ -32,7 +32,8 @@ Il faut Python 3.12 et [uv](https://docs.astral.sh/uv/).
    | --- | --- |
    | `ANTHROPIC_API_KEY` | scénariste, rédacteur, adaptateur de niveau (Claude) |
    | `OPENAI_API_KEY` | relecteur |
-   | `GEMINI_API_KEY` | illustrations (Nano Banana) |
+   | `FAL_KEY` | illustrations (fal.ai : Nano Banana Pro et Seedream), utilisée en priorité |
+   | `GEMINI_API_KEY` | illustrations (Nano Banana), sans `FAL_KEY` |
 
    Le fichier `.env` est ignoré par git. Ne mettez jamais de clé d'API ni de secret dans le dépôt.
 

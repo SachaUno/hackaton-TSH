@@ -356,3 +356,9 @@ def test_a_story_without_block_a_files_gets_them(world):
     bible = ls.StoryBible.model_validate_json((world.path / "bible.json").read_text(encoding="utf-8"))
     assert bible.chapters[-1].number == 4 and {c.name for c in bible.characters} >= {"Tom", "Moustache"}
     assert storage.load_story("leo").current_chapter == 4
+
+
+def test_without_an_openai_key_the_reviewer_is_unavailable(monkeypatch):
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    with pytest.raises(AgentUnavailable):
+        reviewer.review(None, None, None, [], CostTracker())

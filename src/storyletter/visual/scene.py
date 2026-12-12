@@ -32,8 +32,8 @@ class Verdict(BaseModel):
     def overall(self, expected: list[str]) -> float:
         """The weakest point decides: one wrong face, or a picture that says something else
         than the text, makes the whole image wrong."""
-        seen = {c.name.casefold(): c.score for c in self.characters}
-        score = min([seen.get(name.casefold(), 0.0) for name in expected]
+        seen = {vb.key(c.name): c.score for c in self.characters}  # the judge may drop an accent
+        score = min([seen.get(vb.key(name), 0.0) for name in expected]
                     + [self.style_score, self.scene_score, self.setting_score])
         return max(0.0, min(score, 0.5 if self.unwanted else 1.0))
 
